@@ -63,6 +63,40 @@ jobs:
             --report pr-report.md \
             ${DRY_RUN:+"$DRY_RUN"}
 
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+        if: github.event.inputs.dry_run != 'true'
+
+      # Pull requests opened with GITHUB_TOKEN do not trigger pr-audit, so this step is the gate:
+      # only recipes that lock, build and pass their test reach the pull request.
+      - name: 🔒 Lock, build and test the new recipes
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          set -uo pipefail
+          accepted=(); rejected=()
+          for f in $(git ls-files --others --exclude-standard -- 'recipes/*/*/recipe.yaml'); do
+            d=$(dirname "$f")
+            echo "::group::$f"
+            if capsid lock "$f" && capsid build "$f" --test; then
+              accepted+=("$d")
+            else
+              echo "::warning::$f did not lock, build or pass its test; left out of the pull request"
+              rejected+=("$d"); rm -rf "$d"; rmdir --ignore-fail-on-non-empty "$(dirname "$d")"
+            fi
+            docker system prune -af > /dev/null 2>&1 || true
+            rm -rf .capsid-build
+            echo "::endgroup::"
+          done
+          {
+            echo
+            echo "### Robot verification"
+            echo
+            echo "Each recipe below was locked (\`capsid lock\`), built and tested (\`capsid build --test\`, linux/amd64)"
+            echo "in this run. arm64 is built and tested when the merge publishes the images."
+            echo
+            for d in "${accepted[@]}"; do echo "- ✔ \`$d\`"; done
+            for d in "${rejected[@]}"; do echo "- ✖ \`$d\`: left out (lock, build or test failed; see the run log)"; done
+          } >> pr-report.md
+
       - name: 🛡️ Audit & Lint Community Recipes
         run: |
           capsid lint recipes/

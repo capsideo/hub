@@ -15,3 +15,6 @@ dist/
 .vscode/*
 !.vscode/settings.json
 .idea/
+
+# Robot report (used as the pull request body)
+pr-report.md
