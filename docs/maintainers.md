@@ -25,9 +25,14 @@ outside `recipes/` and `stacks/`, especially `.github/`.
   approving review; disallow force pushes.
 - **Actions:** set "Fork pull request workflows" to require approval for first-time contributors, and
   keep the default `GITHUB_TOKEN` permissions read-only (workflows request what they need).
-- **Packages:** after the first publication of a new image, set the package visibility to *public* in
-  the organisation's package settings and link it to this repository; new GHCR packages are private by
-  default.
+- **Actions (organisation):** enable "Allow GitHub Actions to create and approve pull requests" in the
+  organisation's and this repository's Actions settings; the weekly robot opens its pull request with
+  `GITHUB_TOKEN`.
+- **Packages:** allow public packages in the organisation (Settings → Packages → Package creation →
+  Public), so images first published by `publish-release` inherit this repository's public visibility.
+  `publish-release` checks that each image can be pulled anonymously; if one cannot, the run shows a
+  warning with the package's settings link. Make that package public there (Danger Zone → Change
+  visibility); the REST API cannot change package visibility.
 - **Dependabot:** keep `.github/dependabot.yml` enabled; it proposes updates for the SHA-pinned actions.
 
 ## Updating the Capsideo engine

@@ -152,6 +152,35 @@ jobs:
           subject-digest: ${{ steps.digest.outputs.digest }}
           push-to-registry: true
 
+      # A new package in the organisation may be created private; the image is then published but
+      # nobody outside can pull it. The check uses an anonymous registry token, as any user would.
+      # It warns instead of failing: the image is published and signed either way.
+      - name: Check that anyone can pull the image
+        env:
+          IMAGE: ${{ steps.name.outputs.image }}
+          TAG: ${{ steps.name.outputs.tag }}
+          ORG: ${{ github.repository_owner }}
+        run: |
+          set -uo pipefail
+          repo=${IMAGE#ghcr.io/}; ver=${TAG##*:}; pkg=${repo#*/}
+          tok=$(curl -fsS "https://ghcr.io/token?scope=repository:${repo}:pull" 2>/dev/null | jq -r '.token // empty')
+          code=000
+          if [ -n "$tok" ]; then
+            code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $tok" \
+              -H 'Accept: application/vnd.oci.image.index.v1+json' "https://ghcr.io/v2/${repo}/manifests/${ver}")
+          fi
+          if [ "$code" = 200 ]; then
+            echo "✔ ${IMAGE}:${ver} can be pulled anonymously"
+          else
+            url="https://github.com/orgs/${ORG}/packages/container/${pkg}/settings"
+            echo "::warning title=Package is not public::${IMAGE} cannot be pulled anonymously. Make it public once: ${url} (Danger Zone, Change visibility)"
+            { echo "### ⚠ \`${IMAGE}\` is not public"; echo
+              echo "Published and signed, but users cannot pull it. Make it public once at <${url}>"
+              echo "(Danger Zone → Change visibility → Public). Packages inherit the repository's visibility only if"
+              echo "the organisation allows public packages (Settings → Packages → Package creation → Public)."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   # Pull the signed image on a native arm64 runner and run the recipe test there
   verify:
     needs: [detect, publish]
