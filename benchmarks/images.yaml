@@ -6,6 +6,17 @@ sources:
   capsid: Capsid
   biocontainers: BioContainers
   staphb: StaPH-B
+# Base images measured alone, to show which findings an image inherits from its base.
+bases:
+  - ref: debian:bookworm-slim
+    used_by: [capsid]
+    note: source of the Debian packages in Capsid runtimes, which keep only the subset each tool needs
+  - ref: ubuntu:22.04
+    used_by: [staphb]
+    note: usual StaPH-B base (ubuntu:jammy)
+  - ref: ubuntu:24.04
+    used_by: [staphb]
+    note: base of the more recent StaPH-B images
 tools:
   - tool: samtools
     version: "1.25"

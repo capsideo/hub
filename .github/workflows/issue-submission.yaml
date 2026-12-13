@@ -9,7 +9,7 @@ on:
 
 env:
   # Capsid engine version used by CI (commit SHA of LaBiOmicS/capsid)
-  CAPSID_REF: 67af8a85dbf6cc6c224311f40b2b035f72c459d4
+  CAPSID_REF: 51e906432e4204d5e426509bc71aa5d2a5e7659a
 
 permissions:
   contents: read
