@@ -22,7 +22,7 @@ env:
   # Must match capsid/project.py REGISTRY
   REGISTRY: ghcr.io/labiomics/capsid
   # Capsid engine version used by CI (commit SHA of LaBiOmicS/capsid)
-  CAPSID_REF: 51e906432e4204d5e426509bc71aa5d2a5e7659a
+  CAPSID_REF: d67c9324e18c6debfac9e502e22afad67ae13733
 
 permissions:
   contents: read
