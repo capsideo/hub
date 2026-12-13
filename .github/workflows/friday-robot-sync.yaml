@@ -38,10 +38,8 @@ jobs:
           fetch-depth: 0
 
       - name: ⚡ Set up uv & Python
+        # No cache: the hub has no uv.lock for setup-uv to key it on (the job failed on that)
         uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
-        with:
-          version: "latest"
-          enable-cache: true
 
       - name: ⚙️ Install Capsid CLI Engine
         run: |
