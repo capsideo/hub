@@ -1,10 +1,10 @@
 # Maintainer guide
 
-Tasks for people with write access to Capsid Hub.
+Tasks for people with write access to Capsideo Hub.
 
 - [Reviewing pull requests](#reviewing-pull-requests)
 - [Repository settings](#repository-settings)
-- [Updating the Capsid engine](#updating-the-capsid-engine)
+- [Updating the Capsideo engine](#updating-the-capsideo-engine)
 - [Republishing images](#republishing-images)
 - [Robot pull requests](#robot-pull-requests)
 - [Issue submissions](#issue-submissions)
@@ -30,27 +30,27 @@ outside `recipes/` and `stacks/`, especially `.github/`.
   default.
 - **Dependabot:** keep `.github/dependabot.yml` enabled; it proposes updates for the SHA-pinned actions.
 
-## Updating the Capsid engine
+## Updating the Capsideo engine
 
 All five workflows (`pr-audit`, `issue-submission`, `publish-release`, `friday-robot-sync`, `pages`) install
-Capsid from the commit in `env.CAPSID_REF`. To move to a new engine version:
+Capsideo from the commit in `env.CAPSIDEO_REF`. To move to a new engine version:
 
-1. Update `CAPSID_REF` to the full commit SHA in **all five** workflows in one pull request.
+1. Update `CAPSIDEO_REF` to the full commit SHA in **all five** workflows in one pull request.
 2. In the same pull request, regenerate the files that depend on the engine:
    ```bash
-   uv tool install --force "git+https://github.com/LaBiOmicS/capsid.git@<sha>"
-   capsid schema --out-dir schema
-   capsid catalog
-   capsid docs
-   capsid lint .
+   uv tool install --force "git+https://github.com/capsideo/capsideo.git@<sha>"
+   capsideo schema --out-dir schema
+   capsideo catalog
+   capsideo docs
+   capsideo lint .
    ```
-   `pr-audit` fails if `schema/` does not match the engine (`capsid schema --check`).
+   `pr-audit` fails if `schema/` does not match the engine (`capsideo schema --check`).
 3. After merging, decide whether existing images need republishing (next section). Read the engine's
    changelog: changes to generated Dockerfiles only reach published images when they are rebuilt.
 
 ## Republishing images
 
-Run the `publish-release` workflow manually (Actions → *Capsid Hub Container Publisher* → *Run workflow*) with:
+Run the `publish-release` workflow manually (Actions → *Capsideo Hub Container Publisher* → *Run workflow*) with:
 
 - `targets: all` to rebuild every recipe and stack, or
 - a space-separated list of paths, such as `recipes/samtools/1.25/recipe.yaml stacks/qc-stack.yaml`.
@@ -65,7 +65,7 @@ base images or the apt snapshot, or after refreshing lockfiles.
 releases. Before merging:
 
 - Review each recipe as you would a contribution, particularly the test command and license.
-- Generate the lockfiles (`capsid lock`) and commit them to the robot's branch.
+- Generate the lockfiles (`capsideo lock`) and commit them to the robot's branch.
 - Remove recipes that fail or are not wanted before merging.
 
 ## Issue submissions
@@ -81,17 +81,17 @@ commits them after every publication, so contributors do not need to. To regener
 (for example after an engine update):
 
 ```bash
-capsid catalog && capsid docs
+capsideo catalog && capsideo docs
 ```
 
 ## Website
 
-The website at <https://labiomics.github.io/capsid-hub/> is built by the `pages` workflow with
-`capsid site` after every publication (called by `publish-release`) and on demand
+The website at <https://capsideo.github.io/hub/> is built by the `pages` workflow with
+`capsideo site` after every publication (called by `publish-release`) and on demand
 (`gh workflow run pages.yaml`). It is not committed. The repository's Pages source must be set to
 **GitHub Actions** (Settings → Pages). To preview locally:
 
 ```bash
-capsid site --hub . --out _site --resolve-digests
+capsideo site --hub . --out _site --resolve-digests
 python3 -m http.server -d _site 8000
 ```

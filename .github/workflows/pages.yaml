@@ -1,6 +1,6 @@
 name: Hub website
 
-# Builds the hub website (https://labiomics.github.io/capsid-hub/) with `capsid site` and deploys it to
+# Builds the hub website (https://capsideo.github.io/hub/) with `capsideo site` and deploys it to
 # GitHub Pages. Called by publish-release after every publication (so new images and their digests
 # appear); also runs when this workflow changes and on demand. Nothing is committed: the site
 # is a build artefact.
@@ -14,8 +14,8 @@ on:
   workflow_dispatch:
 
 env:
-  # Capsid engine version used by CI (commit SHA of LaBiOmicS/capsid)
-  CAPSID_REF: d67c9324e18c6debfac9e502e22afad67ae13733
+  # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
+  CAPSIDEO_REF: a1e07c997de31924e02d6dbead832ffaea74b18d
 
 permissions:
   contents: read
@@ -33,10 +33,10 @@ jobs:
           ref: main
           persist-credentials: false
       - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
-      - name: Install Capsid CLI
-        run: uv tool install "git+https://github.com/LaBiOmicS/capsid.git@${CAPSID_REF}"
+      - name: Install Capsideo CLI
+        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
       - name: Build site
-        run: capsid site --hub . --out _site --resolve-digests
+        run: capsideo site --hub . --out _site --resolve-digests
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

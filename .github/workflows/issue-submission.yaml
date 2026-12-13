@@ -8,8 +8,8 @@ on:
     types: [opened]
 
 env:
-  # Capsid engine version used by CI (commit SHA of LaBiOmicS/capsid)
-  CAPSID_REF: d67c9324e18c6debfac9e502e22afad67ae13733
+  # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
+  CAPSIDEO_REF: a1e07c997de31924e02d6dbead832ffaea74b18d
 
 permissions:
   contents: read
@@ -64,8 +64,8 @@ jobs:
           path: submission
 
       - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
-      - name: Install Capsid CLI
-        run: uv tool install "git+https://github.com/LaBiOmicS/capsid.git@${CAPSID_REF}"
+      - name: Install Capsideo CLI
+        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
 
       # Lint and build at the final location: the linter checks that name and version match the path
       - name: Place recipe
@@ -81,13 +81,13 @@ jobs:
       - name: Security & integrity audit
         env:
           RECIPE: ${{ steps.place.outputs.recipe }}
-        run: capsid lint "$RECIPE" --catalog catalog.json
+        run: capsideo lint "$RECIPE" --catalog catalog.json
 
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
       - name: Build & test the container
         env:
           RECIPE: ${{ steps.place.outputs.recipe }}
-        run: capsid build "$RECIPE" --test
+        run: capsideo build "$RECIPE" --test
 
   open-pr:
     needs: [extract, build]
@@ -126,4 +126,4 @@ jobs:
             - **Version:** `${{ needs.extract.outputs.version }}`
             - **Audit / build / test:** passed in an unprivileged job
 
-            Lockfiles are not generated from issues: run `capsid lock` before merging.
+            Lockfiles are not generated from issues: run `capsideo lock` before merging.

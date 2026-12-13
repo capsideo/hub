@@ -1,4 +1,4 @@
-name: 🤖 Friday Capsid Robot (Bioconda & BioContainers Harvester)
+name: 🤖 Friday Capsideo Robot (Bioconda & BioContainers Harvester)
 
 on:
   schedule:
@@ -21,8 +21,8 @@ on:
         default: false
 
 env:
-  # Capsid engine version used by CI (commit SHA of LaBiOmicS/capsid)
-  CAPSID_REF: d67c9324e18c6debfac9e502e22afad67ae13733
+  # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
+  CAPSIDEO_REF: a1e07c997de31924e02d6dbead832ffaea74b18d
 
 permissions:
   contents: write
@@ -32,7 +32,7 @@ jobs:
   harvest-upstream:
     runs-on: ubuntu-latest
     steps:
-      - name: 📥 Checkout Capsid Hub
+      - name: 📥 Checkout Capsideo Hub
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
@@ -41,11 +41,11 @@ jobs:
         # No cache: the hub has no uv.lock for setup-uv to key it on (the job failed on that)
         uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
 
-      - name: ⚙️ Install Capsid CLI Engine
+      - name: ⚙️ Install Capsideo CLI Engine
         run: |
-          uv tool install "git+https://github.com/LaBiOmicS/capsid.git@${CAPSID_REF}"
+          uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
 
-      - name: 🤖 Run Capsid Robot Harvester
+      - name: 🤖 Run Capsideo Robot Harvester
         id: run_bot
         env:
           DAYS: ${{ github.event.inputs.days || '7' }}
@@ -54,8 +54,8 @@ jobs:
         run: |
           [[ "$DAYS" =~ ^[0-9]+$ && "$LIMIT" =~ ^[0-9]+$ ]] || { echo "::error::days/limit must be integers"; exit 1; }
 
-          echo "Running Capsid Robot with lookback $DAYS days and limit $LIMIT tools..."
-          capsid bot sync \
+          echo "Running Capsideo Robot with lookback $DAYS days and limit $LIMIT tools..."
+          capsideo bot sync \
             --days "$DAYS" \
             --limit "$LIMIT" \
             --recipes-dir recipes \
@@ -76,21 +76,21 @@ jobs:
           for f in $(git ls-files --others --exclude-standard -- 'recipes/*/*/recipe.yaml'); do
             d=$(dirname "$f")
             echo "::group::$f"
-            if capsid lock "$f" && capsid build "$f" --test; then
+            if capsideo lock "$f" && capsideo build "$f" --test; then
               accepted+=("$d")
             else
               echo "::warning::$f did not lock, build or pass its test; left out of the pull request"
               rejected+=("$d"); rm -rf "$d"; rmdir --ignore-fail-on-non-empty "$(dirname "$d")"
             fi
             docker system prune -af > /dev/null 2>&1 || true
-            rm -rf .capsid-build
+            rm -rf .capsideo-build
             echo "::endgroup::"
           done
           {
             echo
             echo "### Robot verification"
             echo
-            echo "Each recipe below was locked (\`capsid lock\`), built and tested (\`capsid build --test\`, linux/amd64)"
+            echo "Each recipe below was locked (\`capsideo lock\`), built and tested (\`capsideo build --test\`, linux/amd64)"
             echo "in this run. arm64 is built and tested when the merge publishes the images."
             echo
             for d in "${accepted[@]}"; do echo "- ✔ \`$d\`"; done
@@ -99,12 +99,12 @@ jobs:
 
       - name: 🛡️ Audit & Lint Community Recipes
         run: |
-          capsid lint recipes/
+          capsideo lint recipes/
 
       - name: 📚 Update Web Catalog and Documentation
         run: |
-          capsid catalog --dir recipes/ --out catalog.json
-          capsid docs --dir recipes/ --catalog catalog.json --out-dir .
+          capsideo catalog --dir recipes/ --out catalog.json
+          capsideo docs --dir recipes/ --catalog catalog.json --out-dir .
 
       - name: 🔍 Check for New Recipes
         id: git_status

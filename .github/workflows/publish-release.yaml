@@ -1,4 +1,4 @@
-name: Capsid Hub Container Publisher
+name: Capsideo Hub Container Publisher
 
 # Publishes every changed recipe/stack as a multi-arch image (linux/amd64 + linux/arm64 when the
 # recipe supports it), signs it with Cosign (keyless, GitHub OIDC), attaches an SPDX SBOM and a
@@ -19,10 +19,10 @@ on:
         default: 'all'
 
 env:
-  # Must match capsid/project.py REGISTRY
-  REGISTRY: ghcr.io/labiomics/capsid
-  # Capsid engine version used by CI (commit SHA of LaBiOmicS/capsid)
-  CAPSID_REF: d67c9324e18c6debfac9e502e22afad67ae13733
+  # Must match capsideo/project.py REGISTRY
+  REGISTRY: ghcr.io/capsideo
+  # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
+  CAPSIDEO_REF: a1e07c997de31924e02d6dbead832ffaea74b18d
 
 permissions:
   contents: read
@@ -82,8 +82,8 @@ jobs:
 
       - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
 
-      - name: Install Capsid CLI
-        run: uv tool install "git+https://github.com/LaBiOmicS/capsid.git@${CAPSID_REF}"
+      - name: Install Capsideo CLI
+        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
 
       - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
@@ -116,7 +116,7 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
           TAG: ${{ steps.name.outputs.tag }}
-        run: capsid build "$TARGET" --tag "$TAG" --push
+        run: capsideo build "$TARGET" --tag "$TAG" --push
 
       - name: Resolve pushed digest
         id: digest
@@ -170,8 +170,8 @@ jobs:
       - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
       - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
 
-      - name: Install Capsid CLI
-        run: uv tool install "git+https://github.com/LaBiOmicS/capsid.git@${CAPSID_REF}"
+      - name: Install Capsideo CLI
+        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
 
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
@@ -204,7 +204,7 @@ jobs:
             --certificate-oidc-issuer https://token.actions.githubusercontent.com > /dev/null
           echo "✔ signature verified for $IMAGE@$DIGEST"
           docker pull "$IMAGE@$DIGEST"
-          capsid test "$TARGET" --image "$IMAGE@$DIGEST"
+          capsideo test "$TARGET" --image "$IMAGE@$DIGEST"
 
   catalog:
     needs: [detect, publish, verify]
@@ -215,15 +215,15 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
-      - name: Install Capsid CLI
-        run: uv tool install "git+https://github.com/LaBiOmicS/capsid.git@${CAPSID_REF}"
+      - name: Install Capsideo CLI
+        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
       - name: Rebuild catalog and docs
         run: |
-          capsid catalog --dir recipes --out catalog.json
-          capsid docs --dir recipes --catalog catalog.json --out-dir .
+          capsideo catalog --dir recipes --out catalog.json
+          capsideo docs --dir recipes --catalog catalog.json --out-dir .
       - name: Commit updated catalog
         run: |
-          git config user.name "capsid-bot"
+          git config user.name "capsideo-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add catalog.json CATALOG.md
           git diff --staged --quiet || (git commit -m "chore(catalog): update central catalog [skip ci]" && git push)

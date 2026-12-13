@@ -1,4 +1,4 @@
-name: Capsid Hub PR Audit & Validation
+name: Capsideo Hub PR Audit & Validation
 
 on:
   pull_request:
@@ -8,8 +8,8 @@ on:
       - 'schema/**'
 
 env:
-  # Capsid engine version used by CI (commit SHA of LaBiOmicS/capsid)
-  CAPSID_REF: d67c9324e18c6debfac9e502e22afad67ae13733
+  # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
+  CAPSIDEO_REF: a1e07c997de31924e02d6dbead832ffaea74b18d
 
 permissions:
   contents: read
@@ -24,11 +24,11 @@ jobs:
 
       - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
 
-      - name: Install Capsid CLI
-        run: uv tool install "git+https://github.com/LaBiOmicS/capsid.git@${CAPSID_REF}"
+      - name: Install Capsideo CLI
+        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
 
       - name: JSON Schema is up to date
-        run: capsid schema --out-dir schema --check
+        run: capsideo schema --out-dir schema --check
 
       - name: Detect changed recipes and stacks
         id: changed
@@ -53,7 +53,7 @@ jobs:
         run: |
           for file in $TARGETS; do
             echo "::group::Auditing $file"
-            capsid lint "$file" --catalog catalog.json
+            capsideo lint "$file" --catalog catalog.json
             echo "::endgroup::"
           done
 
@@ -65,7 +65,7 @@ jobs:
         run: |
           for file in $TARGETS; do
             echo "::group::Building and testing $file"
-            capsid build "$file" --test
+            capsideo build "$file" --test
             echo "::endgroup::"
           done
 
@@ -79,13 +79,13 @@ jobs:
         with:
           script: |
             const changed = process.env.TARGETS.split(/\s+/).filter(Boolean);
-            let body = "### 🧬 Capsid Bot: Recipe Verification Passed! 🎉\n\n";
+            let body = "### 🧬 Capsideo Bot: Recipe Verification Passed! 🎉\n\n";
             body += "| File | Status | Security Audit | Automated Test |\n";
             body += "| :--- | :--- | :--- | :--- |\n";
             for (const file of changed) {
               body += `| \`${file}\` | ✔ Approved | ✔ Hardened Non-Root & Tini | ✔ Exit Code 0 |\n`;
             }
-            body += "\n*This PR is compliant with Capsid security policies and ready for maintainer merge.*";
+            body += "\n*This PR is compliant with Capsideo security policies and ready for maintainer merge.*";
             await github.rest.issues.createComment({
               issue_number: context.issue.number,
               owner: context.repo.owner,

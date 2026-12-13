@@ -3,7 +3,7 @@
 __pycache__/
 
 # Build outputs
-.capsid-build/
+.capsideo-build/
 _site/
 *.sif
 *.tar.gz
