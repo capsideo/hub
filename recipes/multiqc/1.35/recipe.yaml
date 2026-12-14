@@ -1,0 +1,26 @@
+name: multiqc
+version: '1.35'
+description: Create aggregate bioinformatics analysis reports across many samples
+  and tools
+homepage: https://pypi.org/project/multiqc/
+license: GPL-3.0-only
+categories:
+- bioinformatics
+- genomics
+- python
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: multiqc==1.35
+  dependencies:
+    build:
+    - build-essential
+    run: []
+test:
+  command: python -c 'import multiqc; print("multiqc OK")'
+  expected_output: multiqc OK
+labels:
+  capsideo_bot: weekly-bioconda-biocontainer-robot
+  upstream_biocontainer: quay.io/biocontainers/multiqc:1.35--pyhdfd78af_2
