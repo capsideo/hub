@@ -1,0 +1,20 @@
+name: seqkit
+version: 2.14.0
+description: A cross-platform and ultrafast toolkit for FASTA/Q file manipulation.
+homepage: https://github.com/shenwei356/seqkit
+license: MIT
+categories:
+- bioinformatics
+- bioconda-migrated
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - seqkit==2.14.0
+test:
+  command: seqkit version --help
+labels:
+  capsideo_bot: weekly-bioconda-biocontainer-robot
+  upstream_biocontainer: quay.io/biocontainers/seqkit:2.14.0--hb192632_0

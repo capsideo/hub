@@ -1,0 +1,20 @@
+name: minimap2
+version: '2.31'
+description: A versatile pairwise aligner for genomic and spliced nucleotide sequences.
+homepage: https://github.com/lh3/minimap2
+license: MIT
+categories:
+- bioinformatics
+- bioconda-migrated
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - minimap2==2.31
+test:
+  command: minimap2 2>&1 | grep 'Usage'
+labels:
+  capsideo_bot: weekly-bioconda-biocontainer-robot
+  upstream_biocontainer: quay.io/biocontainers/minimap2:2.31--h118bc1c_0
