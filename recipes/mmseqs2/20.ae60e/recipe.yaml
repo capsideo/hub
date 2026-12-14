@@ -1,0 +1,25 @@
+name: mmseqs2
+version: 20.ae60e
+description: 'MMseqs2: ultra fast and sensitive sequence search and clustering suite'
+homepage: https://github.com/soedinglab/mmseqs2
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mmseqs2==20.ae60e
+test:
+  command: mmseqs version
+  expected_output: 20.ae60e
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mmseqs2/README.html
+  nf_core_modules: '14'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mmseqs2:20.ae60e--he833c27_0

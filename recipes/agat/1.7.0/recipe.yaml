@@ -1,0 +1,26 @@
+name: agat
+version: 1.7.0
+description: Another Gff Analysis Toolkit (AGAT). Suite of tools to handle gene annotations
+  in any GTF/GFF format.
+homepage: https://github.com/NBISweden/AGAT
+license: GPLv3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - agat==1.7.0
+test:
+  command: agat --version | sed 's/v//'
+  expected_output: 1.7.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/agat/README.html
+  nf_core_modules: '14'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/agat:1.7.0--pl5321hdfd78af_0

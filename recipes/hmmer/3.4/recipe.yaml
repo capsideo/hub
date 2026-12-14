@@ -1,0 +1,25 @@
+name: hmmer
+version: '3.4'
+description: Biosequence analysis using profile hidden Markov models.
+homepage: http://hmmer.org
+license: BSD
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hmmer==3.4
+test:
+  command: hmmsearch -h | grep -o '^# HMMER [0-9.]*' | cut -d' ' -f3
+  expected_output: '3.4'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hmmer/README.html
+  nf_core_modules: '20'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hmmer:3.4--h7d74f8d_5

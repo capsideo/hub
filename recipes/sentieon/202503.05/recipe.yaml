@@ -1,0 +1,26 @@
+name: sentieon
+version: '202503.05'
+description: Accelerated performance bioinformatics tools for mapping and variant
+  calling.
+homepage: https://www.sentieon.com
+license: Commercial (requires license for use; redistribution allowed)
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - sentieon==202503.05
+test:
+  command: sentieon driver --version | sed "s/.*-//g"
+  expected_output: '202503.05'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sentieon/README.html
+  nf_core_modules: '22'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sentieon:202503.05--h633679f_0

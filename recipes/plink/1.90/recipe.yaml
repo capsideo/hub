@@ -1,0 +1,25 @@
+name: plink
+version: '1.90'
+description: Whole genome association analysis toolset (PLINK 1.9).
+homepage: https://www.cog-genomics.org/plink/1.9
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - plink==1.90
+test:
+  command: command -v plink >/dev/null && ( plink --version 2>&1 | sed 's/^PLINK v//;s/
+    .*//' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/plink/README.html
+  nf_core_modules: '16'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/plink:1.90--hb500b64_0

@@ -1,0 +1,25 @@
+name: picard
+version: 3.5.0
+description: Java tools for working with NGS data in the BAM format
+homepage: http://broadinstitute.github.io/picard/
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - picard==3.5.0
+test:
+  command: picard AddOrReplaceReadGroups --version 2>&1 | sed -n 's/.*Version://p'
+  expected_output: 3.5.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/picard/README.html
+  nf_core_modules: '27'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/picard:3.5.0--hdfd78af_1

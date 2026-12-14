@@ -1,0 +1,25 @@
+name: htslib
+version: '1.25'
+description: C library for high-throughput sequencing data formats.
+homepage: https://github.com/samtools/htslib
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - htslib==1.25
+test:
+  command: bgzip --version 2>&1 | head -1 | sed 's/bgzip (htslib) //'
+  expected_output: '1.25'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/htslib/README.html
+  nf_core_modules: '145'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/htslib:1.25--ha79157c_0

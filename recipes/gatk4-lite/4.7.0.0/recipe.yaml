@@ -1,0 +1,24 @@
+name: gatk4-lite
+version: 4.7.0.0
+description: GATK4 published local JAR with a compact Java 17 runtime
+homepage: https://github.com/broadinstitute/gatk
+license: Apache-2.0 AND (GPL-2.0-or-later WITH Classpath-exception-2.0)
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gatk4-lite==4.7.0.0
+test:
+  command: gatk --version | sed -n '/GATK.*v/s/.*v//p'
+  expected_output: 4.7.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gatk4-lite/README.html
+  nf_core_modules: '60'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gatk4-lite:4.7.0.0--h9ee0642_1
