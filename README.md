@@ -113,10 +113,12 @@ described in [docs/maintainers.md](docs/maintainers.md).
 
 ## Upstream robot
 
-Every Friday at 04:00 UTC, `friday-robot-sync` checks Bioconda for tools and versions released in the
-previous week, generates Capsideo recipes for them, lints them, and opens a pull request with a report.
+Every Friday at 04:00 UTC, `friday-robot-sync` looks for a newer upstream version of every tool in
+the hub (Bioconda, or PyPI for tools built from PyPI), whenever it was released, and for tools added
+to Bioconda in the previous week. It generates Capsideo recipes for them (a new version starts from
+the tool's newest recipe), locks, builds and tests each one, and opens a pull request with a report.
 Nothing is published until a maintainer reviews and merges that pull request. Existing recipes are
-never modified by the robot.
+never modified by the robot: older versions stay available.
 
 The same check can be run locally:
 

@@ -66,12 +66,14 @@ base images or the apt snapshot, or after refreshing lockfiles.
 
 ## Robot pull requests
 
-`friday-robot-sync` opens a pull request every Friday with recipes generated from new Bioconda
-releases. Before merging:
+`friday-robot-sync` opens a pull request every Friday with a recipe for the newest upstream version
+of every tool the hub carries, when the hub is behind, and for tools added to Bioconda that week.
+Each recipe in the pull request was locked, built and tested on linux/amd64 by the workflow; the
+report lists those that failed and were left out. Before merging:
 
-- Review each recipe as you would a contribution, particularly the test command and license.
-- Generate the lockfiles (`capsideo lock`) and commit them to the robot's branch.
-- Remove recipes that fail or are not wanted before merging.
+- Review each recipe as you would a contribution, particularly the test command and license. A new
+  version keeps its predecessor's recipe, so check the upstream changelog for changed commands.
+- Remove recipes that are not wanted before merging.
 
 ## Issue submissions
 
