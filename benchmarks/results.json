@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-13T21:26:07Z",
+  "measured_at": "2026-12-14T12:12:35Z",
   "platform": "linux/amd64",
   "scanner": {
     "image": "aquasec/trivy:0.75.0",
@@ -7,14 +7,14 @@
       "Version": "0.75.0",
       "VulnerabilityDB": {
         "Version": 2,
-        "NextUpdate": "2026-12-14T19:11:20.665018556Z",
-        "UpdatedAt": "2026-12-13T19:11:20.665019061Z",
-        "DownloadedAt": "2026-12-13T20:29:39.827631482Z"
+        "NextUpdate": "2026-12-15T07:10:27.921487385Z",
+        "UpdatedAt": "2026-12-14T07:10:27.921487845Z",
+        "DownloadedAt": "2026-12-14T12:01:47.636832807Z"
       }
     }
   },
   "sources": {
-    "capsid": "Capsid",
+    "capsideo": "Capsideo",
     "biocontainers": "BioContainers",
     "staphb": "StaPH-B"
   },
@@ -23,16 +23,16 @@
       "tool": "samtools",
       "version": "1.25",
       "images": {
-        "capsid": {
-          "ref": "ghcr.io/labiomics/capsid/samtools:1.25",
-          "digest": "sha256:4fc454c5aa1abc9977b98a5d7635e88fffb5baaa7786d0a9b4e9e687ff52a0b5",
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/samtools:1.25",
+          "digest": "sha256:130a499c60930f3875d7059300e9f69a08066dae7826f57ac2c827336e8102a7",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 65373095,
-          "uncompressed_bytes": 257589665,
+          "compressed_bytes": 65373127,
+          "uncompressed_bytes": 257589697,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -105,16 +105,16 @@
       "tool": "bwa",
       "version": "0.7.19",
       "images": {
-        "capsid": {
-          "ref": "ghcr.io/labiomics/capsid/bwa:0.7.19",
-          "digest": "sha256:b324387e570d6e99fb2bc0651e7098ece5e5935dd527675ca307ed9dbf49ed89",
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/bwa:0.7.19",
+          "digest": "sha256:3c0b67cb9507faaf550a9da023d12bbfb025db660474cfbb5d805d88c473d211",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 38744116,
-          "uncompressed_bytes": 172166702,
+          "compressed_bytes": 38744169,
+          "uncompressed_bytes": 172166755,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -226,16 +226,16 @@
       "tool": "fastp",
       "version": "1.4.0",
       "images": {
-        "capsid": {
-          "ref": "ghcr.io/labiomics/capsid/fastp:1.4.0",
-          "digest": "sha256:8f43451a2e92bdd5e715ea9a454112fb19862049f2290a744ccd3f61f8dccb56",
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/fastp:1.4.0",
+          "digest": "sha256:df940ccd317ed622c5f78cf7834bf83cf6b44797b5d881e3feb73219247a0a89",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 38112166,
-          "uncompressed_bytes": 152328606,
+          "compressed_bytes": 38112222,
+          "uncompressed_bytes": 152328662,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -347,16 +347,16 @@
       "tool": "multiqc",
       "version": "1.25.1",
       "images": {
-        "capsid": {
-          "ref": "ghcr.io/labiomics/capsid/multiqc:1.25.1",
-          "digest": "sha256:f112869356fb7cd27ec732fc6aa04e2c58a42ba723bed59475b6d454d4d8a03a",
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/multiqc:1.25.1",
+          "digest": "sha256:6c8416dbe5e937319e57663d674f423f46e3d5a4d3fe2d94f7a3594ef93b39ed",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 99874061,
-          "uncompressed_bytes": 464429827,
+          "compressed_bytes": 99874093,
+          "uncompressed_bytes": 464429859,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -398,7 +398,7 @@
           ],
           "layers": 4,
           "compressed_bytes": 302042416,
-          "uncompressed_bytes": 1494749383,
+          "uncompressed_bytes": 1494757575,
           "user": "root (unset)",
           "runs_as_root": true,
           "cosign_signature": false,
@@ -438,16 +438,16 @@
       "tool": "minimap2",
       "version": "2.28",
       "images": {
-        "capsid": {
-          "ref": "ghcr.io/labiomics/capsid/minimap2:2.28",
-          "digest": "sha256:0639ef6ed455eb76ad9e2a1d9f9789dc453458941884d5ab709d308719d98fac",
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/minimap2:2.28",
+          "digest": "sha256:fed77f3f9da701a50bcd2805ea408bb59eb719890ba9661e6c13a4f5ba9167b5",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 120930708,
-          "uncompressed_bytes": 519233423,
+          "compressed_bytes": 120930754,
+          "uncompressed_bytes": 519237565,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -559,16 +559,16 @@
       "tool": "bcftools",
       "version": "1.21",
       "images": {
-        "capsid": {
-          "ref": "ghcr.io/labiomics/capsid/bcftools:1.21",
-          "digest": "sha256:a1e37b44721da2edeec176e39d6801f2356ad3c1855f155ba617bdc1454542f2",
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/bcftools:1.21",
+          "digest": "sha256:05236fa892569a841fe0220700846e017b8af3474a485265c272dea9436e17a9",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 102261431,
-          "uncompressed_bytes": 431399089,
+          "compressed_bytes": 102261453,
+          "uncompressed_bytes": 431399111,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -677,19 +677,260 @@
       }
     },
     {
-      "tool": "seqkit",
-      "version": "2.8.2",
+      "tool": "bcftools",
+      "version": "1.25",
       "images": {
-        "capsid": {
-          "ref": "ghcr.io/labiomics/capsid/seqkit:2.8.2",
-          "digest": "sha256:cfa79b852f167bede4352b4244bcba8bce4256f3d58913d48285a57b33fe65d5",
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/bcftools:1.25",
+          "digest": "sha256:15060070801f0c7c4d153ced54b7553bfec3c829a19659e43e68af089bda127a",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 28582607,
-          "uncompressed_bytes": 107221188,
+          "compressed_bytes": 102359041,
+          "uncompressed_bytes": 431697403,
+          "user": "1000:1000",
+          "runs_as_root": false,
+          "cosign_signature": true,
+          "cosign_attestation": true,
+          "os": "debian 12.15",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 62,
+          "packages_by_type": {
+            "conda-pkg": 33,
+            "debian": 29
+          },
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 3,
+            "MEDIUM": 31,
+            "LOW": 23,
+            "UNKNOWN": 3
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 105,
+          "vulnerabilities_by_type": {
+            "debian": 60
+          }
+        },
+        "biocontainers": {
+          "ref": "quay.io/biocontainers/bcftools:1.25--h118bc1c_1",
+          "digest": "sha256:8c35865074cbcbeb59217e9cf1f7819ccc12301811bf0c086d57b364f3fa175b",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 3,
+          "compressed_bytes": 89104461,
+          "uncompressed_bytes": 367289149,
+          "user": "root (unset)",
+          "runs_as_root": true,
+          "cosign_signature": false,
+          "cosign_attestation": false,
+          "os": "debian 12.5",
+          "os_eosl": false,
+          "os_package_db": false,
+          "packages": 0,
+          "packages_by_type": {},
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 0,
+          "vulnerabilities_by_type": {}
+        },
+        "staphb": {
+          "ref": "staphb/bcftools:1.25",
+          "digest": "sha256:45d072bc4dc375d7905cefae9572643d98151661be38f82ee6d93d842f9e4c02",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 5,
+          "compressed_bytes": 56112246,
+          "uncompressed_bytes": 236779860,
+          "user": "root (unset)",
+          "runs_as_root": true,
+          "cosign_signature": false,
+          "cosign_attestation": false,
+          "os": "ubuntu 24.04",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 119,
+          "packages_by_type": {
+            "ubuntu": 119
+          },
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 1,
+            "MEDIUM": 67,
+            "LOW": 4,
+            "UNKNOWN": 0
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 1,
+            "MEDIUM": 39,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 168,
+          "vulnerabilities_by_type": {
+            "ubuntu": 72
+          }
+        }
+      }
+    },
+    {
+      "tool": "samtools",
+      "version": "1.19",
+      "images": {
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/samtools:1.19",
+          "digest": "sha256:1e69dfa16c6b2ba17ed982c61f26cd88c11c203e4103771e3e1dd6a54f61808a",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 12,
+          "compressed_bytes": 47357814,
+          "uncompressed_bytes": 191921520,
+          "user": "1000:1000",
+          "runs_as_root": false,
+          "cosign_signature": true,
+          "cosign_attestation": true,
+          "os": "debian 12.15",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 57,
+          "packages_by_type": {
+            "conda-pkg": 28,
+            "debian": 29
+          },
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 3,
+            "MEDIUM": 31,
+            "LOW": 23,
+            "UNKNOWN": 3
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 105,
+          "vulnerabilities_by_type": {
+            "debian": 60
+          }
+        },
+        "biocontainers": {
+          "ref": "quay.io/biocontainers/samtools:1.19--h50ea8bc_0",
+          "digest": "sha256:6316633d8c81702f50bb09f84a5a98b974ec6b986e51256647723c101db59dea",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 3,
+          "compressed_bytes": 26763722,
+          "uncompressed_bytes": 105751738,
+          "user": "root (unset)",
+          "runs_as_root": true,
+          "cosign_signature": false,
+          "cosign_attestation": false,
+          "os": "debian 12.2",
+          "os_eosl": false,
+          "os_package_db": false,
+          "packages": 0,
+          "packages_by_type": {},
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 0,
+          "vulnerabilities_by_type": {}
+        },
+        "staphb": {
+          "ref": "staphb/samtools:1.19",
+          "digest": "sha256:cb21b9d0909f26173d8bae50598a5c24e4027ed0e8d5f978be1fb9da73e6a366",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 4,
+          "compressed_bytes": 159599107,
+          "uncompressed_bytes": 678071882,
+          "user": "root (unset)",
+          "runs_as_root": true,
+          "cosign_signature": false,
+          "cosign_attestation": false,
+          "os": "ubuntu 22.04",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 281,
+          "packages_by_type": {
+            "ubuntu": 281
+          },
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 8,
+            "MEDIUM": 438,
+            "LOW": 120,
+            "UNKNOWN": 0
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 8,
+            "MEDIUM": 354,
+            "LOW": 103,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 1083,
+          "vulnerabilities_by_type": {
+            "ubuntu": 566
+          }
+        }
+      }
+    },
+    {
+      "tool": "seqkit",
+      "version": "2.8.2",
+      "images": {
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/seqkit:2.8.2",
+          "digest": "sha256:d128f3e6bb061f01fef1ac66d04dbd9f6ba2aafa9b9fb3400740f1458fe83153",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "layers": 12,
+          "compressed_bytes": 28582622,
+          "uncompressed_bytes": 107221203,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -809,16 +1050,16 @@
       "tool": "bedtools",
       "version": "2.31.1",
       "images": {
-        "capsid": {
-          "ref": "ghcr.io/labiomics/capsid/bedtools:2.31.1",
-          "digest": "sha256:ff34567768384570b3da05a2921330287b00f1a5c5a8a7c0429487d37b531e0b",
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/bedtools:2.31.1",
+          "digest": "sha256:912658f990d84a2a9980a606e438e3b7b6268a4b9346ff6bec0613054eb2544a",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 33763039,
-          "uncompressed_bytes": 129273047,
+          "compressed_bytes": 33763064,
+          "uncompressed_bytes": 129273072,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -930,16 +1171,16 @@
       "tool": "cutadapt",
       "version": "5.2",
       "images": {
-        "capsid": {
-          "ref": "ghcr.io/labiomics/capsid/cutadapt:5.2",
-          "digest": "sha256:0fed86650ffc9fc871487347f34c71b84955ac361398ebe0ceee591608ab3be1",
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/cutadapt:5.2",
+          "digest": "sha256:8bf0b4f43609f39ac4b1d0c6dba9d1115a98b13285470d29c4b8d21da5c7907c",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 38417796,
-          "uncompressed_bytes": 152773497,
+          "compressed_bytes": 38417818,
+          "uncompressed_bytes": 152773519,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -1058,9 +1299,9 @@
         "debian": 129
       },
       "used_by": [
-        "capsid"
+        "capsideo"
       ],
-      "note": "source of the Debian packages in Capsid runtimes, which keep only the subset each tool needs"
+      "note": "source of the Debian packages in Capsideo runtimes, which keep only the subset each tool needs"
     },
     {
       "ref": "ubuntu:22.04",

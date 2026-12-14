@@ -52,6 +52,18 @@ tools:
       capsideo: ghcr.io/capsideo/bcftools:1.21
       biocontainers: quay.io/biocontainers/bcftools:1.21--h3a4d415_1
       staphb: staphb/bcftools:1.21
+  - tool: bcftools
+    version: "1.25"
+    images:
+      capsideo: ghcr.io/capsideo/bcftools:1.25
+      biocontainers: quay.io/biocontainers/bcftools:1.25--h118bc1c_1
+      staphb: staphb/bcftools:1.25
+  - tool: samtools
+    version: "1.19"
+    images:
+      capsideo: ghcr.io/capsideo/samtools:1.19
+      biocontainers: quay.io/biocontainers/samtools:1.19--h50ea8bc_0
+      staphb: staphb/samtools:1.19
   - tool: seqkit
     version: "2.8.2"
     images:
