@@ -22,7 +22,7 @@ env:
   # Must match capsideo/project.py REGISTRY
   REGISTRY: ghcr.io/capsideo
   # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: 128590250566ac5158909f186dd7124817627d63
+  CAPSIDEO_REF: f6722ed70f95e746581c3e9efbfe30e66d77db16
 
 permissions:
   contents: read
