@@ -40,12 +40,24 @@ tools:
     images:
       capsideo: ghcr.io/capsideo/multiqc:1.25.1
       biocontainers: quay.io/biocontainers/multiqc:1.25.1--pyhdfd78af_0
+  - tool: multiqc
+    version: "1.35"
+    images:
+      capsideo: ghcr.io/capsideo/multiqc:1.35
+      biocontainers: quay.io/biocontainers/multiqc:1.35--pyhdfd78af_2
+      staphb: staphb/multiqc:1.35
   - tool: minimap2
     version: "2.28"
     images:
       capsideo: ghcr.io/capsideo/minimap2:2.28
       biocontainers: quay.io/biocontainers/minimap2:2.28--h577a1d6_4
       staphb: staphb/minimap2:2.28
+  - tool: minimap2
+    version: "2.31"
+    images:
+      capsideo: ghcr.io/capsideo/minimap2:2.31
+      biocontainers: quay.io/biocontainers/minimap2:2.31--h118bc1c_0
+      staphb: staphb/minimap2:2.31
   - tool: bcftools
     version: "1.21"
     images:
@@ -70,6 +82,12 @@ tools:
       capsideo: ghcr.io/capsideo/seqkit:2.8.2
       biocontainers: quay.io/biocontainers/seqkit:2.8.2--h9ee0642_1
       staphb: staphb/seqkit:2.8.2
+  - tool: seqkit
+    version: "2.14.0"
+    images:
+      capsideo: ghcr.io/capsideo/seqkit:2.14.0
+      biocontainers: quay.io/biocontainers/seqkit:2.14.0--hb192632_0
+      staphb: staphb/seqkit:2.14.0
   - tool: bedtools
     version: "2.31.1"
     images:

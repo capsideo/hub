@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-14T12:12:35Z",
+  "measured_at": "2026-12-14T21:31:29Z",
   "platform": "linux/amd64",
   "scanner": {
     "image": "aquasec/trivy:0.75.0",
@@ -189,7 +189,7 @@
           ],
           "layers": 3,
           "compressed_bytes": 30282931,
-          "uncompressed_bytes": 119363599,
+          "uncompressed_bytes": 119367695,
           "user": "root (unset)",
           "runs_as_root": true,
           "cosign_signature": false,
@@ -349,14 +349,14 @@
       "images": {
         "capsideo": {
           "ref": "ghcr.io/capsideo/multiqc:1.25.1",
-          "digest": "sha256:6c8416dbe5e937319e57663d674f423f46e3d5a4d3fe2d94f7a3594ef93b39ed",
+          "digest": "sha256:fb6bd65fa869ad8229f775d0d60ebc65b0a6d69d4f1240b52b42a9dd2aadd11d",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 99874093,
-          "uncompressed_bytes": 464429859,
+          "compressed_bytes": 98166034,
+          "uncompressed_bytes": 455533320,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -364,30 +364,29 @@
           "os": "debian 12.15",
           "os_eosl": false,
           "os_package_db": true,
-          "packages": 104,
+          "packages": 103,
           "packages_by_type": {
             "debian": 50,
             "node-pkg": 1,
-            "python-pkg": 53
+            "python-pkg": 52
           },
           "vulnerabilities": {
             "CRITICAL": 2,
             "HIGH": 21,
-            "MEDIUM": 60,
-            "LOW": 38,
+            "MEDIUM": 55,
+            "LOW": 37,
             "UNKNOWN": 6
           },
           "vulnerabilities_fixable": {
             "CRITICAL": 0,
             "HIGH": 0,
-            "MEDIUM": 5,
-            "LOW": 1,
+            "MEDIUM": 0,
+            "LOW": 0,
             "UNKNOWN": 0
           },
-          "vulnerability_package_pairs": 248,
+          "vulnerability_package_pairs": 242,
           "vulnerabilities_by_type": {
-            "debian": 121,
-            "python-pkg": 6
+            "debian": 121
           }
         },
         "biocontainers": {
@@ -398,7 +397,7 @@
           ],
           "layers": 4,
           "compressed_bytes": 302042416,
-          "uncompressed_bytes": 1494757575,
+          "uncompressed_bytes": 1494753479,
           "user": "root (unset)",
           "runs_as_root": true,
           "cosign_signature": false,
@@ -435,6 +434,140 @@
       }
     },
     {
+      "tool": "multiqc",
+      "version": "1.35",
+      "images": {
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/multiqc:1.35",
+          "digest": "sha256:fe49dc631075198a1c425840972f7bb42d91c578149aa3327aea66b2ff1a331c",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "layers": 12,
+          "compressed_bytes": 369594784,
+          "uncompressed_bytes": 1543790487,
+          "user": "1000:1000",
+          "runs_as_root": false,
+          "cosign_signature": true,
+          "cosign_attestation": true,
+          "os": "debian 12.15",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 120,
+          "packages_by_type": {
+            "debian": 50,
+            "node-pkg": 3,
+            "python-pkg": 67
+          },
+          "vulnerabilities": {
+            "CRITICAL": 2,
+            "HIGH": 21,
+            "MEDIUM": 55,
+            "LOW": 37,
+            "UNKNOWN": 6
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 242,
+          "vulnerabilities_by_type": {
+            "debian": 121
+          }
+        },
+        "biocontainers": {
+          "ref": "quay.io/biocontainers/multiqc:1.35--pyhdfd78af_2",
+          "digest": "sha256:ceace1ca5329886d92600c225d34a523020c163b1599403e44c8d895d2dfb2a2",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 4,
+          "compressed_bytes": 437966815,
+          "uncompressed_bytes": 1966672758,
+          "user": "root (unset)",
+          "runs_as_root": true,
+          "cosign_signature": false,
+          "cosign_attestation": false,
+          "os": "debian 12.5",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 537,
+          "packages_by_type": {
+            "debian": 134,
+            "node-pkg": 3,
+            "python-pkg": 73,
+            "rustbinary": 327
+          },
+          "vulnerabilities": {
+            "CRITICAL": 19,
+            "HIGH": 112,
+            "MEDIUM": 181,
+            "LOW": 118,
+            "UNKNOWN": 19
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 17,
+            "HIGH": 82,
+            "MEDIUM": 105,
+            "LOW": 40,
+            "UNKNOWN": 5
+          },
+          "vulnerability_package_pairs": 725,
+          "vulnerabilities_by_type": {
+            "debian": 392,
+            "python-pkg": 53,
+            "rustbinary": 4
+          }
+        },
+        "staphb": {
+          "ref": "staphb/multiqc:1.35",
+          "digest": "sha256:504b2ab78e0415b6952cb32fd2b439866e064b2ae934d7b14cee9a578d1202c0",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 5,
+          "compressed_bytes": 388147615,
+          "uncompressed_bytes": 1693572730,
+          "user": "root (unset)",
+          "runs_as_root": true,
+          "cosign_signature": false,
+          "cosign_attestation": false,
+          "os": "ubuntu 24.04",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 171,
+          "packages_by_type": {
+            "node-pkg": 3,
+            "python-pkg": 56,
+            "ubuntu": 112
+          },
+          "vulnerabilities": {
+            "CRITICAL": 6,
+            "HIGH": 39,
+            "MEDIUM": 242,
+            "LOW": 21,
+            "UNKNOWN": 0
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 6,
+            "HIGH": 39,
+            "MEDIUM": 183,
+            "LOW": 16,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 550,
+          "vulnerabilities_by_type": {
+            "python-pkg": 59,
+            "ubuntu": 249
+          }
+        }
+      }
+    },
+    {
       "tool": "minimap2",
       "version": "2.28",
       "images": {
@@ -447,7 +580,7 @@
           ],
           "layers": 12,
           "compressed_bytes": 120930754,
-          "uncompressed_bytes": 519237565,
+          "uncompressed_bytes": 519233469,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -551,6 +684,127 @@
           "vulnerability_package_pairs": 575,
           "vulnerabilities_by_type": {
             "ubuntu": 292
+          }
+        }
+      }
+    },
+    {
+      "tool": "minimap2",
+      "version": "2.31",
+      "images": {
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/minimap2:2.31",
+          "digest": "sha256:becc22455770de7c8b68052cdae11c4c5021fb67c6b997cd5d8a57f3da121c2a",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "layers": 12,
+          "compressed_bytes": 121033807,
+          "uncompressed_bytes": 519574090,
+          "user": "1000:1000",
+          "runs_as_root": false,
+          "cosign_signature": true,
+          "cosign_attestation": true,
+          "os": "debian 12.15",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 39,
+          "packages_by_type": {
+            "conda-pkg": 10,
+            "debian": 29
+          },
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 3,
+            "MEDIUM": 31,
+            "LOW": 23,
+            "UNKNOWN": 3
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 105,
+          "vulnerabilities_by_type": {
+            "debian": 60
+          }
+        },
+        "biocontainers": {
+          "ref": "quay.io/biocontainers/minimap2:2.31--h118bc1c_0",
+          "digest": "sha256:f7e4a9a17912eea542500988ee96013e37a887b3746673636f2773cc81052590",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 3,
+          "compressed_bytes": 183590518,
+          "uncompressed_bytes": 742777191,
+          "user": "root (unset)",
+          "runs_as_root": true,
+          "cosign_signature": false,
+          "cosign_attestation": false,
+          "os": "debian 12.5",
+          "os_eosl": false,
+          "os_package_db": false,
+          "packages": 0,
+          "packages_by_type": {},
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 0,
+          "vulnerabilities_by_type": {}
+        },
+        "staphb": {
+          "ref": "staphb/minimap2:2.31",
+          "digest": "sha256:f8615702481934e1f48e999bd68faf8c6b1734900d61b273d6e1eafa37f095ac",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 4,
+          "compressed_bytes": 34908467,
+          "uncompressed_bytes": 132631887,
+          "user": "root (unset)",
+          "runs_as_root": true,
+          "cosign_signature": false,
+          "cosign_attestation": false,
+          "os": "ubuntu 24.04",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 95,
+          "packages_by_type": {
+            "ubuntu": 95
+          },
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 3,
+            "MEDIUM": 100,
+            "LOW": 20,
+            "UNKNOWN": 0
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 3,
+            "MEDIUM": 76,
+            "LOW": 15,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 220,
+          "vulnerabilities_by_type": {
+            "ubuntu": 123
           }
         }
       }
@@ -884,7 +1138,7 @@
           ],
           "layers": 4,
           "compressed_bytes": 159599107,
-          "uncompressed_bytes": 678071882,
+          "uncompressed_bytes": 678075978,
           "user": "root (unset)",
           "runs_as_root": true,
           "cosign_signature": false,
@@ -1047,6 +1301,129 @@
       }
     },
     {
+      "tool": "seqkit",
+      "version": "2.14.0",
+      "images": {
+        "capsideo": {
+          "ref": "ghcr.io/capsideo/seqkit:2.14.0",
+          "digest": "sha256:d776894b8caf20c64164d21bbe6832e2efd57a160a4c6ea22b61ef49d5fcdf10",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "layers": 12,
+          "compressed_bytes": 29659958,
+          "uncompressed_bytes": 111767851,
+          "user": "1000:1000",
+          "runs_as_root": false,
+          "cosign_signature": true,
+          "cosign_attestation": true,
+          "os": "debian 12.15",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 30,
+          "packages_by_type": {
+            "conda-pkg": 1,
+            "debian": 29
+          },
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 3,
+            "MEDIUM": 31,
+            "LOW": 23,
+            "UNKNOWN": 3
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 105,
+          "vulnerabilities_by_type": {
+            "debian": 60
+          }
+        },
+        "biocontainers": {
+          "ref": "quay.io/biocontainers/seqkit:2.14.0--hb192632_0",
+          "digest": "sha256:45fb535880be37dfed5be5517111fb8bfdd6234ef36e725b126a6131b1af2ef0",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 3,
+          "compressed_bytes": 14273305,
+          "uncompressed_bytes": 47275528,
+          "user": "root (unset)",
+          "runs_as_root": true,
+          "cosign_signature": false,
+          "cosign_attestation": false,
+          "os": "debian 12.5",
+          "os_eosl": false,
+          "os_package_db": false,
+          "packages": 0,
+          "packages_by_type": {},
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 0,
+            "MEDIUM": 0,
+            "LOW": 0,
+            "UNKNOWN": 0
+          },
+          "vulnerability_package_pairs": 0,
+          "vulnerabilities_by_type": {}
+        },
+        "staphb": {
+          "ref": "staphb/seqkit:2.14.0",
+          "digest": "sha256:8c81938cda0cbf4052ed9759c27561320966fbd92e5fdf20895e07062b109d58",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "layers": 4,
+          "compressed_bytes": 40278255,
+          "uncompressed_bytes": 153345292,
+          "user": "root (unset)",
+          "runs_as_root": true,
+          "cosign_signature": false,
+          "cosign_attestation": false,
+          "os": "ubuntu 24.04",
+          "os_eosl": false,
+          "os_package_db": true,
+          "packages": 151,
+          "packages_by_type": {
+            "gobinary": 54,
+            "ubuntu": 97
+          },
+          "vulnerabilities": {
+            "CRITICAL": 0,
+            "HIGH": 7,
+            "MEDIUM": 65,
+            "LOW": 6,
+            "UNKNOWN": 7
+          },
+          "vulnerabilities_fixable": {
+            "CRITICAL": 0,
+            "HIGH": 7,
+            "MEDIUM": 41,
+            "LOW": 1,
+            "UNKNOWN": 7
+          },
+          "vulnerability_package_pairs": 128,
+          "vulnerabilities_by_type": {
+            "gobinary": 25,
+            "ubuntu": 60
+          }
+        }
+      }
+    },
+    {
       "tool": "bedtools",
       "version": "2.31.1",
       "images": {
@@ -1173,14 +1550,14 @@
       "images": {
         "capsideo": {
           "ref": "ghcr.io/capsideo/cutadapt:5.2",
-          "digest": "sha256:8bf0b4f43609f39ac4b1d0c6dba9d1115a98b13285470d29c4b8d21da5c7907c",
+          "digest": "sha256:eff418aeef19859d45e6337a1ce5746674a3d15879ce0f513d71034f12a0e748",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
           ],
           "layers": 12,
-          "compressed_bytes": 38417818,
-          "uncompressed_bytes": 152773519,
+          "compressed_bytes": 36709782,
+          "uncompressed_bytes": 143877003,
           "user": "1000:1000",
           "runs_as_root": false,
           "cosign_signature": true,
@@ -1188,29 +1565,28 @@
           "os": "debian 12.15",
           "os_eosl": false,
           "os_package_db": true,
-          "packages": 58,
+          "packages": 57,
           "packages_by_type": {
             "debian": 50,
-            "python-pkg": 8
+            "python-pkg": 7
           },
           "vulnerabilities": {
             "CRITICAL": 2,
             "HIGH": 21,
-            "MEDIUM": 60,
-            "LOW": 38,
+            "MEDIUM": 55,
+            "LOW": 37,
             "UNKNOWN": 6
           },
           "vulnerabilities_fixable": {
             "CRITICAL": 0,
             "HIGH": 0,
-            "MEDIUM": 5,
-            "LOW": 1,
+            "MEDIUM": 0,
+            "LOW": 0,
             "UNKNOWN": 0
           },
-          "vulnerability_package_pairs": 248,
+          "vulnerability_package_pairs": 242,
           "vulnerabilities_by_type": {
-            "debian": 121,
-            "python-pkg": 6
+            "debian": 121
           }
         },
         "biocontainers": {
