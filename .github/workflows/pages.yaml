@@ -1,21 +1,16 @@
-name: Hub website
+name: Old website address
 
-# Builds the hub website (https://capsideo.github.io/hub/) with `capsideo site` and deploys it to
-# GitHub Pages. Called by publish-release after every publication (so new images and their digests
-# appear); also runs when this workflow changes and on demand. Nothing is committed: the site
-# is a build artefact.
+# The hub website moved to https://capsideo.github.io/ (built and deployed by the
+# capsideo/capsideo.github.io repository). This repository's Pages, the old address
+# https://capsideo.github.io/hub/, serves only a page that sends every path to the same path at the
+# new address. Runs when this workflow changes and on demand.
 
 on:
-  workflow_call:
   push:
     branches: [main]
     paths:
       - '.github/workflows/pages.yaml'
   workflow_dispatch:
-
-env:
-  # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: a1e07c997de31924e02d6dbead832ffaea74b18d
 
 permissions:
   contents: read
@@ -28,19 +23,28 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          ref: main
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
-      - name: Install Capsideo CLI
-        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
-      - name: Build site
-        run: capsideo site --hub . --out _site --resolve-digests
+      - name: Redirect page
+        run: |
+          mkdir -p _redirect
+          cat > _redirect/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en"><head><meta charset="utf-8">
+          <title>The Capsideo hub has moved</title>
+          <link rel="canonical" href="https://capsideo.github.io/">
+          <script>
+            var p = location.pathname.replace(/^\/hub(\/|$)/, '/');
+            location.replace('https://capsideo.github.io' + p + location.search + location.hash);
+          </script>
+          <noscript><meta http-equiv="refresh" content="0; url=https://capsideo.github.io/"></noscript>
+          </head><body>
+          <p>The Capsideo hub is now at <a href="https://capsideo.github.io/">https://capsideo.github.io/</a>.</p>
+          </body></html>
+          HTML
+          cp _redirect/index.html _redirect/404.html
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: _site
+          path: _redirect
 
   deploy:
     needs: build

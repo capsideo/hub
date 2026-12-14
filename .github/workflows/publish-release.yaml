@@ -22,7 +22,7 @@ env:
   # Must match capsideo/project.py REGISTRY
   REGISTRY: ghcr.io/capsideo
   # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: a1e07c997de31924e02d6dbead832ffaea74b18d
+  CAPSIDEO_REF: 30dd93827b405d5e26ed6e447c0921d9efbf6c9b
 
 permissions:
   contents: read
@@ -256,12 +256,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add catalog.json CATALOG.md
           git diff --staged --quiet || (git commit -m "chore(catalog): update central catalog [skip ci]" && git push)
-
-  site:
-    needs: [detect, publish, verify]
-    if: always() && needs.publish.result == 'success' && needs.verify.result == 'success'
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages.yaml

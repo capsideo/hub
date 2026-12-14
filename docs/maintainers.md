@@ -37,10 +37,10 @@ outside `recipes/` and `stacks/`, especially `.github/`.
 
 ## Updating the Capsideo engine
 
-All five workflows (`pr-audit`, `issue-submission`, `publish-release`, `friday-robot-sync`, `pages`) install
+All four workflows that run the engine (`pr-audit`, `issue-submission`, `publish-release`, `friday-robot-sync`) install
 Capsideo from the commit in `env.CAPSIDEO_REF`. To move to a new engine version:
 
-1. Update `CAPSIDEO_REF` to the full commit SHA in **all five** workflows in one pull request.
+1. Update `CAPSIDEO_REF` to the full commit SHA in **all four** workflows in one pull request.
 2. In the same pull request, regenerate the files that depend on the engine:
    ```bash
    uv tool install --force "git+https://github.com/capsideo/capsideo.git@<sha>"
@@ -91,10 +91,20 @@ capsideo catalog && capsideo docs
 
 ## Website
 
-The website at <https://capsideo.github.io/hub/> is built by the `pages` workflow with
-`capsideo site` after every publication (called by `publish-release`) and on demand
-(`gh workflow run pages.yaml`). It is not committed. The repository's Pages source must be set to
-**GitHub Actions** (Settings → Pages). To preview locally:
+The website at <https://capsideo.github.io/> is built and deployed by the `site` workflow of
+[capsideo/capsideo.github.io](https://github.com/capsideo/capsideo.github.io), not here, and is not
+committed anywhere. Every hour that workflow compares this repository's `main` commit and latest
+successful `publish-release` run with the build id the live site carries (`/build-id.txt`) and
+rebuilds when they differ, using the engine pinned by `CAPSIDEO_REF` in `publish-release.yaml`. It
+needs no credential. To publish at once, after a merge or a publication:
+
+```bash
+gh workflow run site.yaml -R capsideo/capsideo.github.io
+```
+
+The `pages` workflow of this repository deploys only a redirect from the old address,
+`https://capsideo.github.io/hub/<path>`, to `https://capsideo.github.io/<path>` (Pages source:
+**GitHub Actions**). To preview locally:
 
 ```bash
 capsideo site --hub . --out _site --resolve-digests

@@ -12,11 +12,11 @@ This repository holds the recipes (`recipes/<tool>/<version>/`), multi-tool stac
 lockfiles, and the pipeline that builds, tests, signs and publishes every image to
 `ghcr.io/capsideo`.
 
-- **Browse the tools:** the [hub website](https://capsideo.github.io/hub/) has a searchable
+- **Browse the tools:** the [hub website](https://capsideo.github.io/) has a searchable
   catalogue and one page per image (digest, locked closure, usage, verification); also
   [CATALOG.md](CATALOG.md) and the machine-readable [catalog.json](catalog.json).
-- **Guides:** [using the images](https://capsideo.github.io/hub/guide/using/index.html) and
-  [submitting a tool](https://capsideo.github.io/hub/guide/contributing/index.html).
+- **Guides:** [using the images](https://capsideo.github.io/guide/using/index.html) and
+  [submitting a tool](https://capsideo.github.io/guide/contributing/index.html).
 - **Add a tool or version:** [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Report a security issue:** [SECURITY.md](SECURITY.md).
 

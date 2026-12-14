@@ -22,7 +22,7 @@ on:
 
 env:
   # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: a1e07c997de31924e02d6dbead832ffaea74b18d
+  CAPSIDEO_REF: 30dd93827b405d5e26ed6e447c0921d9efbf6c9b
 
 permissions:
   contents: write
