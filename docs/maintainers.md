@@ -6,7 +6,7 @@ Tasks for people with write access to Capsideo Hub.
 - [Repository settings](#repository-settings)
 - [Updating the Capsideo engine](#updating-the-capsideo-engine)
 - [Republishing images](#republishing-images)
-- [Robot pull requests](#robot-pull-requests)
+- [The robot](#the-robot)
 - [Issue submissions](#issue-submissions)
 - [Regenerating the catalog](#regenerating-the-catalog)
 
@@ -26,8 +26,10 @@ outside `recipes/` and `stacks/`, especially `.github/`.
 - **Actions:** set "Fork pull request workflows" to require approval for first-time contributors, and
   keep the default `GITHUB_TOKEN` permissions read-only (workflows request what they need).
 - **Actions (organisation):** enable "Allow GitHub Actions to create and approve pull requests" in the
-  organisation's and this repository's Actions settings; the weekly robot opens its pull request with
+  organisation's and this repository's Actions settings; `issue-submission` opens its pull request with
   `GITHUB_TOKEN`.
+- **Branch protection and the robot:** the `robot` workflow pushes to `main` with `GITHUB_TOKEN`. If
+  `main` requires pull requests, allow GitHub Actions to bypass that rule, or the robot cannot commit.
 - **Packages:** allow public packages in the organisation (Settings → Packages → Package creation →
   Public), so images first published by `publish-release` inherit this repository's public visibility.
   `publish-release` checks that each image can be pulled anonymously; if one cannot, the run shows a
@@ -37,7 +39,7 @@ outside `recipes/` and `stacks/`, especially `.github/`.
 
 ## Updating the Capsideo engine
 
-All four workflows that run the engine (`pr-audit`, `issue-submission`, `publish-release`, `friday-robot-sync`) install
+All four workflows that run the engine (`pr-audit`, `issue-submission`, `publish-release`, `robot`) install
 Capsideo from the commit in `env.CAPSIDEO_REF`. To move to a new engine version:
 
 1. Update `CAPSIDEO_REF` to the full commit SHA in **all four** workflows in one pull request.
@@ -57,23 +59,29 @@ Capsideo from the commit in `env.CAPSIDEO_REF`. To move to a new engine version:
 
 Run the `publish-release` workflow manually (Actions → *Capsideo Hub Container Publisher* → *Run workflow*) with:
 
-- `targets: all` to rebuild every recipe and stack, or
+- `targets: all` to rebuild every recipe and stack (refused above 120 targets: GitHub runs at most 256
+  jobs per matrix and each target is verified on two architectures; republish in batches of paths), or
 - a space-separated list of paths, such as `recipes/samtools/1.25/recipe.yaml stacks/qc-stack.yaml`.
 
 Republishing pushes the same tags with new digests; users who pinned digests are not affected.
 Republish everything after an engine update that fixes image content, after a security update of the
 base images or the apt snapshot, or after refreshing lockfiles.
 
-## Robot pull requests
+## The robot
 
-`friday-robot-sync` opens a pull request every Friday with a recipe for the newest upstream version
-of every tool the hub carries, when the hub is behind, and for tools added to Bioconda that week.
-Each recipe in the pull request was locked, built and tested on linux/amd64 by the workflow; the
-report lists those that failed and were left out. Before merging:
+The `robot` workflow runs daily (see the README) and commits recipes to `main` without a pull request:
+a recipe is accepted only when it locks, builds and passes its test on amd64. Its run summary lists
+what was accepted, what is amd64-only, and what failed.
 
-- Review each recipe as you would a contribution, particularly the test command and license. A new
-  version keeps its predecessor's recipe, so check the upstream changelog for changed commands.
-- Remove recipes that are not wanted before merging.
+- **Run it by hand:** Actions → *Robot* → *Run workflow*. `limit` caps the recipes in one run (each
+  recipe uses two test jobs; a run must stay under GitHub's 256 jobs per matrix, so keep it at 120 or
+  less). `tools` restricts the run to named tools; `dry_run` only lists the candidates.
+- **Rejected versions:** [`robot/rejected.tsv`](../robot/rejected.tsv). Delete a line to retry that
+  version; fixing it by hand (a better test command, a missing dependency) is a normal pull request.
+- **Removing a tool:** delete its recipe directory and add its newest version to `robot/rejected.tsv`
+  so the robot does not propose it again.
+- **Review afterwards:** spot-check new recipes' test commands and licenses; a new version keeps its
+  predecessor's recipe, so check upstream changelogs for changed commands.
 
 ## Issue submissions
 

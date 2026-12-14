@@ -1,0 +1,240 @@
+name: Robot (nf-core tools and new versions)
+
+# Every day the robot:
+#   1. proposes the newest version of every tool in the hub, and new tools from nf-core/modules
+#      (the Bioconda packages its modules install, most used first);
+#   2. locks each recipe, then builds and tests its image on amd64 and on arm64 (native runners);
+#   3. commits to main the recipes that pass on amd64 (amd64-only when arm64 fails) and publishes them.
+# Tool versions that fail are listed in robot/rejected.tsv and not retried until upstream has a new one.
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Maximum number of recipes in this run'
+        required: false
+        default: '40'
+      tools:
+        description: 'Comma-separated tool names (default: decided by the robot)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Only list what the robot would do'
+        type: boolean
+        required: false
+        default: false
+
+env:
+  # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
+  CAPSIDEO_REF: 36c71b10d4c406646b5ff57697c4c766d0c431e6
+
+# One run at a time: two runs would propose the same recipes
+concurrency:
+  group: robot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    outputs:
+      recipes: ${{ steps.lock.outputs.recipes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fetch the nf-core/modules list of tools
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/nf-core/modules "$RUNNER_TEMP/nf-core"
+          git -C "$RUNNER_TEMP/nf-core" sparse-checkout set --no-cone \
+            '/modules/nf-core/**/environment.yml' '/modules/nf-core/**/main.nf'
+          echo "nf-core/modules $(git -C "$RUNNER_TEMP/nf-core" rev-parse --short HEAD)"
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install Capsideo CLI
+        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
+
+      - name: Propose recipes
+        env:
+          LIMIT: ${{ github.event.inputs.limit || '40' }}
+          TOOLS: ${{ github.event.inputs.tools || '' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
+        run: |
+          set -euo pipefail
+          [[ "$LIMIT" =~ ^[0-9]+$ ]] || { echo "::error::limit must be an integer"; exit 1; }
+          [[ "$TOOLS" =~ ^[A-Za-z0-9_.,-]*$ ]] || { echo "::error::tools: names separated by commas"; exit 1; }
+          capsideo bot sync --nf-core "$RUNNER_TEMP/nf-core" --rejected robot/rejected.tsv \
+            --limit "$LIMIT" ${TOOLS:+--tools "$TOOLS"} --recipes-dir recipes --catalog "$RUNNER_TEMP/catalog.json" \
+            --report report.md ${DRY_RUN:+"$DRY_RUN"}
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      # The lockfile covers every platform of the recipe; a recipe whose packages do not resolve
+      # for arm64 is narrowed to amd64 and locked again
+      - name: Lock
+        id: lock
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          set -uo pipefail
+          today=$(date -u +%F); run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          locked=()
+          for f in $(git ls-files --others --exclude-standard -- 'recipes/*/*/recipe.yaml'); do
+            d=$(dirname "$f"); name=$(basename "$(dirname "$d")"); ver=$(basename "$d")
+            if capsideo lock "$f" || { grep -q 'linux/arm64' "$f" && capsideo bot amd64-only "$f" && capsideo lock "$f"; }; then
+              locked+=("$d")
+            else
+              printf '%s\t%s\t%s\t%s\n' "$name" "$ver" "$today" "lock failed ($run)" >> robot/rejected.tsv
+              rm -rf "$d"; rmdir --ignore-fail-on-non-empty "$(dirname "$d")"
+            fi
+          done
+          printf '%s\n' "${locked[@]}" | grep . | jq -R . | jq -cs . > recipes.json || echo '[]' > recipes.json
+          echo "recipes=$(cat recipes.json)" >> "$GITHUB_OUTPUT"
+          echo "Recipes to test: $(cat recipes.json)"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event.inputs.dry_run != 'true'
+        with:
+          name: proposed
+          # The new recipe directories and the updated rejection list
+          path: |
+            recipes/
+            robot/rejected.tsv
+            report.md
+          if-no-files-found: ignore
+
+  # Build and test each recipe on each architecture, on a native runner
+  test:
+    needs: propose
+    if: needs.propose.outputs.recipes != '' && needs.propose.outputs.recipes != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        recipe: ${{ fromJSON(needs.propose.outputs.recipes) }}
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: proposed
+          path: proposed
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install Capsideo CLI
+        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build and test
+        env:
+          RECIPE: ${{ matrix.recipe }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -uo pipefail
+          [[ "$RECIPE" =~ ^recipes/[a-z0-9._-]+/[A-Za-z0-9._+-]+$ ]] || { echo "::error::bad path $RECIPE"; exit 1; }
+          f="proposed/$RECIPE/recipe.yaml"
+          mkdir -p results; out="results/$(echo "$RECIPE" | tr '/' '_')_$ARCH"
+          if ! grep -q "linux/$ARCH" "$f"; then
+            echo skipped > "$out"; echo "::notice::$RECIPE is not built for linux/$ARCH"; exit 0
+          fi
+          # A tool may print its version unlike its package (plink 1.90 prints 1.9.0): then the test
+          # is retried requiring only that its program exists and runs ("relaxed")
+          if capsideo build "$f" --test; then echo pass > "$out"
+          elif capsideo bot relax-test "$f" && capsideo build "$f" --test; then echo relaxed > "$out"
+          else echo fail > "$out"; fi
+          cat "$out"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result-${{ strategy.job-index }}
+          path: results/
+
+  # Commit what passed on amd64 and publish it
+  integrate:
+    needs: [propose, test]
+    if: always() && needs.propose.result == 'success' && github.event.inputs.dry_run != 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write  # start the publishing workflow
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: proposed
+          path: proposed
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: result-*
+          path: results
+          merge-multiple: true
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install Capsideo CLI
+        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
+
+      - name: Accept or reject each recipe
+        id: accept
+        env:
+          RECIPES: ${{ needs.propose.outputs.recipes }}
+        run: |
+          set -euo pipefail
+          today=$(date -u +%F); run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          cp proposed/robot/rejected.tsv robot/rejected.tsv 2>/dev/null || true
+          accepted=(); summary=()
+          for d in $(jq -r '.[]' <<< "${RECIPES:-[]}"); do
+            key=$(echo "$d" | tr '/' '_'); name=$(basename "$(dirname "$d")"); ver=$(basename "$d")
+            amd=$(cat "results/${key}_amd64" 2>/dev/null || echo fail)
+            arm=$(cat "results/${key}_arm64" 2>/dev/null || echo fail)
+            if [ "$amd" != pass ] && [ "$amd" != relaxed ]; then
+              printf '%s\t%s\t%s\t%s\n' "$name" "$ver" "$today" "build or test failed on amd64 ($run)" >> robot/rejected.tsv
+              summary+=("- ✖ \`$d\`: build or test failed on amd64"); continue
+            fi
+            mkdir -p "$(dirname "$d")"; cp -r "proposed/$d" "$d"
+            note=""
+            if [ "$amd" = relaxed ] || [ "$arm" = relaxed ]; then
+              capsideo bot relax-test "$d/recipe.yaml"; note=", version not compared"
+            fi
+            if [ "$arm" = fail ]; then
+              capsideo bot amd64-only "$d/recipe.yaml" && capsideo lock "$d/recipe.yaml"
+              summary+=("- ✔ \`$d\` (amd64 only: failed on arm64$note)")
+            else
+              summary+=("- ✔ \`$d\`${note:+ (${note#, })}")
+            fi
+            accepted+=("$d/recipe.yaml")
+          done
+          echo "targets=${accepted[*]}" >> "$GITHUB_OUTPUT"
+          { echo "### Robot verification"; echo
+            echo "Built and tested on native amd64 and arm64 runners (\`capsideo build --test\`)."; echo
+            printf '%s\n' "${summary[@]}"; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Lint, catalog and docs
+        run: |
+          capsideo lint recipes/
+          capsideo catalog --dir recipes --out catalog.json
+          capsideo docs --dir recipes --catalog catalog.json --out-dir .
+
+      - name: Commit to main
+        id: commit
+        env:
+          TARGETS: ${{ steps.accept.outputs.targets }}
+        run: |
+          set -euo pipefail
+          git config user.name "capsideo-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A recipes robot catalog.json CATALOG.md docs 2>/dev/null || git add -A recipes robot catalog.json
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          n=$(wc -w <<< "$TARGETS")
+          git commit -q -m "robot: $n recipe(s) built and tested on amd64 and arm64" -m "$TARGETS"
+          # The publisher may push the catalog meanwhile: rebase and retry
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep $((i * 10))
+          done
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with GITHUB_TOKEN does not start other workflows; a dispatch does
+      - name: Publish
+        if: steps.commit.outputs.pushed == 'true' && steps.accept.outputs.targets != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGETS: ${{ steps.accept.outputs.targets }}
+        run: gh workflow run publish-release.yaml --ref main -f targets="$TARGETS"

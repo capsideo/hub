@@ -1,8 +1,0 @@
-🧪 Testing container ghcr.io/capsideo/variant-calling-stack:1.0.0 via docker...
-   Command: samtools --version && bcftools --version
-✔ Test PASSED on docker in 1.24s
-   Output sample: samtools 1.25
-Using htslib 1.25
-Copyright (C) 2026 Genome Research Ltd.
-
-Samtools compilation detail...

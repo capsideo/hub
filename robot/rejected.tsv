@@ -1,0 +1,2 @@
+# Tool versions the robot tried and that failed: not retried until upstream has a newer version.
+# Delete a line to retry it. Columns (tab-separated): tool, version, date, reason

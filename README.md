@@ -113,12 +113,23 @@ described in [docs/maintainers.md](docs/maintainers.md).
 
 ## Upstream robot
 
-Every Friday at 04:00 UTC, `friday-robot-sync` looks for a newer upstream version of every tool in
-the hub (Bioconda, or PyPI for tools built from PyPI), whenever it was released, and for tools added
-to Bioconda in the previous week. It generates Capsideo recipes for them (a new version starts from
-the tool's newest recipe), locks, builds and tests each one, and opens a pull request with a report.
-Nothing is published until a maintainer reviews and merges that pull request. Existing recipes are
-never modified by the robot: older versions stay available.
+The hub carries the bioinformatics tools that [nf-core/modules](https://github.com/nf-core/modules)
+installs: the Bioconda packages its modules use (about 830, leaving out R, Bioconductor and Perl
+libraries), each in its newest version. Every day at 03:00 UTC the `robot` workflow:
+
+1. proposes the newest upstream version of every tool in the hub (Bioconda, or PyPI for tools built
+   from PyPI) and, up to the daily limit, tools of the nf-core list not yet in the hub, most used first;
+2. writes a recipe for each (a new version starts from the tool's newest recipe; a new tool's test is
+   the command nf-core uses to record its version, and the image must print that version), and locks it;
+3. builds and tests each image on native amd64 and arm64 runners (when a tool prints its version
+   unlike its package, as plink 1.90 prints `1.9.0`, the test is kept without the version comparison,
+   requiring the program to exist and run);
+4. commits to `main` the recipes that pass on amd64 (amd64 only when they fail on arm64) and starts
+   `publish-release` for them.
+
+Tool versions that fail are listed in [`robot/rejected.tsv`](robot/rejected.tsv) with the reason and
+are not retried until upstream releases a newer version. Existing recipes are never modified by the
+robot: older versions stay available.
 
 The same check can be run locally:
 
