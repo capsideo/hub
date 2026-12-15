@@ -1,0 +1,25 @@
+name: genometools-genometools
+version: 1.6.6
+description: GenomeTools genome analysis system.
+homepage: https://genometools.org
+license: BSD
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - genometools-genometools==1.6.6
+test:
+  command: gt --version | sed '1!d;s/.* //'
+  expected_output: 1.6.6
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/genometools-genometools/README.html
+  nf_core_modules: '6'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/genometools-genometools:1.6.6--py311h21ec246_1

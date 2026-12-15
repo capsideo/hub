@@ -1,0 +1,26 @@
+name: seqtk
+version: '1.5'
+description: Seqtk is a fast and lightweight tool for processing sequences in the
+  FASTA or FASTQ format.
+homepage: https://github.com/lh3/seqtk
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - seqtk==1.5
+test:
+  command: 'seqtk 2>&1 | sed -n ''s/^Version: //p'''
+  expected_output: '1.5'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/seqtk/README.html
+  nf_core_modules: '9'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/seqtk:1.5--h577a1d6_1

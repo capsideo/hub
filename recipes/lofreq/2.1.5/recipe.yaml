@@ -1,0 +1,26 @@
+name: lofreq
+version: 2.1.5
+description: A fast and sensitive variant-caller for inferring SNVs and indels from
+  next-generation sequencing data.
+homepage: https://csb5.github.io/lofreq
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - lofreq==2.1.5
+test:
+  command: lofreq version | sed -n '1s/^.* //p'
+  expected_output: 2.1.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/lofreq/README.html
+  nf_core_modules: '7'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/lofreq:2.1.5--py311h6385618_16

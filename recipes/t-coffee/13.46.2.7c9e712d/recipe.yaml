@@ -1,0 +1,25 @@
+name: t-coffee
+version: 13.46.2.7c9e712d
+description: A collection of tools for Multiple Alignments of DNA, RNA, Protein Sequence.
+homepage: https://github.com/cbcrg/tcoffee
+license: GPL-2.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - t-coffee==13.46.2.7c9e712d
+test:
+  command: t_coffee -version | sed -n 's/.*Version_\([^ ]*\).*/\1/p'
+  expected_output: 13.46.2.7c9e712d
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/t-coffee/README.html
+  nf_core_modules: '8'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/t-coffee:13.46.2.7c9e712d--pl5321hb2a3317_0

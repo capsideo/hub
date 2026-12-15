@@ -1,0 +1,25 @@
+name: rtg-tools
+version: '3.13'
+description: RealTimeGenomics Tools -- Utilities for accurate VCF comparison and manipulation.
+homepage: https://github.com/RealTimeGenomics/rtg-tools
+license: BSD-2-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - rtg-tools==3.13
+test:
+  command: 'rtg version | sed ''s/Product: RTG Tools //; q'''
+  expected_output: '3.13'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/rtg-tools/README.html
+  nf_core_modules: '7'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/rtg-tools:3.13--hdfd78af_1

@@ -1,0 +1,24 @@
+name: cooler
+version: 0.12.1
+description: Sparse binary format for genomic interaction matrices.
+homepage: https://github.com/open2c/cooler
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: cooler==0.12.1
+test:
+  command: cooler --version 2>&1 | sed "s/cooler, version //"
+  expected_output: 0.12.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/cooler/README.html
+  nf_core_modules: '9'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/cooler:0.12.1--pyhdfd78af_0

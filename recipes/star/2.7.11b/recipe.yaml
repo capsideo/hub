@@ -1,0 +1,25 @@
+name: star
+version: 2.7.11b
+description: An RNA-seq read aligner.
+homepage: https://github.com/alexdobin/STAR
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - star==2.7.11b
+test:
+  command: STAR --version | sed -e "s/STAR_//g"
+  expected_output: 2.7.11b
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/star/README.html
+  nf_core_modules: '6'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/star:2.7.11b--h5814d7d_9

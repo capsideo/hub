@@ -1,0 +1,25 @@
+name: last
+version: '1654'
+description: LAST finds & aligns related regions of sequences.
+homepage: https://gitlab.com/mcfrith/last
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - last==1654
+test:
+  command: lastal --version | sed 's/lastal //'
+  expected_output: '1654'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/last/README.html
+  nf_core_modules: '8'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/last:1654--h5814d7d_1

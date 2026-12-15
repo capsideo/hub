@@ -1,0 +1,24 @@
+name: metaphlan
+version: '4.3'
+description: Metagenomic Phylogenetic Analysis.
+homepage: https://github.com/biobakery/metaphlan
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: metaphlan==4.3
+test:
+  command: metaphlan --version 2>&1 | sed 's/MetaPhlAn version //; s/ (.*//'
+  expected_output: '4.3'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/metaphlan/README.html
+  nf_core_modules: '8'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/metaphlan:4.3--pyhdfd78af_0

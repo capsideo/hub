@@ -1,0 +1,26 @@
+name: gapseq
+version: 2.1.0
+description: Informed prediction and analysis of bacterial metabolic pathways and
+  genome-scale networks
+homepage: https://github.com/jotech/gapseq
+license: AGPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gapseq==2.1.0
+test:
+  command: gapseq -v 2>&1 | grep -oP "\d+\.\d+\.\d+"
+  expected_output: 2.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gapseq/README.html
+  nf_core_modules: '7'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gapseq:2.1.0--hdfd78af_0

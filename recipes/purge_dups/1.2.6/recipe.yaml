@@ -1,0 +1,25 @@
+name: purge_dups
+version: 1.2.6
+description: purge_dups is a package used to purge haplotigs and overlaps in an assembly
+  based on read depth.
+homepage: https://github.com/dfguan/purge_dups
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - purge_dups==1.2.6
+test:
+  command: purge_dups -h 2>&1 | grep "Usage:"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/purge_dups/README.html
+  nf_core_modules: '6'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/purge_dups:1.2.6--h577a1d6_3

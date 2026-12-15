@@ -1,0 +1,25 @@
+name: taxonkit
+version: 0.20.0
+description: A Cross-platform and Efficient NCBI Taxonomy Toolkit
+homepage: https://github.com/shenwei356/taxonkit
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - taxonkit==0.20.0
+test:
+  command: taxonkit version | sed 's/.* v//'
+  expected_output: 0.20.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/taxonkit/README.html
+  nf_core_modules: '6'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/taxonkit:0.20.0--h9ee0642_1

@@ -1,0 +1,26 @@
+name: fgbio
+version: 4.1.1
+description: A set of tools for working with genomic and high throughput sequencing
+  data, including UMIs
+homepage: https://github.com/fulcrumgenomics/fgbio
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fgbio==4.1.1
+test:
+  command: 'fgbio --version 2>&1 | tr -d "[:cntrl:]" | sed -e "s/^.*Version: //;s/\[.*$//"'
+  expected_output: 4.1.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fgbio/README.html
+  nf_core_modules: '9'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fgbio:4.1.1--hdfd78af_0

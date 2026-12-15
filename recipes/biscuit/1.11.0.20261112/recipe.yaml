@@ -1,0 +1,26 @@
+name: biscuit
+version: 1.11.0.20261112
+description: A utility for analyzing sodium bisulfite conversion-based DNA methylation/modification
+  data.
+homepage: https://github.com/huishenlab/biscuit
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - biscuit==1.11.0.20261112
+test:
+  command: 'command -v biscuit >/dev/null && ( biscuit version |& sed ''1!d; s/^.*BISCUIT
+    Version: //'' )'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/biscuit/README.html
+  nf_core_modules: '9'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/biscuit:1.11.0.20261112--hdf5d79d_0

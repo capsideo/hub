@@ -1,0 +1,25 @@
+name: rastair
+version: 2.2.0
+description: Fast and flexible extraction of methylation information from BAM files.
+homepage: https://docs.rastair.com
+license: LicenseRef-NonCommercial
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - rastair==2.2.0
+test:
+  command: rastair --version | sed 's/rastair //'
+  expected_output: 2.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/rastair/README.html
+  nf_core_modules: '6'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/rastair:2.2.0--hd9d0f32_0

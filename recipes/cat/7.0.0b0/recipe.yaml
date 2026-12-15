@@ -1,0 +1,25 @@
+name: cat
+version: 7.0.0b0
+description: Compatibility package for CAT pack under its former bioconda name cat
+homepage: https://github.com/MGXlab/CAT_pack
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - cat==7.0.0b0
+test:
+  command: command -v CAT_pack >/dev/null && ( CAT_pack --version | sed 's/CAT_pack
+    pack v//g;s/ .*//g' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/cat/README.html
+  nf_core_modules: '7'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/cat:7.0.0b0--hdfd78af_0

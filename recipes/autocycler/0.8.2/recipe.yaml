@@ -1,0 +1,25 @@
+name: autocycler
+version: 0.8.2
+description: A tool for generating consensus long-read assemblies for bacterial genomes.
+homepage: https://github.com/rrwick/Autocycler
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - autocycler==0.8.2
+test:
+  command: autocycler --version |  sed 's/^[^ ]* //'
+  expected_output: 0.8.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/autocycler/README.html
+  nf_core_modules: '6'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/autocycler:0.8.2--h79ce301_0

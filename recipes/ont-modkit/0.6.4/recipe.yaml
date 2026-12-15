@@ -1,0 +1,26 @@
+name: ont-modkit
+version: 0.6.4
+description: A bioinformatics tool for working with modified bases in Oxford Nanopore
+  sequencing data.
+homepage: https://github.com/nanoporetech/modkit
+license: Oxford Nanopore Technologies PLC. Public License Version 1.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ont-modkit==0.6.4
+test:
+  command: modkit --version | sed 's/modkit //'
+  expected_output: 0.6.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ont-modkit/README.html
+  nf_core_modules: '10'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ont-modkit:0.6.4--h7f49ad2_0

@@ -1,0 +1,26 @@
+name: hyphy
+version: 2.5.104
+description: An open-source software package for comparative sequence analysis using
+  stochastic evolutionary models.
+homepage: https://hyphy.org
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hyphy==2.5.104
+test:
+  command: hyphy --version | sed -E 's/.*HYPHY ([0-9]+\.[0-9]+\.[0-9]+).*/\1/'
+  expected_output: 2.5.104
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hyphy/README.html
+  nf_core_modules: '9'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hyphy:2.5.104--h526e2cb_0

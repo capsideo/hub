@@ -1,0 +1,26 @@
+name: bbmap
+version: '40.07'
+description: BBMap is a short read aligner, as well as various other bioinformatic
+  tools.
+homepage: https://github.com/bbushnell/BBTools
+license: BSD-3-Clause-LBNL
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bbmap==40.07
+test:
+  command: bbversion.sh | grep -v "Duplicate cpuset"
+  expected_output: '40.07'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bbmap/README.html
+  nf_core_modules: '11'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bbmap:40.07--h7683cbd_0

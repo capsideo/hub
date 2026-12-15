@@ -1,0 +1,25 @@
+name: hamronization
+version: 1.4.1
+description: Tool to convert and summarize AMR gene detection outputs using the hAMRonization
+  specification
+homepage: https://github.com/pha4ge/hAMRonization
+license: LGPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: hamronization==1.4.1
+test:
+  command: hamronize --version 2>&1 | sed 's/hamronize //'
+  expected_output: 1.4.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hamronization/README.html
+  nf_core_modules: '7'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hamronization:1.4.1--pyhdfd78af_0

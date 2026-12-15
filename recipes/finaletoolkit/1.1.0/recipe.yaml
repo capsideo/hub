@@ -1,0 +1,23 @@
+name: finaletoolkit
+version: 1.1.0
+description: Extract cfDNA fragmentation features from sequencing data.
+homepage: https://github.com/epifluidlab/FinaleToolkit
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: uv-pypi
+  package: finaletoolkit==1.1.0
+test:
+  command: finaletoolkit --version | sed 's/FinaleToolkit //g'
+  expected_output: 1.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/finaletoolkit/README.html
+  nf_core_modules: '7'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/finaletoolkit:1.1.0--pyhdfd78af_0
