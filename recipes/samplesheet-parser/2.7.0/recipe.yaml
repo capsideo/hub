@@ -1,0 +1,26 @@
+name: samplesheet-parser
+version: 2.7.0
+description: Multi-vendor, format-agnostic parser for sequencing sample sheets — Illumina
+  IEM V1 & BCLConvert V2 plus Element AVITI run manifests, with index validation and
+  color-balance checking
+homepage: https://github.com/chaitanyakasaraneni/samplesheet-parser
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: samplesheet-parser==2.7.0
+test:
+  command: command -v samplesheet >/dev/null && ( samplesheet --version | sed 's/samplesheet-parser
+    //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/samplesheet-parser/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/samplesheet-parser:2.7.0--py

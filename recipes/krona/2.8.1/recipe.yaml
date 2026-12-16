@@ -1,0 +1,26 @@
+name: krona
+version: 2.8.1
+description: Krona Tools is a set of scripts to create Krona charts from several Bioinformatics
+  tools as well as from text and XML files.
+homepage: https://github.com/marbl/Krona
+license: BSD
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - krona==2.8.1
+test:
+  command: ktImportTaxonomy | grep -Po "(?<=KronaTools )[0-9.]+"
+  expected_output: 2.8.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/krona/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/krona:2.8.1--pl5321hdfd78af_1

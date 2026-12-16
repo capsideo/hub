@@ -1,0 +1,25 @@
+name: dsh-bio
+version: '3.0'
+description: Tools for BED, FASTA, FASTQ, GAF, GFA1/2, GFF3, PAF, SAM, and VCF files
+homepage: https://github.com/heuermh/dishevelled-bio
+license: LGPL version 3 or later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - dsh-bio==3.0
+test:
+  command: dsh-bio --version | sed '1!d;s/dsh-bio-tools //'
+  expected_output: '3.0'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/dsh-bio/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/dsh-bio:3.0--hdfd78af_0

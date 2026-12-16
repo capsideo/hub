@@ -1,0 +1,26 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/isoseq-26.2.0-h9ee0642_0.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/isoseq-26.2.0-h9ee0642_0.conda
+  sha256: f56e94794ab442bec4d29b2e417af63cef870284ad9b814f61f9412b17ddf9fb
+  md5: dedae5d3f8841570704a1593e15ba091
+  license: BSD-3-Clause-Clear
+  run_exports:
+    weak:
+    - isoseq >=26.2.0,<26.3.0a0
+  size: 4486561
+  timestamp: 1782325182298

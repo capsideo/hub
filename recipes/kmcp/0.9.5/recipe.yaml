@@ -1,0 +1,26 @@
+name: kmcp
+version: 0.9.5
+description: accurate metagenomic profiling of both prokaryotic and viral populations
+  by pseudo-mapping
+homepage: https://github.com/shenwei356/kmcp
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - kmcp==0.9.5
+test:
+  command: kmcp version 2>&1 | sed 's/^.*kmcp v//'
+  expected_output: 0.9.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/kmcp/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/kmcp:0.9.5--h9ee0642_0

@@ -1,0 +1,24 @@
+name: shapeit5
+version: 5.1.2
+description: Fast and accurate method for estimation of haplotypes (phasing).
+homepage: https://odelaneau.github.io/shapeit
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - shapeit5==5.1.2
+test:
+  command: 'SHAPEIT5_ligate | sed "5!d;s/^.*Version *: //; s/ .*$//"'
+  expected_output: 5.1.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/shapeit5/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/shapeit5:5.1.2--h2f8506a_1

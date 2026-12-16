@@ -1,0 +1,25 @@
+name: isoseq
+version: 26.2.0
+description: Iso-Seq - Scalable De Novo Isoform Discovery
+homepage: https://github.com/PacificBiosciences/pbbioconda
+license: BSD-3-Clause-Clear
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - isoseq==26.2.0
+test:
+  command: isoseq cluster --version | head -n 1 | sed 's/isoseq cluster //g' | sed
+    's/ (.*//g'
+  expected_output: 26.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/isoseq/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/isoseq:26.2.0--h9ee0642_0

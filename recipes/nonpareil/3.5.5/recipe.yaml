@@ -1,0 +1,25 @@
+name: nonpareil
+version: 3.5.5
+description: Estimate average coverage and create curves for metagenomic datasets.
+homepage: https://github.com/lmrodriguezr/nonpareil
+license: Artistic License 2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - nonpareil==3.5.5
+test:
+  command: command -v Rscript >/dev/null && ( Rscript -e "library(Nonpareil); cat(paste(unlist(packageVersion('Nonpareil')),
+    collapse = '.'))" )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/nonpareil/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/nonpareil:3.5.5--r44h077b44d_2

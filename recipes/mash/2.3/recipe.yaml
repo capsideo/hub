@@ -1,0 +1,25 @@
+name: mash
+version: '2.3'
+description: Fast sequence distance estimator that uses MinHash.
+homepage: https://github.com/marbl/Mash
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mash==2.3
+test:
+  command: mash --version 2>&1
+  expected_output: '2.3'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mash/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mash:2.3--hf85e966_11

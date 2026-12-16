@@ -1,0 +1,25 @@
+name: coptr
+version: 1.1.4
+description: Accurate and robust inference of microbial growth dynamics from metagenomic
+  sequencing reads.
+homepage: https://github.com/tyjo/coptr
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: coptr==1.1.4
+test:
+  command: command -v coptr >/dev/null && ( coptr |& sed -E '11!d ; s/CoPTR.*?\(v(.*?)\).*/\1/'
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/coptr/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/coptr:1.1.4--pyhdfd78af_3

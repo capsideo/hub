@@ -1,0 +1,24 @@
+name: gatk4-main
+version: 4.7.0.0
+description: Genome Analysis Toolkit (GATK4)
+homepage: https://www.broadinstitute.org/gatk/
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gatk4-main==4.7.0.0
+test:
+  command: gatk --version | sed -n '/GATK.*v/s/.*v//p'
+  expected_output: 4.7.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gatk4-main/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gatk4-main:4.7.0.0--h9ee0642_0

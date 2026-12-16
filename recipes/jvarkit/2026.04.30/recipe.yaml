@@ -1,0 +1,24 @@
+name: jvarkit
+version: 2026.04.30
+description: Java utilities for Bioinformatics.
+homepage: https://github.com/lindenb/jvarkit
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - jvarkit==2026.04.30
+test:
+  command: command -v jvarkit >/dev/null && ( jvarkit -v )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/jvarkit/README.html
+  nf_core_modules: '6'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/jvarkit:2026.04.30--hdfd78af_1

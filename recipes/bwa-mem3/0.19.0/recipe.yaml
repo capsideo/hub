@@ -1,0 +1,26 @@
+name: bwa-mem3
+version: 0.19.0
+description: Short-read aligner derived from bwa-mem2 with correctness fixes, performance
+  improvements, and methylation alignment.
+homepage: https://github.com/fg-labs/bwa-mem3
+license: MIT AND Apache-2.0 AND Zlib
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bwa-mem3==0.19.0
+test:
+  command: bwa-mem3 version | sed -nE '1 s/^([0-9]+(\.[0-9]+)+).*/\1/p'
+  expected_output: 0.19.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bwa-mem3/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bwa-mem3:0.19.0--h8d53bd0_0-amd64

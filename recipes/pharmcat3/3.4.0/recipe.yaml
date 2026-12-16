@@ -1,0 +1,26 @@
+name: pharmcat3
+version: 3.4.0
+description: Pharmacogenomics Clinical Annotation Tool (PharmCAT) CLI, pipeline, and
+  preprocessor.
+homepage: https://github.com/PharmGKB/PharmCAT
+license: MPL-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pharmcat3==3.4.0
+test:
+  command: pharmcat --version | cut -f2 -d ' '
+  expected_output: 3.4.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pharmcat3/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pharmcat3:3.4.0--py313h106432d_0

@@ -1,0 +1,43 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/kmcp-0.9.5-h9ee0642_0.conda
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/kmcp-0.9.5-h23ed54d_0.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/kmcp-0.9.5-h9ee0642_0.conda
+  sha256: 50a6718195c8f4368bc27526d417e58b37a57bad7fd37d5f033e97ee3db3aaa5
+  md5: 764f7f3ee270f5e11db086666324ce13
+  license: MIT
+  run_exports:
+    weak:
+    - kmcp >=0.9.5,<1.0a0
+  size: 3962121
+  timestamp: 1777184631996
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/kmcp-0.9.5-h23ed54d_0.conda
+  sha256: 377997697c2da4a690fd1cc429dffb1923cb014941f38128e4fb4918b9207b1c
+  md5: 0d8a7653dcf3dd8a5c89b70b2176b9a6
+  license: MIT
+  run_exports:
+    weak:
+    - kmcp >=0.9.5,<1.0a0
+  size: 3505752
+  timestamp: 1777184512397

@@ -1,0 +1,25 @@
+name: deacon
+version: 0.20.0
+description: Fast alignment-free sequence filter.
+homepage: https://github.com/bede/deacon
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - deacon==0.20.0
+test:
+  command: deacon --version | head -n1 | sed "s/deacon //g"
+  expected_output: 0.20.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/deacon/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/deacon:0.20.0--h3edb6b3_0

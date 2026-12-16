@@ -1,0 +1,25 @@
+name: snpsift
+version: 5.4.0c
+description: Toolbox that allows you to filter and manipulate annotated files
+homepage: http://snpeff.sourceforge.net/SnpSift.html
+license: LGPLv3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - snpsift==5.4.0c
+test:
+  command: command -v SnpSift >/dev/null && ( SnpSift -version 2>&1 | grep -oE '[0-9]+\.[0-9]+[a-z]?'
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/snpsift/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/snpsift:5.4.0c--hdfd78af_0

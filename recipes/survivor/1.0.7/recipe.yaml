@@ -1,0 +1,25 @@
+name: survivor
+version: 1.0.7
+description: Toolset for SV simulation, comparison and filtering.
+homepage: https://github.com/fritzsedlazeck/SURVIVOR
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - survivor==1.0.7
+test:
+  command: 'SURVIVOR 2>&1 | grep ''Version'' | sed ''s/Version: //'''
+  expected_output: 1.0.7
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/survivor/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/survivor:1.0.7--h077b44d_7

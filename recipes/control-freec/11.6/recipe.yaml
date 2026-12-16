@@ -1,0 +1,25 @@
+name: control-freec
+version: '11.6'
+description: 'Copy number and genotype annotation from whole genome and whole exome
+
+  sequencing data.'
+homepage: https://github.com/BoevaLab/FREEC
+license: GPL-2.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - control-freec==11.6
+test:
+  command: freec
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/control-freec/README.html
+  nf_core_modules: '6'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/control-freec:11.6--hdbdd923_3

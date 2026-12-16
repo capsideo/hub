@@ -1,0 +1,24 @@
+name: ccnv
+version: 1.4.0
+description: Copy-number analysis for whole-genome sequencing
+homepage: https://github.com/matthdsm/ccnv
+license: AGPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: ccnv==1.4.0
+test:
+  command: ccnv --version 2>&1 | sed 's/ccnv //'
+  expected_output: 1.4.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ccnv/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ccnv:1.4.0--py315

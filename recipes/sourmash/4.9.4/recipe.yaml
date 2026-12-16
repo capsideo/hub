@@ -1,0 +1,24 @@
+name: sourmash
+version: 4.9.4
+description: Quickly search, compare, and analyze genomic and metagenomic data sets.
+homepage: https://github.com/sourmash-bio/sourmash
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: sourmash==4.9.4
+test:
+  command: sourmash --version 2>&1 | sed 's/^sourmash //'
+  expected_output: 4.9.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sourmash/README.html
+  nf_core_modules: '6'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sourmash:4.9.4--hdfd78af_0

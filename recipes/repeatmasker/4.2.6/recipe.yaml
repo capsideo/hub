@@ -1,0 +1,26 @@
+name: repeatmasker
+version: 4.2.6
+description: RepeatMasker is a program that screens DNA sequences for interspersed
+  repeats and low complexity DNA sequences.
+homepage: https://www.repeatmasker.org/RepeatMasker
+license: Open Software License v2.1
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - repeatmasker==4.2.6
+test:
+  command: RepeatMasker -v | sed 's/RepeatMasker version //1'
+  expected_output: 4.2.6
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/repeatmasker/README.html
+  nf_core_modules: '6'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/repeatmasker:4.2.6--pl5321hcbfc158_0-amd64

@@ -1,0 +1,26 @@
+name: kma
+version: 1.7.2
+description: KMA is a mapping method designed to map raw reads directly against redundant
+  databases, in an ultra-fast manner using seed and extend.
+homepage: https://bitbucket.org/genomicepidemiology/kma
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - kma==1.7.2
+test:
+  command: kma_index -v 2>&1 | sed "s/^KMA_index-//"
+  expected_output: 1.7.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/kma/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/kma:1.7.2--h118bc1c_0
