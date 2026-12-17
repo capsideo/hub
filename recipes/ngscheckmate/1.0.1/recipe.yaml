@@ -1,0 +1,26 @@
+name: ngscheckmate
+version: 1.0.1
+description: Software package for identifying next generation sequencing (NGS) data
+  files from the same individual.
+homepage: https://github.com/parklab/NGSCheckMate
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ngscheckmate==1.0.1
+test:
+  command: ncm.py --help | sed '7!d;s/.* v//g'
+  expected_output: 1.0.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ngscheckmate/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ngscheckmate:1.0.1--py312pl5321h577a1d6_4

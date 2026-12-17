@@ -1,0 +1,25 @@
+name: ensembl-vep
+version: '116.3'
+description: Ensembl Variant Effect Predictor
+homepage: https://www.ensembl.org/info/docs/tools/vep/index.html
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ensembl-vep==116.3
+test:
+  command: 'vep --help | sed -n ''/ensembl-vep/s/.*: //p'''
+  expected_output: '116.3'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ensembl-vep/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ensembl-vep:116.3--pl5321h663502d_0

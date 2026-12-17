@@ -1,0 +1,25 @@
+name: gappa
+version: 0.9.0
+description: Genesis Applications for Phylogenetic Placement Analysis
+homepage: https://github.com/lczech/gappa
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gappa==0.9.0
+test:
+  command: gappa --version 2>&1 | sed 's/v//'
+  expected_output: 0.9.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gappa/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gappa:0.9.0--h077b44d_0

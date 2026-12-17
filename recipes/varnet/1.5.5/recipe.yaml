@@ -1,0 +1,24 @@
+name: varnet
+version: 1.5.5
+description: Accurate somatic variant detection using weakly supervised deep learning.
+homepage: https://github.com/skandlab/VarNet
+license: LicenseRef-PolyForm-Noncommercial-1.0.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - varnet==1.5.5
+test:
+  command: varnet-filter --version | sed 's/VarNet //'
+  expected_output: 1.5.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/varnet/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/varnet:1.5.5--pyhdfd78af_0

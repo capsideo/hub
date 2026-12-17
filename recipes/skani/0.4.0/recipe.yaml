@@ -1,0 +1,26 @@
+name: skani
+version: 0.4.0
+description: skani is a fast and robust tool for calculating ANI between metagenome
+  assembled genomes and contigs.
+homepage: https://github.com/bluenote-1577/skani
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - skani==0.4.0
+test:
+  command: skani --version 2>&1 | sed "s/^.*skani //"
+  expected_output: 0.4.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/skani/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/skani:0.4.0--hec9b1f2_0

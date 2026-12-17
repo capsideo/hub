@@ -1,0 +1,26 @@
+name: kraken2
+version: 2.17.2
+description: Kraken2 is a system for assigning taxonomic labels to short DNA sequences,
+  usually obtained through metagenomic studies.
+homepage: https://ccb.jhu.edu/software/kraken2
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - kraken2==2.17.2
+test:
+  command: kraken2 --version 2>&1 | head -1 | sed "s/^.*Kraken version //; s/ .*//"
+  expected_output: 2.17.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/kraken2/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/kraken2:2.17.2--pl5321h3be2455_0

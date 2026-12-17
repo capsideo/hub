@@ -1,0 +1,24 @@
+name: svdss
+version: 2.1.1
+description: Structural Variant Discovery from Sample-specific Strings.
+homepage: https://github.com/Parsoa/SVDSS
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - svdss==2.1.1
+test:
+  command: SVDSS --version 2>&1 | sed 's/SVDSS, v//'
+  expected_output: 2.1.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/svdss/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/svdss:2.1.1--he17396a_0

@@ -1,0 +1,24 @@
+name: mirtop
+version: 0.4.30
+description: Small RNA-seq annotation.
+homepage: https://github.com/mirtop/mirtop
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: mirtop==0.4.30
+test:
+  command: command -v mirtop >/dev/null && ( mirtop --version 2>&1 | sed -n 's/^mirtop
+    //p' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mirtop/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mirtop:0.4.30--pyh7e72e81_0

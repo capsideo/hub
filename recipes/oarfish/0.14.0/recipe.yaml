@@ -1,0 +1,26 @@
+name: oarfish
+version: 0.14.0
+description: oarfish is a tool for fast, accurate and versatile transcript quantification
+  from long-read RNA-seq data
+homepage: https://github.com/COMBINE-lab/oarfish
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - oarfish==0.14.0
+test:
+  command: oarfish --version | sed 's/oarfish //'
+  expected_output: 0.14.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/oarfish/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/oarfish:0.14.0--hd727d2a_0

@@ -1,0 +1,24 @@
+name: dbcan
+version: 5.2.9
+description: Standalone version of dbCAN annotation tool for automated CAZyme annotation.
+homepage: https://bcb.unl.edu/dbCAN2
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: dbcan==5.2.9
+test:
+  command: 'run_dbcan version | sed ''s/dbCAN version: //g'''
+  expected_output: 5.2.9
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/dbcan/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/dbcan:5.2.9--pyhdfd78af_0

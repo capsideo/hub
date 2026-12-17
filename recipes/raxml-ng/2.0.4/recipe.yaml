@@ -1,0 +1,25 @@
+name: raxml-ng
+version: 2.0.4
+description: 'RAxML Next Generation: faster, easier-to-use and more flexible.'
+homepage: https://github.com/amkozlov/raxml-ng
+license: AGPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - raxml-ng==2.0.4
+test:
+  command: raxml-ng --version 2>&1 | sed '/RAxML-NG v/!d;s/.*v. //;s/ .*//'
+  expected_output: 2.0.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/raxml-ng/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/raxml-ng:2.0.4--h870a6a7_0
