@@ -1,0 +1,25 @@
+name: stainwarpy
+version: 0.2.4
+description: Tools for image registration between multiplexed and H&E stained tissue
+  images
+homepage: https://github.com/tckumarasekara/stainwarpy
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: stainwarpy==0.2.4
+test:
+  command: stainwarpy --version | sed 's/.* //'
+  expected_output: 0.2.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/stainwarpy/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/stainwarpy:0.2.4--pyhdfd78af_0

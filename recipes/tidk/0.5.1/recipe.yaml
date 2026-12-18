@@ -1,0 +1,25 @@
+name: tidk
+version: 0.5.1
+description: Identify and find telomeres, or telomeric repeats in a genome.
+homepage: https://github.com/tolkit/telomeric-identifier
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - tidk==0.5.1
+test:
+  command: tidk --version | sed 's/tidk //'
+  expected_output: 0.5.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/tidk/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/tidk:0.5.1--h7ab6e48_0

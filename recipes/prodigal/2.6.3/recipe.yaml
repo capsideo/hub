@@ -1,0 +1,26 @@
+name: prodigal
+version: 2.6.3
+description: Prodigal (Prokaryotic Dynamic Programming Genefinding Algorithm) is a
+  microbial (bacterial and archaeal) gene finding program.
+homepage: https://github.com/hyattpd/Prodigal
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - prodigal==2.6.3
+test:
+  command: prodigal -v 2>&1 | sed -n "s/Prodigal V\(.*\):.*/\1/p"
+  expected_output: 2.6.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/prodigal/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/prodigal:2.6.3--h577a1d6_11

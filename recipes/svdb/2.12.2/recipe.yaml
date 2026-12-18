@@ -1,0 +1,24 @@
+name: svdb
+version: 2.12.2
+description: Structural variant database software.
+homepage: https://github.com/J35P312/SVDB
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: svdb==2.12.2
+test:
+  command: svdb | sed -nE 's/.*SVDB-([0-9.]+).*/\1/p'
+  expected_output: 2.12.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/svdb/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/svdb:2.12.2--py311h96b6c0b_0

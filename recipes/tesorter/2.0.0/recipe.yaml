@@ -1,0 +1,26 @@
+name: tesorter
+version: 2.0.0
+description: Fast, divergence-robust classification of transposable elements from
+  conserved protein domains (TEsorter2).
+homepage: https://github.com/KGerhardt/TEsorter2
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - tesorter==2.0.0
+test:
+  command: TEsorter -v
+  expected_output: 2.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/tesorter/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/tesorter:2.0.0--pyhdfd78af_0

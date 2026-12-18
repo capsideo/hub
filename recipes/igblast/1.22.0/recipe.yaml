@@ -1,0 +1,25 @@
+name: igblast
+version: 1.22.0
+description: A tool for analyzing immunoglobulin (IG) and T cell receptor (TR) sequences
+homepage: http://www.ncbi.nlm.nih.gov/projects/igblast/
+license: Public Domain and others
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - igblast==1.22.0
+test:
+  command: igblastn -version | grep -o 'igblast[0-9\. ]\+' | grep -o '[0-9\. ]\+'
+  expected_output: 1.22.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/igblast/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/igblast:1.22.0--h0bb26bb_2

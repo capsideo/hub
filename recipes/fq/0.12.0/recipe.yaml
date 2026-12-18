@@ -1,0 +1,25 @@
+name: fq
+version: 0.12.0
+description: fq is a library to generate and validate FASTQ file pairs.
+homepage: https://github.com/stjude-rust-labs/fq
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fq==0.12.0
+test:
+  command: fq generate --version | sed 's/fq-generate //;s/ .*//'
+  expected_output: 0.12.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fq/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fq:0.12.0--h54198d6_1

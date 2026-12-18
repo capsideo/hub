@@ -1,0 +1,25 @@
+name: entrez-direct
+version: '26.0'
+description: Entrez Direct (EDirect) - Access to NCBI's Entrez databases
+homepage: https://ftp.ncbi.nlm.nih.gov/entrez/entrezdirect/versions/26.0.20260719/README
+license: Public Domain
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - entrez-direct==26.0
+test:
+  command: esearch -version 2>&1
+  expected_output: '26.0'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/entrez-direct/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/entrez-direct:26.0--h1079eea_0

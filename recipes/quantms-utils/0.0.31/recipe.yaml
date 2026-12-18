@@ -1,0 +1,24 @@
+name: quantms-utils
+version: 0.0.31
+description: Python package with scripts and helpers for the quantms workflow.
+homepage: https://www.github.com/bigbio/quantms-utils
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: quantms-utils==0.0.31
+test:
+  command: command -v quantmsutilsc >/dev/null && ( quantmsutilsc --version 2>&1 |
+    sed -n 's/quantmsutils //p' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/quantms-utils/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/quantms-utils:0.0.31--pyhdfd78af_0

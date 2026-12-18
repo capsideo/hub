@@ -1,0 +1,25 @@
+name: seqfu
+version: 1.30.3
+description: DNA sequence utilities.
+homepage: https://github.com/quadram-institute-bioscience/seqfu_v1
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - seqfu==1.30.3
+test:
+  command: seqfu version
+  expected_output: 1.30.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/seqfu/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/seqfu:1.30.3--h1bb6cae_0

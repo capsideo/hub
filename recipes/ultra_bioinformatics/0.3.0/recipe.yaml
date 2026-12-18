@@ -1,0 +1,25 @@
+name: ultra_bioinformatics
+version: 0.3.0
+description: Splice alignment of long transcriptomic reads to a genome, guided by
+  exon annotations
+homepage: https://github.com/ksahlin/ultra
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ultra_bioinformatics==0.3.0
+test:
+  command: uLTRA --version | sed 's/uLTRA //'
+  expected_output: 0.3.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ultra_bioinformatics/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ultra_bioinformatics:0.3.0--hec9b1f2_0

@@ -1,0 +1,24 @@
+name: htseq
+version: 2.1.2
+description: HTSeq is a Python library to facilitate processing and analysis of data
+  from high-throughput sequencing (HTS) experiments.
+homepage: https://github.com/htseq/htseq
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: uv-pypi
+  package: htseq==2.1.2
+test:
+  command: python -c "import HTSeq; print(HTSeq.__version__)"
+  expected_output: 2.1.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/htseq/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/htseq:2.1.2--py311h0e292b2_3

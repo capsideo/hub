@@ -1,0 +1,25 @@
+name: vclust
+version: 1.3.1
+description: Fast and accurate tool for calculating ANI and clustering virus genomes
+  and metagenomes.
+homepage: https://github.com/refresh-bio/vclust
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: vclust==1.3.1
+test:
+  command: vclust --version | sed 's/v//'
+  expected_output: 1.3.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/vclust/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/vclust:1.3.1--py311he264feb_1

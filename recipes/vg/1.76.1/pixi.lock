@@ -1,0 +1,45 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/vg-1.76.1-h9ee0642_0.conda
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/vg-1.76.1-h23ed54d_0.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/vg-1.76.1-h9ee0642_0.conda
+  sha256: 02d1f2aa416a9196c7f348b7ff4d679f256f618b1265d2104459b4c8200891dd
+  md5: 9b71bc9c9d008a8ebff8e914d9c07ee9
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - vg >=1.76.1,<2.0a0
+  size: 15798627
+  timestamp: 1786362775077
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/vg-1.76.1-h23ed54d_0.conda
+  sha256: 8cbf62e980e4cf142694573c87dc38d1841c203c7a702d4625545d52664858ff
+  md5: 7e9b7b3255c317681495042b50785757
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - vg >=1.76.1,<2.0a0
+  size: 16370852
+  timestamp: 1786362623222

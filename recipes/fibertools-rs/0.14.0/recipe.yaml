@@ -1,0 +1,24 @@
+name: fibertools-rs
+version: 0.14.0
+description: Mitchell Vollger's rust tools for fiberseq data.
+homepage: https://github.com/fiberseq/fibertools-rs
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fibertools-rs==0.14.0
+test:
+  command: ft --version | sed 's/fibertools-rs v//;s/\t.*//'
+  expected_output: 0.14.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fibertools-rs/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fibertools-rs:0.14.0--h270025b_0

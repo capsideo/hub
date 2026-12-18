@@ -1,0 +1,29 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/baysor-0.7.1-h467016e_2.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/baysor-0.7.1-h467016e_2.conda
+  sha256: 066105dec9f6d982a9d102088914e9eb14d37351ef674fb913fc0901cb5a2417
+  md5: a33ef681a3cd06b239e27f61c008efaf
+  depends:
+  - __glibc >=2.17
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - baysor >=0.7.1,<0.8.0a0
+  size: 958622023
+  timestamp: 1781457935307

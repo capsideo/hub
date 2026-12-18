@@ -1,0 +1,24 @@
+name: baysor
+version: 0.7.1
+description: Bayesian segmentation of imaging-based spatial transcriptomics data
+homepage: https://github.com/kharchenkolab/Baysor
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - baysor==0.7.1
+test:
+  command: baysor --version
+  expected_output: 0.7.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/baysor/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/baysor:0.7.1--h467016e_2

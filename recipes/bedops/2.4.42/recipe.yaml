@@ -1,0 +1,25 @@
+name: bedops
+version: 2.4.42
+description: High-performance genomic feature operations.
+homepage: https://github.com/bedops/bedops
+license: GPL-2.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bedops==2.4.42
+test:
+  command: 'convert2bed --version | sed -n "s/.*version: *\([^ ]*\).*/\1/p"'
+  expected_output: 2.4.42
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bedops/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bedops:2.4.42--hd6d6fdc_1

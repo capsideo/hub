@@ -1,0 +1,25 @@
+name: foldmason
+version: 4.dd3c235
+description: Multiple Protein Structure Alignment at Scale with FoldMason
+homepage: https://github.com/steineggerlab/foldmason
+license: GPL-3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - foldmason==4.dd3c235
+test:
+  command: foldmason version
+  expected_output: 4.dd3c235
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/foldmason/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/foldmason:4.dd3c235--h5021889_0

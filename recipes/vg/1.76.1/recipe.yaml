@@ -1,0 +1,26 @@
+name: vg
+version: 1.76.1
+description: Variation graph data structures, interchange formats, alignment, genotyping,
+  and variant calling methods
+homepage: https://github.com/vgteam/vg
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - vg==1.76.1
+test:
+  command: vg 2>&1 | sed -n 's/.*version v\([0-9.]*\).*/\1/p'
+  expected_output: 1.76.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/vg/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/vg:1.76.1--h9ee0642_0

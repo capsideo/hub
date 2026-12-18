@@ -1,0 +1,26 @@
+name: ivar
+version: 1.4.4
+description: iVar is a computational package that contains functions broadly useful
+  for viral amplicon-based sequencing.
+homepage: https://github.com/andersen-lab/ivar
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ivar==1.4.4
+test:
+  command: ivar version | sed -n 's|iVar version \(.*\)|\1|p'
+  expected_output: 1.4.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ivar/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ivar:1.4.4--h077b44d_0
