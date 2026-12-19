@@ -1,0 +1,25 @@
+name: presto
+version: 0.7.9
+description: A bioinformatics toolkit for processing high-throughput lymphocyte receptor
+  sequencing data.
+homepage: https://github.com/immcantation/presto
+license: AGPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: presto==0.7.9
+test:
+  command: AssemblePairs.py --version | grep -o "[0-9][0-9.]*" | head -n 1
+  expected_output: 0.7.9
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/presto/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/presto:0.7.9--pyhdfd78af_0

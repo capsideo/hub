@@ -1,0 +1,24 @@
+name: medaka
+version: 2.3.0
+description: A tool to create consensus sequences and variant calls from nanopore
+  sequencing data using neural networks.
+homepage: https://github.com/nanoporetech/medaka
+license: Oxford Nanopore Technologies PLC. Public License Version 1.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: uv-pypi
+  package: medaka==2.3.0
+test:
+  command: medaka --version 2>&1 | sed "s/medaka //g"
+  expected_output: 2.3.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/medaka/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/medaka:2.3.0--py312

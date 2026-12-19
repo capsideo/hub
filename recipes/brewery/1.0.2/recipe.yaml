@@ -1,0 +1,24 @@
+name: brewery
+version: 1.0.2
+description: Ancient DNA short-read aligner with an RY-alphabet FM-index
+homepage: https://github.com/grenaud/brewery
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - brewery==1.0.2
+test:
+  command: brewery version | sed -n 's/^brewery //p'
+  expected_output: 1.0.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/brewery/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/brewery:1.0.2--hcf09f9e_0-amd64

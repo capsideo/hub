@@ -1,0 +1,26 @@
+name: bracken
+version: '3.1'
+description: Bracken (Bayesian Reestimation of Abundance with KrakEN) is a highly
+  accurate statistical method that computes the abundance of species in DNA sequences
+  from a metagenomics sample.
+homepage: https://github.com/jenniferlu717/Bracken
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bracken==3.1
+test:
+  command: command -v bracken >/dev/null && ( bracken -v | cut -f2 -d"v" )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bracken/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bracken:3.1--h9948957_0

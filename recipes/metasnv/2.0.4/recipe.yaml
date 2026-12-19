@@ -1,0 +1,24 @@
+name: metasnv
+version: 2.0.4
+description: SNV calling software
+homepage: http://metasnv.embl.de
+license: GPLv3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - metasnv==2.0.4
+test:
+  command: metaSNV.py --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/metasnv/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/metasnv:2.0.4--py311h13b32c1_9

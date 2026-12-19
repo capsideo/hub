@@ -1,0 +1,25 @@
+name: gatk
+version: '3.8'
+description: The full Genome Analysis Toolkit (GATK) framework, v3
+homepage: https://www.broadinstitute.org/gatk/
+license: BSD
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gatk==3.8
+test:
+  command: gatk3 --version
+  expected_output: '3.8'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gatk/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gatk:3.8--py35_0

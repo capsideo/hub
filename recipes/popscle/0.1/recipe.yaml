@@ -1,0 +1,25 @@
+name: popscle
+version: '0.1'
+description: A suite of population scale analysis tools for single-cell genomics data
+  including implementation of Demuxlet / Freemuxlet methods and auxilary tools.
+homepage: https://github.com/statgen/popscle
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - popscle==0.1
+test:
+  command: popscle --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/popscle/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/popscle:0.1--ha0d7e29_1

@@ -1,0 +1,26 @@
+name: bullseye
+version: 1.1.1
+description: An Analysis pipeline for DART-seq, scDART-seq, TRIBE, STAMP and TRIBE-STAMP.
+  Bullseye contains a set of perl scripts for parsing BAM files and identifying RNA
+  editing sites.
+homepage: https://github.com/mflamand/Bullseye
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bullseye==1.1.1
+test:
+  command: command -v grep >/dev/null && ( grep -m1 -i 'version' $(command -v Find_edit_sites.pl)
+    | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bullseye/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot

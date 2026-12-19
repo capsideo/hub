@@ -35,3 +35,11 @@ hifi_trimmer	5.0.1	2026-12-18	build or test failed on amd64 (https://github.com/
 sambamba	1.0.1	2026-12-18	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50261467363)
 tobias	0.17.5	2026-12-18	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50261467363)
 viennarna	2.8.0	2026-12-18	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50261467363)
+gem2	20200110	2026-12-19	'NoneType' object is not iterable
+centrifuge	1.0.4.2	2026-12-19	lock failed (https://github.com/capsideo/hub/actions/runs/50466867800)
+paragraph	2.3	2026-12-19	lock failed (https://github.com/capsideo/hub/actions/runs/50466867800)
+gcnvkernel	0.9	2026-12-19	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50466867800)
+mob_suite	3.1.9	2026-12-19	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50466867800)
+snakemake-minimal	9.27.2	2026-12-19	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50466867800)
+snpeff	5.4.0c	2026-12-19	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50466867800)
+truvari	5.5.0	2026-12-19	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50466867800)

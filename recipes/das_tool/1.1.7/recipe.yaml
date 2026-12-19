@@ -1,0 +1,27 @@
+name: das_tool
+version: 1.1.7
+description: 'Recovery of genomes from metagenomes via a dereplication,
+
+  aggregation and scoring strategy.'
+homepage: https://github.com/cmks/DAS_Tool
+license: BSD
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - das_tool==1.1.7
+test:
+  command: DAS_Tool --version 2>&1 | grep "DAS Tool" | sed "s/DAS Tool //"
+  expected_output: 1.1.7
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/das_tool/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/das_tool:1.1.7--r44hdfd78af_1

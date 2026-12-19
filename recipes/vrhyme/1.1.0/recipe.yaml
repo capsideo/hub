@@ -1,0 +1,25 @@
+name: vrhyme
+version: 1.1.0
+description: Binning Virus Genomes from Metagenomes.
+homepage: https://github.com/AnantharamanLab/vRhyme
+license: GPL-3.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - vrhyme==1.1.0
+test:
+  command: command -v vRhyme >/dev/null && ( vRhyme --version 2>&1 | sed 's/^.*vRhyme
+    v//; s/Using.*$//' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/vrhyme/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/vrhyme:1.1.0--pyhdfd78af_1

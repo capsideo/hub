@@ -1,0 +1,24 @@
+name: gs-tama
+version: 1.0.3
+description: Gene-Switch Transcriptome Annotation by Modular Algorithms
+homepage: https://github.com/sguizard/gs-tama
+license: GPL-3.0 License
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gs-tama==1.0.3
+test:
+  command: command -v tama_collapse.py >/dev/null && ( tama_collapse.py -version |
+    sed -n 's/tc_version_date_//p' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gs-tama/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gs-tama:1.0.3--hdfd78af_0

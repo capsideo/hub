@@ -1,0 +1,25 @@
+name: ferro-hgvs
+version: 1.1.0
+description: HGVS variant parser and normalizer.
+homepage: https://github.com/fulcrumgenomics/ferro-hgvs
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ferro-hgvs==1.1.0
+test:
+  command: ferro --version | sed 's/^ferro //'
+  expected_output: 1.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ferro-hgvs/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ferro-hgvs:1.1.0--h1f77f1e_0-amd64

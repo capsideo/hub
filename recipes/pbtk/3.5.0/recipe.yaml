@@ -1,0 +1,24 @@
+name: pbtk
+version: 3.5.0
+description: pbtk - PacBio BAM toolkit
+homepage: https://github.com/PacificBiosciences/pbbioconda
+license: BSD-3-Clause-Clear
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pbtk==3.5.0
+test:
+  command: bam2fastq --version 2>&1 | sed -n 's/.*bam2fastq //p' | cut -d' ' -f1
+  expected_output: 3.5.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pbtk/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pbtk:3.5.0--h9ee0642_0

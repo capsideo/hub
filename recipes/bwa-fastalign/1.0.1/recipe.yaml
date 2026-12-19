@@ -1,0 +1,25 @@
+name: bwa-fastalign
+version: 1.0.1
+description: Faster and Cheaper Sequence Alignment on Commercial CPUs (A faster version
+  of bwa-mem with identical outputs).
+homepage: https://github.com/zzhofict/BWA-FastAlign
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bwa-fastalign==1.0.1
+test:
+  command: bwa-fastalign help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bwa-fastalign/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bwa-fastalign:1.0.1--he84ed4f_0

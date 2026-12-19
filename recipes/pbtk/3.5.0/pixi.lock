@@ -1,0 +1,26 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/pbtk-3.5.0-h9ee0642_0.tar.bz2
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/pbtk-3.5.0-h9ee0642_0.tar.bz2
+  sha256: a9249c7b349f61bc3566aa7583e08d1286da57b9b88b6c5b2b7bcd1be349ef35
+  md5: cb46354ffc959fb57f1e2d23862c9c09
+  license: BSD-3-Clause-Clear
+  run_exports:
+    weak:
+    - pbtk >=3.5.0,<3.6.0a0
+  size: 12887104
+  timestamp: 1740590397429

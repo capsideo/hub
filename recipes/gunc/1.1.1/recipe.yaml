@@ -1,0 +1,25 @@
+name: gunc
+version: 1.1.1
+description: Python package for detection of chimerism and contamination in prokaryotic
+  genomes.
+homepage: https://github.com/grp-bork/gunc
+license: GNU General Public v3 or later (GPLv3+)
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: gunc==1.1.1
+test:
+  command: gunc --version
+  expected_output: 1.1.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gunc/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gunc:1.1.1--pyhdfd78af_0

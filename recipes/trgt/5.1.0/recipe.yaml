@@ -1,0 +1,24 @@
+name: trgt
+version: 5.1.0
+description: Tandem repeat genotyping and visualization from PacBio HiFi data
+homepage: https://github.com/PacificBiosciences/trgt
+license: Pacific Biosciences Software License (https://github.com/PacificBiosciences/trgt/blob/main/LICENSE.md)
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - trgt==5.1.0
+test:
+  command: trgt --version | sed 's/.* //g'
+  expected_output: 5.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/trgt/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/trgt:5.1.0--h9ee0642_0

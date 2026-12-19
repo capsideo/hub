@@ -1,0 +1,25 @@
+name: aardvark
+version: 1.3.0
+description: A tool for sniffing out the differences in vari-Ants.
+homepage: https://github.com/PacificBiosciences/aardvark
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - aardvark==1.3.0
+test:
+  command: aardvark compare --version 2>&1 | sed 's/aardvark-bio-compare //; s/-conda//'
+  expected_output: 1.3.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/aardvark/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/aardvark:1.3.0--hea25411_0

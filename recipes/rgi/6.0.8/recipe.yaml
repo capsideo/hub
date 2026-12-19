@@ -1,0 +1,30 @@
+name: rgi
+version: 6.0.8
+description: This tool provides a preliminary annotation of your DNA sequence(s) based
+  upon the data available in The Comprehensive Antibiotic Resistance Database (CARD).
+  Hits to genes tagged with Antibiotic Resistance ontology terms will be highlighted.
+  As CARD expands to include more pathogens, genomes, plasmids, and ontology terms
+  this tool will grow increasingly powerful in providing first-pass detection of antibiotic
+  resistance associated genes. See license at CARD website.
+homepage: https://card.mcmaster.ca
+license: https://card.mcmaster.ca/about
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - rgi==6.0.8
+test:
+  command: rgi main --version
+  expected_output: 6.0.8
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/rgi/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/rgi:6.0.8--pyh05cac1d_0

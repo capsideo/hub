@@ -1,0 +1,24 @@
+name: checkv
+version: 1.1.1
+description: Assess the quality of metagenome-assembled viral genomes.
+homepage: https://bitbucket.org/berkeleylab/checkv
+license: BSD-3-Clause-LBNL
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: checkv==1.1.1
+test:
+  command: command -v checkv >/dev/null && ( checkv -h 2>&1 | sed '1!d;s/^.*CheckV
+    v//;s/:.*//' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/checkv/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/checkv:1.1.1--pyh106432d_1
