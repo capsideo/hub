@@ -1,0 +1,26 @@
+name: bamutil
+version: 1.0.15
+description: Programs that perform operations on SAM/BAM files, all built into a single
+  executable, bam.
+homepage: https://genome.sph.umich.edu/wiki/BamUtil
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bamutil==1.0.15
+test:
+  command: 'bam clipOverlap 2>&1 | grep ''^Version:'' | sed ''s/^Version: //;s/;.*//'''
+  expected_output: 1.0.15
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bamutil/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bamutil:1.0.15--h5ca1c30_7

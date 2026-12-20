@@ -1,0 +1,26 @@
+name: minibwa
+version: '0.7'
+description: Aligning short and accurate long reads to a reference genome, the successor
+  of bwa-mem.
+homepage: https://github.com/lh3/minibwa
+license: GPL-2.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - minibwa==0.7
+test:
+  command: minibwa version | grep -o -E "[0-9]+(\.[0-9]+)+"
+  expected_output: '0.7'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/minibwa/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/minibwa:0.7--h118bc1c_1

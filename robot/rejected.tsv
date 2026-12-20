@@ -43,3 +43,7 @@ mob_suite	3.1.9	2026-12-19	build or test failed on amd64 (https://github.com/cap
 snakemake-minimal	9.27.2	2026-12-19	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50466867800)
 snpeff	5.4.0c	2026-12-19	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50466867800)
 truvari	5.5.0	2026-12-19	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50466867800)
+bowtie	1.3.1	2026-12-20	lock failed (https://github.com/capsideo/hub/actions/runs/50603917632)
+leafcutter	2.0.3	2026-12-20	lock failed (https://github.com/capsideo/hub/actions/runs/50603917632)
+sepp	4.5.6	2026-12-20	lock failed (https://github.com/capsideo/hub/actions/runs/50603917632)
+cooltools	0.7.1	2026-12-20	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/50603917632)

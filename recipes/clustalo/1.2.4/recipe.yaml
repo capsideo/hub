@@ -1,0 +1,26 @@
+name: clustalo
+version: 1.2.4
+description: 'Latest version of Clustal: a multiple sequence alignment program for
+  DNA or proteins.'
+homepage: http://www.clustal.org/omega
+license: GPL-2.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - clustalo==1.2.4
+test:
+  command: clustalo --version
+  expected_output: 1.2.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/clustalo/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/clustalo:1.2.4--h503566f_10

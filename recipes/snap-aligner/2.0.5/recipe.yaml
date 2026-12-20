@@ -1,0 +1,26 @@
+name: snap-aligner
+version: 2.0.5
+description: Scalable Nucleotide Alignment Program -- a fast and accurate read aligner
+  for high-throughput sequencing data.
+homepage: https://snap.cs.berkeley.edu
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - snap-aligner==2.0.5
+test:
+  command: snap-aligner 2>&1 | sed 's/^.*version //;s/.$//;q'
+  expected_output: 2.0.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/snap-aligner/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/snap-aligner:2.0.5--h3be2455_3

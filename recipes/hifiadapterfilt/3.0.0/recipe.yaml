@@ -1,0 +1,25 @@
+name: hifiadapterfilt
+version: 3.0.0
+description: Convert .bam to .fastq and remove reads with remnant PacBio HiFi adapter
+  sequences
+homepage: https://bio.tools/hifiadapterfilt
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hifiadapterfilt==3.0.0
+test:
+  command: command -v hifiadapterfilt.sh >/dev/null && ( hifiadapterfilt.sh --version
+    2>&1 | head -1 )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hifiadapterfilt/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hifiadapterfilt:3.0.0--hdfd78af_1

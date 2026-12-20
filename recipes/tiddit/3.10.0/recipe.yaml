@@ -1,0 +1,25 @@
+name: tiddit
+version: 3.10.0
+description: TIDDIT - structural variant calling.
+homepage: https://github.com/SciLifeLab/TIDDIT
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - tiddit==3.10.0
+test:
+  command: 'tiddit | sed -n ''s/^usage: tiddit-//; s/ .*//p'''
+  expected_output: 3.10.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/tiddit/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/tiddit:3.10.0--py313

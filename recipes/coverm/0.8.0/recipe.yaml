@@ -1,0 +1,26 @@
+name: coverm
+version: 0.8.0
+description: CoverM aims to be a configurable, easy to use and fast DNA read coverage
+  and relative abundance calculator focused on metagenomics applications.
+homepage: https://github.com/wwood/CoverM
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - coverm==0.8.0
+test:
+  command: coverm --version | sed "s/coverm //"
+  expected_output: 0.8.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/coverm/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/coverm:0.8.0--h750ce8b_0

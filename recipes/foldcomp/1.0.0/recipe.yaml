@@ -1,0 +1,26 @@
+name: foldcomp
+version: 1.0.0
+description: 'Foldcomp: a library and format for compressing and indexing large protein
+  structure sets'
+homepage: https://github.com/steineggerlab/foldcomp
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - foldcomp==1.0.0
+test:
+  command: foldcomp --version | cut -d' ' -f2
+  expected_output: 1.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/foldcomp/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/foldcomp:1.0.0--h7f5d12c_0

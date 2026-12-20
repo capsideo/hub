@@ -1,0 +1,25 @@
+name: samblaster
+version: 0.1.26
+description: Mark duplicates in and extract discordant and split reads from SAM files.
+homepage: https://github.com/GregoryFaust/samblaster
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - samblaster==0.1.26
+test:
+  command: 'samblaster --version |& sed ''s/^.*samblaster: Version //'''
+  expected_output: 0.1.26
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/samblaster/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/samblaster:0.1.26--h9948957_7

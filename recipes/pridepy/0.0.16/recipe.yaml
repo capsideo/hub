@@ -1,0 +1,24 @@
+name: pridepy
+version: 0.0.16
+description: Python Client library for PRIDE Rest API
+homepage: https://github.com/PRIDE-Archive/pridepy
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: pridepy==0.0.16
+test:
+  command: python -c "from importlib.metadata import version; print(version('pridepy'))"
+  expected_output: 0.0.16
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pridepy/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pridepy:0.0.16--pyhdfd78af_0

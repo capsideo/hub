@@ -1,0 +1,27 @@
+name: yara
+version: 1.0.5
+description: Yara is an exact tool for aligning DNA sequencing reads to reference
+  genomes.
+homepage: https://github.com/seqan/seqan/tree/seqan-v2.5.1/apps/yara/README.rst
+license: BSD 3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - yara==1.0.5
+test:
+  command: 'yara_indexer --version 2>&1 | grep ''yara_indexer version'' | sed ''s/^.*yara_indexer
+    version: //; s/ .*$//'''
+  expected_output: 1.0.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/yara/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/yara:1.0.5--haf24da9_0

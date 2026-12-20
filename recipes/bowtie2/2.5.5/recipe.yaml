@@ -1,0 +1,26 @@
+name: bowtie2
+version: 2.5.5
+description: A fast and sensitive gapped read aligner.
+homepage: https://bowtie-bio.sourceforge.net/bowtie2/index.shtml
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bowtie2==2.5.5
+test:
+  command: bowtie2 --version 2>&1 | sed -En 's/.*bowtie2-align-s(-v[0-9]+)? version
+    //p'
+  expected_output: 2.5.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bowtie2/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bowtie2:2.5.5--h63e9258_2

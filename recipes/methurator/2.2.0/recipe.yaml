@@ -1,0 +1,25 @@
+name: methurator
+version: 2.2.0
+description: Python package designed to estimate sequencing saturation for reduced-representation
+  bisulfite sequencing (RRBS) data.
+homepage: https://github.com/VIBTOBIlab/methurator
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: methurator==2.2.0
+test:
+  command: methurator --version | sed 's/.* //'
+  expected_output: 2.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/methurator/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/methurator:2.2.0--pyhdfd78af_0

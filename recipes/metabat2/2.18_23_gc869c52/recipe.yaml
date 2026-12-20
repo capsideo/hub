@@ -1,0 +1,25 @@
+name: metabat2
+version: 2.18_23_gc869c52
+description: Metagenome binning.
+homepage: https://bitbucket.org/berkeleylab/metabat
+license: BSD-3-Clause-LBNL
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - metabat2==2.18_23_gc869c52
+test:
+  command: command -v metabat2 >/dev/null && ( metabat2 --help 2>&1 | sed -n "2s/.*:\([0-9]*\.[0-9]*\).*/\1/p"
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/metabat2/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/metabat2:2.18_23_gc869c52--h61f4f8f_0

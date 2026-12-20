@@ -1,0 +1,26 @@
+name: helitronscanner
+version: '1.0'
+description: HelitronScanner uncovers a large overlooked cache of Helitron transposons
+  in many genomes
+homepage: https://sourceforge.net/projects/helitronscanner
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - helitronscanner==1.0
+test:
+  command: command -v HelitronScanner >/dev/null && ( HelitronScanner |& sed -n 's/HelitronScanner
+    V//p' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/helitronscanner/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/helitronscanner:1.0--hdfd78af_1

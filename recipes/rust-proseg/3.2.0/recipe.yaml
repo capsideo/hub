@@ -1,0 +1,26 @@
+name: rust-proseg
+version: 3.2.0
+description: A Rust crate for running Proseg, a cell segmentation method for in situ
+  spatial transcriptomics.
+homepage: https://github.com/dcjones/proseg
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - rust-proseg==3.2.0
+test:
+  command: proseg --version | sed 's/proseg //'
+  expected_output: 3.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/rust-proseg/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/rust-proseg:3.2.0--hec9b1f2_0

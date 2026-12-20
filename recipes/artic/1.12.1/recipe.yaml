@@ -1,0 +1,26 @@
+name: artic
+version: 1.12.1
+description: ARTIC pipeline - a bioinformatics pipeline for working with virus sequencing
+  data sequenced with nanopore.
+homepage: https://github.com/artic-network/fieldbioinformatics
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - artic==1.12.1
+test:
+  command: artic -v 2>&1 | grep "^artic " | sed "s/^artic //; s/ .*$//" | head -1
+  expected_output: 1.12.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/artic/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/artic:1.12.1--py

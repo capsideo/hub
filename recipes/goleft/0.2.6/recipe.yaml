@@ -1,0 +1,26 @@
+name: goleft
+version: 0.2.6
+description: goleft is a collection of bioinformatics tools distributed under MIT
+  license in a single static binary.
+homepage: https://github.com/brentp/goleft
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - goleft==0.2.6
+test:
+  command: 'goleft --version |& sed ''1!d;s/^.*goleft Version: //'''
+  expected_output: 0.2.6
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/goleft/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/goleft:0.2.6--he881be0_1

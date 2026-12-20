@@ -1,0 +1,26 @@
+name: folddisco
+version: 3.3e193e3
+description: 'Folddisco: fast indexing and search of discontinuous motifs in protein
+  structures.'
+homepage: https://github.com/steineggerlab/folddisco
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - folddisco==3.3e193e3
+test:
+  command: folddisco version
+  expected_output: 3.3e193e3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/folddisco/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/folddisco:3.3e193e3--hb42e459_0
