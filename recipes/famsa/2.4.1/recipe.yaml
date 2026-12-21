@@ -1,0 +1,25 @@
+name: famsa
+version: 2.4.1
+description: Algorithm for large-scale multiple sequence alignments.
+homepage: https://github.com/refresh-bio/FAMSA
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - famsa==2.4.1
+test:
+  command: famsa -help 2>&1 | sed '2!d;s/.*version //;s/ .*//'
+  expected_output: 2.4.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/famsa/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/famsa:2.4.1--h9ee0642_0

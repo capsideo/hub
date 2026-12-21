@@ -1,0 +1,26 @@
+name: nextclade
+version: 3.30.0
+description: Viral genome alignment, mutation calling, clade assignment, quality checks
+  and phylogenetic placement.
+homepage: https://github.com/nextstrain/nextclade
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - nextclade==3.30.0
+test:
+  command: nextclade --version 2>&1 | sed 's/.*nextclade \([^ ]*\).*/\1/'
+  expected_output: 3.30.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/nextclade/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/nextclade:3.30.0--h9ee0642_0-amd64

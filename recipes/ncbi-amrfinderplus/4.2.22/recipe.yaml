@@ -1,0 +1,26 @@
+name: ncbi-amrfinderplus
+version: 4.2.22
+description: AMRFinderPlus finds antimicrobial resistance and other genes in protein
+  or nucleotide sequences.
+homepage: https://github.com/ncbi/amr
+license: Public Domain
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ncbi-amrfinderplus==4.2.22
+test:
+  command: amrfinder --version
+  expected_output: 4.2.22
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ncbi-amrfinderplus/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ncbi-amrfinderplus:4.2.22--h48fb662_0-amd64

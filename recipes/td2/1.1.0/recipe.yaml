@@ -1,0 +1,22 @@
+name: td2
+version: 1.1.0
+description: 'TD2: a tool to find protein coding regions in transcripts.'
+homepage: https://github.com/Markusjsommer/TD2
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: td2==1.1.0
+test:
+  command: TD2 --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/td2/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot

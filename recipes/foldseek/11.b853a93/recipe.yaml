@@ -1,0 +1,25 @@
+name: foldseek
+version: 11.b853a93
+description: 'Foldseek: fast and accurate protein structure search'
+homepage: https://github.com/steineggerlab/foldseek
+license: GPL-3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - foldseek==11.b853a93
+test:
+  command: 'foldseek --help |& sed -n ''s/.*Version: //p'''
+  expected_output: 11.b853a93
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/foldseek/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/foldseek:11.b853a93--he833c27_0

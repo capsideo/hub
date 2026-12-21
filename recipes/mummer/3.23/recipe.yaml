@@ -1,0 +1,24 @@
+name: mummer
+version: '3.23'
+description: MUMmer is a system for rapidly aligning entire genomes
+homepage: http://mummer.sourceforge.net/
+license: The Artistic License
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mummer==3.23
+test:
+  command: mummer -h &> /dev/null
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mummer/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mummer:3.23--pl5321h503566f_21

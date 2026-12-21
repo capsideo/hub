@@ -1,0 +1,27 @@
+name: miniprot
+version: '0.18'
+description: Miniprot aligns a protein sequence against a genome with affine gap penalty,
+  splicing and frameshift. It is primarily intended for annotating protein-coding
+  genes in a new species using known genes from other species.
+homepage: https://github.com/lh3/miniprot
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - miniprot==0.18
+test:
+  command: miniprot --version
+  expected_output: '0.18'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/miniprot/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/miniprot:0.18--h577a1d6_0

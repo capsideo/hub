@@ -1,0 +1,25 @@
+name: poseidon-trident
+version: 2.2.2.1
+description: A tool (trident) to work with modular genotype databases formatted using
+  Poseidon.
+homepage: https://www.poseidon-adna.org/#
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - poseidon-trident==2.2.2.1
+test:
+  command: trident --version
+  expected_output: 2.2.2.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/poseidon-trident/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/poseidon-trident:2.2.2.1--hf7d7819_0

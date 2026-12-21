@@ -1,0 +1,25 @@
+name: genmap
+version: 1.3.0
+description: Ultra-fast computation of genome mappability.
+homepage: https://github.com/cpockrandt/genmap
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - genmap==1.3.0
+test:
+  command: 'genmap --version |& sed -n ''s/GenMap version: //p'''
+  expected_output: 1.3.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/genmap/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/genmap:1.3.0--h9948957_4

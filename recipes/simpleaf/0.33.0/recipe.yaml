@@ -1,0 +1,25 @@
+name: simpleaf
+version: 0.33.0
+description: A rust framework to make using alevin-fry even simpler.
+homepage: https://github.com/COMBINE-lab/simpleaf
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - simpleaf==0.33.0
+test:
+  command: ALEVIN_FRY_HOME=. simpleaf --version | sed 's/simpleaf //'
+  expected_output: 0.33.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/simpleaf/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/simpleaf:0.33.0--hd612981_0

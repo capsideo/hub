@@ -1,0 +1,26 @@
+name: t1k
+version: 1.0.10
+description: T1K is a versatile methods to genotype highly polymorphic genes (e.g.
+  KIR, HLA) with RNA-seq, WGS or WES data.
+homepage: https://github.com/mourisl/T1K
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - t1k==1.0.10
+test:
+  command: run-t1k 2>&1 | head -n 1 | cut -d '-' -f 1 | cut -d v -f 2
+  expected_output: 1.0.10
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/t1k/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/t1k:1.0.10--h5814d7d_0

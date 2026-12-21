@@ -1,0 +1,25 @@
+name: rhocall
+version: 0.5.1
+description: Call regions of homozygosity and make tentative UPD calls.
+homepage: https://github.com/dnil/rhocall
+license: GPLv3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - rhocall==0.5.1
+test:
+  command: rhocall --version | sed 's/rhocall, version //'
+  expected_output: 0.5.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/rhocall/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/rhocall:0.5.1--py312h0fa9677_5

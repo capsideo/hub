@@ -1,0 +1,26 @@
+name: methyldackel
+version: 0.6.2
+description: A (mostly) universal methylation extractor for BS-seq experiments. Formerly
+  named PileOMeth.
+homepage: https://github.com/dpryan79/MethylDackel
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - methyldackel==0.6.2
+test:
+  command: MethylDackel --version 2>&1 | cut -f1 -d' '
+  expected_output: 0.6.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/methyldackel/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/methyldackel:0.6.2--h118bc1c_0

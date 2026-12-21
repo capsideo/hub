@@ -1,0 +1,25 @@
+name: panacus
+version: 0.5.3
+description: panacus is a tool for computing counting statistics for GFA files.
+homepage: https://github.com/codialab/panacus
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - panacus==0.5.3
+test:
+  command: panacus --version | sed 's/panacus //'
+  expected_output: 0.5.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/panacus/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/panacus:0.5.3--h54198d6_0

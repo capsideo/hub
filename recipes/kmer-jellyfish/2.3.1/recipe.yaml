@@ -1,0 +1,27 @@
+name: kmer-jellyfish
+version: 2.3.1
+description: Jellyfish is a tool for fast, memory-efficient counting of k-mers in
+  DNA. A k-mer is a substring of length k, and counting the occurrences of all such
+  substrings is a central step in many analyses of DNA sequence.
+homepage: https://genome.umd.edu/jellyfish.html
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - kmer-jellyfish==2.3.1
+test:
+  command: jellyfish --version |& sed '1!d;s/jellyfish //'
+  expected_output: 2.3.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/kmer-jellyfish/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/kmer-jellyfish:2.3.1--py311pl5321he264feb_6

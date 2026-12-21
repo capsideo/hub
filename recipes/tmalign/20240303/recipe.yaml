@@ -1,0 +1,25 @@
+name: tmalign
+version: '20240303'
+description: TM-align sequence-order independent protein structure alignment.
+homepage: https://github.com/pylelab/USalign
+license: BSD-like
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - tmalign==20240303
+test:
+  command: TMalign -v | sed -n '/Version/{s/.*Version //;s/).*//;p}'
+  expected_output: '20240303'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/tmalign/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/tmalign:20240303--hd63eeec_0

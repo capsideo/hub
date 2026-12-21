@@ -1,0 +1,27 @@
+name: metacache
+version: 2.6.0
+description: MetaCache is a classification system for mapping genomic sequences (short
+  reads, long reads, contigs, ...) from metagenomic samples to their most likely taxon
+  of origin.
+homepage: https://github.com/muellan/metacache
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - metacache==2.6.0
+test:
+  command: metacache info |& sed -n 's/^MetaCache version \+\([0-9.]\+\).*$/\1/p'
+  expected_output: 2.6.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/metacache/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/metacache:2.6.0--h077b44d_0

@@ -1,0 +1,25 @@
+name: graphtyper
+version: 2.7.7
+description: Population-scale genotyping using pangenome graphs
+homepage: https://github.com/DecodeGenetics/graphtyper
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - graphtyper==2.7.7
+test:
+  command: graphtyper --help | tail -1 | sed 's/.* //'
+  expected_output: 2.7.7
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/graphtyper/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/graphtyper:2.7.7--h7594796_1

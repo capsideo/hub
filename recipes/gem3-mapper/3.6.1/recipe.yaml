@@ -1,0 +1,24 @@
+name: gem3-mapper
+version: 3.6.1
+description: The GEM read mapper (v3).
+homepage: https://github.com/smarco/gem3-mapper
+license: GPL-3.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gem3-mapper==3.6.1
+test:
+  command: command -v gem-mapper >/dev/null && ( gem-mapper --version 2>&1 | sed 's/v//'
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gem3-mapper/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gem3-mapper:3.6.1--hb1d24b7_13

@@ -1,0 +1,286 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/alevin-fry-0.20.0-hd612981_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-64/piscem-0.26.0-h79c2db1_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-64/simpleaf-0.33.0-hd612981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_9.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_9.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libjemalloc-5.4.0-hee9eb32_3.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_9.conda
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/alevin-fry-0.20.0-h6789a04_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/piscem-0.26.0-h09c244b_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/simpleaf-0.33.0-h6789a04_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_9.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_9.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libjemalloc-5.4.0-hfb11796_3.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_9.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/alevin-fry-0.20.0-hd612981_0.conda
+  sha256: dc1f00ac5e85e7374b7f020e25a8546b88384f6c438830497598a9c10a76229f
+  md5: 3c0c3a761d5c286eb63868f99e55d913
+  depends:
+  - libgcc >=14
+  - libstdcxx >=14
+  constrains:
+  - __glibc >=2.17
+  license: BSD 3-Clause
+  run_exports:
+    weak:
+    - alevin-fry >=0.20.0,<0.21.0a0
+  size: 2617222
+  timestamp: 1797794406569
+- conda: https://conda.anaconda.org/bioconda/linux-64/piscem-0.26.0-h79c2db1_0.conda
+  sha256: 45e1c3e3b126ae11d4e1832c12f194bd20bce27e16bfd105b75a9539dd0457a9
+  md5: 5c136d9e44cd1019e4e04dcba9b1d9a8
+  depends:
+  - bzip2 >=1.0.8,<2.0a0
+  - libgcc >=14
+  - libjemalloc >=5.4.0
+  - libstdcxx >=14
+  constrains:
+  - __glibc >=2.17
+  license: BSD 3-Clause
+  run_exports:
+    weak:
+    - piscem >=0.26.0,<0.27.0a0
+  size: 6663361
+  timestamp: 1797799640053
+- conda: https://conda.anaconda.org/bioconda/linux-64/simpleaf-0.33.0-hd612981_0.conda
+  sha256: 7838b9f755abdb96bd7fe2ccd25867f96492c3ce8986bd65c518831c5701f63c
+  md5: f37f7622aa465b38b79c1b09e51db3ea
+  depends:
+  - alevin-fry >=0.20.0
+  - libgcc >=14
+  - libstdcxx >=14
+  - piscem >=0.26.0
+  constrains:
+  - __glibc >=2.17
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports:
+    weak:
+    - simpleaf >=0.33.0,<0.34.0a0
+  size: 20734368
+  timestamp: 1797808557554
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/alevin-fry-0.20.0-h6789a04_0.conda
+  sha256: 756538a76afd394830535bd9d12c4caeb69dd935490fd80c570d9f12e700e735
+  md5: ffe01b82711c564bbd26d8a98f82b6bc
+  depends:
+  - libgcc >=14
+  - libstdcxx >=14
+  constrains:
+  - __glibc >=2.17
+  license: BSD 3-Clause
+  run_exports:
+    weak:
+    - alevin-fry >=0.20.0,<0.21.0a0
+  size: 2524321
+  timestamp: 1797794120146
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/piscem-0.26.0-h09c244b_0.conda
+  sha256: f88fe8ff055c9f406588f3c5aeafc99a2127bcc6d3d910204ad774d16f935d90
+  md5: 85ca592816da78b5b6ba67afdaf9836d
+  depends:
+  - bzip2 >=1.0.8,<2.0a0
+  - libgcc >=14
+  - libjemalloc >=5.4.0
+  - libstdcxx >=14
+  constrains:
+  - __glibc >=2.17
+  license: BSD 3-Clause
+  run_exports:
+    weak:
+    - piscem >=0.26.0,<0.27.0a0
+  size: 6233635
+  timestamp: 1797798894062
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/simpleaf-0.33.0-h6789a04_0.conda
+  sha256: 5ba25ad594bf99b9409c9d1d07ed34c46ff1918c0507b963885c9a5d698cc20e
+  md5: 2e96bf260ef347ab7f1f9da83147d4c9
+  depends:
+  - alevin-fry >=0.20.0
+  - libgcc >=14
+  - libstdcxx >=14
+  - piscem >=0.26.0
+  constrains:
+  - __glibc >=2.17
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports:
+    weak:
+    - simpleaf >=0.33.0,<0.34.0a0
+  size: 20698951
+  timestamp: 1797808262145
+- conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
+  build_number: 20
+  sha256: 1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9
+  md5: a9f577daf3de00bca7c3c76c0ecbd1de
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgomp >=7.5.0
+  constrains:
+  - openmp_impl <0.0a0
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports:
+    strong:
+    - _openmp_mutex >=4.5
+  size: 28948
+  timestamp: 1770939786096
+- conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda
+  sha256: 1a0d382c515ebf55f8ee1f38c8b81bc95af5c2acc42ad53b66bc5df932032f96
+  md5: e675fabcf81499adc7edf58124fb1e01
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgcc >=14
+  license: bzip2-1.0.6
+  license_family: BSD
+  run_exports:
+    weak:
+    - bzip2 >=1.0.8,<2.0a0
+  size: 257808
+  timestamp: 1785906269155
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_9.conda
+  sha256: 3f721811420284f9e13064296a63f5e0125b13773fe1bd4414f4b439e36e4743
+  md5: 4627379e2d724098e722db7a0210c579
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - _openmp_mutex >=4.5
+  constrains:
+  - libgcc-ng ==16.2.0=*_9
+  - libgomp 16.2.0 he0feb66_9
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  run_exports: {}
+  size: 1062133
+  timestamp: 1797831885671
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_9.conda
+  sha256: c8d4953ae0ee912dc315af0452a1554dde8d2c3ae41a08c1991da633f68784be
+  md5: 6edbba6f84f170ee01b700e1460eceac
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  run_exports:
+    strong:
+    - _openmp_mutex >=4.5
+  size: 645278
+  timestamp: 1797831835463
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libjemalloc-5.4.0-hee9eb32_3.conda
+  sha256: 0fe8064ff4e285f819664dba224061ace454e581c63c9846bf9ece19b991ae93
+  md5: 083982d36c8b9474acb766c4277397fc
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgcc >=15
+  - libstdcxx >=15
+  license: BSD-2-Clause
+  license_family: BSD
+  run_exports:
+    weak:
+    - libjemalloc >=5.4.0
+  size: 1944030
+  timestamp: 1796147460319
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_9.conda
+  sha256: 5c13463176cf4653ad6012fe91a0aabe76739507f9116494e4de3e946b25e762
+  md5: bc39bd956657c4ca2682c6a295adda9b
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgcc 16.2.0 ha9f2e26_9
+  constrains:
+  - libstdcxx-ng ==16.2.0=*_9
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  run_exports: {}
+  size: 6617691
+  timestamp: 1797831899602
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
+  build_number: 20
+  sha256: a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068
+  md5: 468fd3bb9e1f671d36c2cbc677e56f1d
+  depends:
+  - libgomp >=7.5.0
+  constrains:
+  - openmp_impl <0.0a0
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports:
+    strong:
+    - _openmp_mutex >=4.5
+  size: 28926
+  timestamp: 1770939656741
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda
+  sha256: 24eacc8a20fd7c4616566178562bef7f9344eb4a8700cfc3180fa75a6ff9d39f
+  md5: fd544ef1c672d645bf78e5819cbb8f91
+  depends:
+  - libgcc >=14
+  license: bzip2-1.0.6
+  license_family: BSD
+  run_exports:
+    weak:
+    - bzip2 >=1.0.8,<2.0a0
+  size: 194694
+  timestamp: 1785906301397
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_9.conda
+  sha256: e1e1e2bc30285429bf9b21b39168d6e9680d60af7d578d057ea521c94b4ccddb
+  md5: 02c80200043a30986a37a78f946a99aa
+  depends:
+  - _openmp_mutex >=4.5
+  constrains:
+  - libgcc-ng ==16.2.0=*_9
+  - libgomp 16.2.0 h8acb6b2_9
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  run_exports: {}
+  size: 632195
+  timestamp: 1797831618094
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_9.conda
+  sha256: 787e064731d56b8894e04c22bf07e33f80700910ddc9ffba0edcd17b3cd09867
+  md5: 90872c696659f7e0d876044a37045012
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  run_exports:
+    strong:
+    - _openmp_mutex >=4.5
+  size: 620750
+  timestamp: 1797831555053
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libjemalloc-5.4.0-hfb11796_3.conda
+  sha256: 1af5acab8ff550ac0a93a4ed909d1e4470b25367ccef5cc0ac86e33e9452e2f8
+  md5: 17ab5f7575e6c8a0664d3bbd0655f528
+  depends:
+  - libstdcxx >=15
+  - libgcc >=15
+  license: BSD-2-Clause
+  license_family: BSD
+  run_exports:
+    weak:
+    - libjemalloc >=5.4.0
+  size: 2029130
+  timestamp: 1796147752255
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_9.conda
+  sha256: e2b2e31d52da31f08a3138aeb1cc23aa5abcc08b20769051b812a28d55d27d3b
+  md5: 33914c9f1c647c59e3ac39eed9bbe809
+  depends:
+  - libgcc 16.2.0 h205dda4_9
+  constrains:
+  - libstdcxx-ng ==16.2.0=*_9
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  run_exports: {}
+  size: 6241928
+  timestamp: 1797831631121

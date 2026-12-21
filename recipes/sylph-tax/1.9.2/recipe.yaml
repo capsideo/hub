@@ -1,0 +1,25 @@
+name: sylph-tax
+version: 1.9.2
+description: Integrating taxonomic information into the sylph metagenome profiler.
+homepage: https://github.com/bluenote-1577/sylph-tax
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - sylph-tax==1.9.2
+test:
+  command: sylph-tax --version 2>&1 | tail -1
+  expected_output: 1.9.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sylph-tax/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sylph-tax:1.9.2--pyhdfd78af_0

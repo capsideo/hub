@@ -1,0 +1,25 @@
+name: cd-hit
+version: 4.8.1
+description: Clusters and compares protein or nucleotide sequences.
+homepage: https://github.com/weizhongli/cdhit
+license: GPL-2.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - cd-hit==4.8.1
+test:
+  command: cd-hit -h | sed -n '1s/.*version \([0-9.]*\).*/\1/p'
+  expected_output: 4.8.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/cd-hit/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/cd-hit:4.8.1--h5ca1c30_13

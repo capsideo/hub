@@ -1,0 +1,25 @@
+name: rmblast
+version: 2.17.0
+description: RMBlast is a RepeatMasker compatible version of the standard NCBI BLAST+
+  suite.
+homepage: https://www.repeatmasker.org/rmblast
+license: OSL-2.1
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - rmblast==2.17.0
+test:
+  command: rmblastn -help > /dev/null
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/rmblast/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/rmblast:2.17.0--hbfc2172_1
