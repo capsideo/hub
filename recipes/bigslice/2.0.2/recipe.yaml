@@ -1,0 +1,23 @@
+name: bigslice
+version: 2.0.2
+description: A highly scalable, user-interactive tool for the large scale analysis
+  of Biosynthetic Gene Clusters data.
+homepage: https://github.com/satriaphd/bigslice
+license: AGPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: uv-pypi
+  package: bigslice==2.0.2
+test:
+  command: bigslice --version .
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bigslice/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bigslice:2.0.2--pyh8ed023e_0

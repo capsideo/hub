@@ -1,0 +1,25 @@
+name: macsyfinder
+version: 2.1.6
+description: 'MacSyFinder: Detection of macromolecular systems in protein datasets
+  using systems modelling and similarity search'
+homepage: https://github.com/gem-pasteur/macsyfinder
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: macsyfinder==2.1.6
+test:
+  command: macsyfinder --version 2>&1 | sed "1!d;s/^.*MacSyFinder //;s/ .*$//"
+  expected_output: 2.1.6
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/macsyfinder/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/macsyfinder:2.1.6--pyhdfd78af_0

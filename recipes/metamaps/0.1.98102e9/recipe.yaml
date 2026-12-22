@@ -1,0 +1,24 @@
+name: metamaps
+version: 0.1.98102e9
+description: MetaMaps is a tool for long-read metagenomic analysis
+homepage: https://github.com/DiltheyLab/MetaMaps
+license: Public Domain
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - metamaps==0.1.98102e9
+test:
+  command: command -v metamaps >/dev/null && ( metamaps | sed -n 's/.*MetaMaps v //p'
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/metamaps/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/metamaps:0.1.98102e9--h21ec9f0_2

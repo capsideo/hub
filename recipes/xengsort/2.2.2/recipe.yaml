@@ -1,0 +1,24 @@
+name: xengsort
+version: 2.2.2
+description: A fast xenograft read sorter based on space-efficient k-mer hashing.
+homepage: https://gitlab.com/genomeinformatics/xengsort
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: xengsort==2.2.2
+test:
+  command: xengsort --version
+  expected_output: 2.2.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/xengsort/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/xengsort:2.2.2--pyhdfd78af_0

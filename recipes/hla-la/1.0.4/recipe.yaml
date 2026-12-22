@@ -1,0 +1,23 @@
+name: hla-la
+version: 1.0.4
+description: HLA typing from short and long reads
+homepage: https://github.com/DiltheyLab/HLA-LA
+license: GPL
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hla-la==1.0.4
+test:
+  command: HLA-LA.pl --testing 1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hla-la/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hla-la:1.0.4--h077b44d_1

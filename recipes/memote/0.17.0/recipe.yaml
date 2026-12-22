@@ -1,0 +1,24 @@
+name: memote
+version: 0.17.0
+description: the genome-scale metabolic model test suite
+homepage: https://memote.readthedocs.io/
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: memote==0.17.0
+test:
+  command: command -v memote >/dev/null && ( memote --version | sed 's/memote, version
+    //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/memote/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/memote:0.17.0--pyhdfd78af_0

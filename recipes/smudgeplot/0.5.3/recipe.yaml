@@ -1,0 +1,24 @@
+name: smudgeplot
+version: 0.5.3
+description: Inference of ploidy and heterozygosity structure using whole genome sequencing
+  data
+homepage: https://github.com/KamilSJaron/smudgeplot
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: uv-pypi
+  package: smudgeplot==0.5.3
+test:
+  command: smudgeplot -v |& grep -i smudgeplot | sed "s/.*v//"
+  expected_output: 0.5.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/smudgeplot/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/smudgeplot:0.5.3--py314h577a1d6_0

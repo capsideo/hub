@@ -1,0 +1,26 @@
+name: strelka
+version: 2.9.10
+description: Strelka calls somatic and germline small variants from mapped sequencing
+  reads
+homepage: https://github.com/Illumina/strelka
+license: GPL-3.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - strelka==2.9.10
+test:
+  command: configureStrelkaGermlineWorkflow.py --version
+  expected_output: 2.9.10
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/strelka/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/strelka:2.9.10--hdfd78af_2

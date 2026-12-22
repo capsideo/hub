@@ -1,0 +1,23 @@
+name: hostile
+version: 2.0.2
+description: 'Hostile: accurate host decontamination.'
+homepage: https://github.com/bede/hostile
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: uv-pypi
+  package: hostile==2.0.2
+test:
+  command: hostile --version
+  expected_output: 2.0.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hostile/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hostile:2.0.2--pyhdfd78af_0

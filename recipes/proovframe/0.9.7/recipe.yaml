@@ -1,0 +1,25 @@
+name: proovframe
+version: 0.9.7
+description: frame-shift correction for long read (meta)genomics
+homepage: https://github.com/thackl/proovframe
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - proovframe==0.9.7
+test:
+  command: proovframe 2>&1 | sed '/proovframe-v/!d;s/proovframe-v//;s/ .*//'
+  expected_output: 0.9.7
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/proovframe/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/proovframe:0.9.7--hdfd78af_1

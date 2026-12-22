@@ -1,0 +1,24 @@
+name: spring
+version: 1.1.1
+description: Spring is a compression tool for Fastq files.
+homepage: https://github.com/shubhamchandak94/Spring
+license: Free for non-commercial use
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - spring==1.1.1
+test:
+  command: spring -h
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/spring/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/spring:1.1.1--h4ac6f70_3

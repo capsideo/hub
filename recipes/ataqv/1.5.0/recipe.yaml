@@ -1,0 +1,27 @@
+name: ataqv
+version: 1.5.0
+description: ataqv is a toolkit for measuring and comparing ATAC-seq results. It was
+  written to help understand how well ATAC-seq assays have worked, and to make it
+  easier to spot differences that might be caused by library prep or sequencing.
+homepage: https://parkerlab.github.io/ataqv
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ataqv==1.5.0
+test:
+  command: ataqv --version 2>&1 || true
+  expected_output: 1.5.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ataqv/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ataqv:1.5.0--h5706b6f_0

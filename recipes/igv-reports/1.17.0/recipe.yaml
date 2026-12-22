@@ -1,0 +1,25 @@
+name: igv-reports
+version: 1.17.0
+description: Creates self-contained html pages for visual variant review with IGV
+  (igv.js).
+homepage: https://github.com/igvteam/igv-reports
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: igv-reports==1.17.0
+test:
+  command: python -c 'import igv_reports; print(igv_reports.__version__)'
+  expected_output: 1.17.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/igv-reports/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/igv-reports:1.17.0--pyh106432d_0-amd64

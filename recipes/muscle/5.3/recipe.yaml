@@ -1,0 +1,26 @@
+name: muscle
+version: '5.3'
+description: Multiple sequence and structure alignment with top benchmark scores scalable
+  to thousands of sequences.
+homepage: https://github.com/rcedgar/muscle
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - muscle==5.3
+test:
+  command: muscle -version | sed 's/MUSCLE v//;s/ by.*//'
+  expected_output: '5.3'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/muscle/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/muscle:5.3--h9948957_3

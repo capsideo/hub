@@ -1,0 +1,25 @@
+name: pyrodigal
+version: 3.7.1
+description: Python bindings to Prodigal, an ORF finder for microbial sequences.
+homepage: https://github.com/althonos/pyrodigal
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pyrodigal==3.7.1
+test:
+  command: pyrodigal --version | sed 's/pyrodigal v//'
+  expected_output: 3.7.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pyrodigal/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pyrodigal:3.7.1--py312h247cb63_1

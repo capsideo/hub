@@ -1,0 +1,24 @@
+name: iphop
+version: 1.4.2
+description: Predict host genus from genomes of uncultivated phages.
+homepage: https://bitbucket.org/srouxjgi/iphop/
+license: Modified GPL v3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - iphop==1.4.2
+test:
+  command: iphop --version 2>&1 | sed '1!d;s/iPHoP v//;s/:.*//'
+  expected_output: 1.4.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/iphop/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/iphop:1.4.2--pyhdfd78af_0

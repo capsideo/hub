@@ -1,0 +1,25 @@
+name: cellbender
+version: 0.4.0
+description: A software package for eliminating technical artifacts from high-throughput
+  single-cell RNA sequencing (scRNA-seq) data.
+homepage: https://github.com/broadinstitute/CellBender
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: cellbender==0.4.0
+test:
+  command: cellbender --version
+  expected_output: 0.4.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/cellbender/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/cellbender:0.4.0--py

@@ -1,0 +1,26 @@
+name: centrifuger
+version: 1.2.1
+description: Lossless compression of microbial genomes for efficient and accurate
+  metagenomic sequence classification.
+homepage: https://github.com/mourisl/centrifuger
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - centrifuger==1.2.1
+test:
+  command: command -v centrifuger >/dev/null && ( centrifuger -v 2>&1 | sed 's/Centrifuger
+    v//' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/centrifuger/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/centrifuger:1.2.1--h84a7dbf_0

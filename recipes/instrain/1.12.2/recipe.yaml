@@ -1,0 +1,24 @@
+name: instrain
+version: 1.12.2
+description: Calculation of strain-level metrics.
+homepage: https://github.com/MrOlm/inStrain
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: instrain==1.12.2
+test:
+  command: inStrain compare --version 2>&1 | sed -n 's/.*inStrain version //p'
+  expected_output: 1.12.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/instrain/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/instrain:1.12.2--pyhdfd78af_0

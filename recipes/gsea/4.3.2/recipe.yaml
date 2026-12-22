@@ -1,0 +1,24 @@
+name: gsea
+version: 4.3.2
+description: Gene Set Enrichment Analysis (GSEA)
+homepage: https://www.gsea-msigdb.org/gsea
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gsea==4.3.2
+test:
+  command: which gsea
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gsea/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gsea:4.3.2--hdfd78af_0

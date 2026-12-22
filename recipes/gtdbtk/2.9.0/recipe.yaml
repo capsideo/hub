@@ -1,0 +1,25 @@
+name: gtdbtk
+version: 2.9.0
+description: A toolkit for assigning objective taxonomic classifications to bacterial
+  and archaeal genomes.
+homepage: https://github.com/Ecogenomics/GTDBTk
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: gtdbtk==2.9.0
+test:
+  command: gtdbtk --version 2>&1 | grep -Eo '[0-9]+(\.[0-9]+)+' | head -1
+  expected_output: 2.9.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gtdbtk/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gtdbtk:2.9.0--pyhdfd78af_0

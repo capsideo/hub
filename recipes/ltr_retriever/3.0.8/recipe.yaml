@@ -1,0 +1,25 @@
+name: ltr_retriever
+version: 3.0.8
+description: Sensitive and accurate identification of LTR retrotransposons
+homepage: https://github.com/oushujun/LTR_retriever
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ltr_retriever==3.0.8
+test:
+  command: LTR_retriever -h 2>&1 | sed '/### LTR_retriever v/!d;s/.*v//;s/ .*//'
+  expected_output: 3.0.8
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ltr_retriever/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ltr_retriever:3.0.8--hdfd78af_0
