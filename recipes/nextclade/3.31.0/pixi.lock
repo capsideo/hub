@@ -1,0 +1,45 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/nextclade-3.31.0-h9ee0642_0.conda
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/nextclade-3.31.0-h23ed54d_0.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/nextclade-3.31.0-h9ee0642_0.conda
+  sha256: 74bc02d5b75921daf925320ce99731f651710d7e3276277bd5fb1231ee5f747f
+  md5: 5261946779e66b70ff7192bf93551101
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - nextclade
+  size: 4807708
+  timestamp: 1797948886308
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/nextclade-3.31.0-h23ed54d_0.conda
+  sha256: e5ea331609ddd303a607840c319e3625077f35c45ce6d293097d907200a86bcc
+  md5: 3eeb071dd07d68258d44e54fa93fad54
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - nextclade
+  size: 4474636
+  timestamp: 1797948685603

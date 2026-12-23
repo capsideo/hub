@@ -1,0 +1,25 @@
+name: ribotish
+version: 0.2.8
+description: Ribo TIS Hunter (Ribo-TISH) identifies translation activities using ribosome
+  profiling data.
+homepage: https://github.com/zhpn1024/ribotish
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: ribotish==0.2.8
+test:
+  command: ribotish --version | sed 's/ribotish //'
+  expected_output: 0.2.8
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ribotish/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ribotish:0.2.8--pyhdfd78af_0

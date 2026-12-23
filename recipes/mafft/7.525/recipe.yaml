@@ -1,0 +1,26 @@
+name: mafft
+version: '7.525'
+description: Multiple alignment program for amino acid or nucleotide sequences based
+  on fast Fourier transform
+homepage: http://mafft.cbrc.jp/alignment/software/
+license: BSD
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mafft==7.525
+test:
+  command: mafft --version 2>&1 | sed 's/v//;s/ .*//'
+  expected_output: '7.525'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mafft/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mafft:7.525--h031d066_1

@@ -1,0 +1,26 @@
+name: dfam
+version: '3.7'
+description: The Dfam database is a collection of Repetitive DNA element sequence
+  alignments, hidden Markov models (HMMs) and matches lists for complete Eukaryote
+  genomes
+homepage: dfam.org
+license: Creative Commons Zero
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - dfam==3.7
+test:
+  command: dfamscan.pl --help 2>&1 | grep "prints this help"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/dfam/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/dfam:3.7--hdfd78af_0

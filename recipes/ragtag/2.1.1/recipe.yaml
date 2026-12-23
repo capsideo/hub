@@ -1,0 +1,24 @@
+name: ragtag
+version: 2.1.1
+description: Fast reference-guided genome assembly scaffolding.
+homepage: https://github.com/malonge/RagTag
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: ragtag==2.1.1
+test:
+  command: ragtag.py -v | sed 's/v//'
+  expected_output: 2.1.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ragtag/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ragtag:2.1.1--pyhdfd78af_0

@@ -1,0 +1,24 @@
+name: fusioncatcher
+version: '1.33'
+description: Finder of Somatic Fusion Genes in RNA-seq data.
+homepage: https://github.com/bioinformaticsorphanage/fusioncatcher
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fusioncatcher==1.33
+test:
+  command: fusioncatcher --version |& sed 's/.* //'
+  expected_output: '1.33'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fusioncatcher/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fusioncatcher:1.33--hdfd78af_6

@@ -1,0 +1,26 @@
+name: fusion-report
+version: 4.1.4
+description: Tool for parsing outputs from fusion detection tools. Part of the nf-core/rnafusion
+  pipeline.
+homepage: https://github.com/Clinical-Genomics/fusion-report
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fusion-report==4.1.4
+test:
+  command: fusion_report --version |& sed 's/fusion-report //'
+  expected_output: 4.1.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fusion-report/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fusion-report:4.1.4--py315hdfd78af_0

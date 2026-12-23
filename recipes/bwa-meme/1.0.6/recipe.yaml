@@ -1,0 +1,23 @@
+name: bwa-meme
+version: 1.0.6
+description: Faster BWA-MEM2 using learned-index
+homepage: https://github.com/kaist-ina/BWA-MEME
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bwa-meme==1.0.6
+test:
+  command: bwa-meme version
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bwa-meme/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bwa-meme:1.0.6--hdcf5f25_2

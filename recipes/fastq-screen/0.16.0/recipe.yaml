@@ -1,0 +1,27 @@
+name: fastq-screen
+version: 0.16.0
+description: FastQ Screen allows you to screen a library of sequences in FastQ format
+  against a set of sequence databases so you can see if the composition of the library
+  matches with what you expect.
+homepage: https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fastq-screen==0.16.0
+test:
+  command: fastq_screen --version 2>&1 | sed "s/^.*FastQ Screen v//;"
+  expected_output: 0.16.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fastq-screen/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fastq-screen:0.16.0--pl5321hdfd78af_0

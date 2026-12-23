@@ -60,3 +60,13 @@ pangolin-data	1.41	2026-12-22	build or test failed on amd64 (https://github.com/
 pharokka	1.10.1	2026-12-22	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51024504872)
 simpleaf	0.34.0	2026-12-22	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51024504872)
 taxpasta	0.7.0	2026-12-22	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51024504872)
+mudskipper	0.1.0	2026-12-23	'NoneType' object is not iterable
+ariba	2.14.7	2026-12-23	lock failed (https://github.com/capsideo/hub/actions/runs/51296053055)
+deepbgc	0.1.31	2026-12-23	lock failed (https://github.com/capsideo/hub/actions/runs/51296053055)
+deepmased	0.3.1	2026-12-23	lock failed (https://github.com/capsideo/hub/actions/runs/51296053055)
+ganon	2.7.0	2026-12-23	lock failed (https://github.com/capsideo/hub/actions/runs/51296053055)
+hops	0.35	2026-12-23	lock failed (https://github.com/capsideo/hub/actions/runs/51296053055)
+pangolin	4.4	2026-12-23	lock failed (https://github.com/capsideo/hub/actions/runs/51296053055)
+openms-thirdparty	3.6.0	2026-12-23	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51296053055)
+ribotricer	1.6.1	2026-12-23	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51296053055)
+sequenza-utils	3.0.0	2026-12-23	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51296053055)

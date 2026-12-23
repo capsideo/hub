@@ -1,0 +1,24 @@
+name: gecco
+version: 0.11.0
+description: Gene Cluster prediction with Conditional Random Fields.
+homepage: https://gecco.embl.de/
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: gecco==0.11.0
+test:
+  command: gecco -V |& sed 's/gecco //'
+  expected_output: 0.11.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gecco/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gecco:0.11.0--pyhdfd78af_0

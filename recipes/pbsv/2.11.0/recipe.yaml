@@ -1,0 +1,24 @@
+name: pbsv
+version: 2.11.0
+description: pbsv - PacBio structural variant (SV) calling and analysis tools
+homepage: https://github.com/PacificBiosciences/pbbioconda
+license: BSD-3-Clause-Clear
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pbsv==2.11.0
+test:
+  command: pbsv --version |& sed 's/pbsv //;s/ .*//'
+  expected_output: 2.11.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pbsv/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pbsv:2.11.0--h9ee0642_0

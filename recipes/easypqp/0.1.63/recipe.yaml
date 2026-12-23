@@ -1,0 +1,24 @@
+name: easypqp
+version: 0.1.63
+description: 'EasyPQP: Simple library generation for OpenSWATH'
+homepage: https://pypi.org/project/easypqp/
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: easypqp==0.1.63
+test:
+  command: command -v easypqp >/dev/null && ( easypqp --version | sed 's/.*version
+    //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/easypqp/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/easypqp:0.1.63--py

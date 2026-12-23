@@ -1,0 +1,23 @@
+name: scramble
+version: 1.0.2
+description: Soft Clipped Read Alignment Mapper
+homepage: https://github.com/GeneDx/scramble
+license: CC
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - scramble==1.0.2
+test:
+  command: cluster_identifier -v 2>&1 >/dev/null | grep 1.0.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/scramble/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/scramble:1.0.2--h031d066_1

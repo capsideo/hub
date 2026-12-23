@@ -1,0 +1,24 @@
+name: trtools
+version: 6.1.0
+description: Toolkit for genome-wide analysis of tandem repeats.
+homepage: https://github.com/gymreklab/TRTools
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: trtools==6.1.0
+test:
+  command: dumpSTR --version | sed 's/dumpSTR //'
+  expected_output: 6.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/trtools/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/trtools:6.1.0--pyhdfd78af_1

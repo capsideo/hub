@@ -1,0 +1,24 @@
+name: snippy
+version: 4.6.0
+description: Rapid bacterial SNP calling and core genome alignments
+homepage: https://github.com/tseemann/snippy
+license: GPL-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - snippy==4.6.0
+test:
+  command: snippy-core --version 2>&1 | sed 's/snippy-core //'
+  expected_output: 4.6.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/snippy/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/snippy:4.6.0--hdfd78af_6

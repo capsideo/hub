@@ -1,0 +1,25 @@
+name: mlst
+version: 2.35.0
+description: Scan contig files against PubMLST typing schemes
+homepage: https://github.com/tseemann/mlst
+license: GPL-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mlst==2.35.0
+test:
+  command: mlst --version 2>&1 | sed "s/mlst //"
+  expected_output: 2.35.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mlst/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mlst:2.35.0--hdfd78af_1
