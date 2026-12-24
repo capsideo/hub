@@ -9,7 +9,7 @@ on:
 
 env:
   # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: ef8a6e2c5ae401a8de38d195b1a6fa2ad91e0b27
+  CAPSIDEO_REF: d5c000e043a410ace1c5251b5c7fc0fe11c5e94d
 
 permissions:
   contents: read
@@ -56,6 +56,15 @@ jobs:
             capsideo lint "$file" --catalog catalog.json
             echo "::endgroup::"
           done
+
+      # PyPI installs only the Python part of a tool: an image without the programs it calls passes a
+      # --version test and fails in use
+      - name: Check that no required program is missing
+        env:
+          RECIPES: ${{ steps.changed.outputs.recipes }}
+        run: |
+          read -ra files <<< "$RECIPES"
+          [ "${#files[@]}" -eq 0 ] || capsideo bot check-programs "${files[@]}"
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 

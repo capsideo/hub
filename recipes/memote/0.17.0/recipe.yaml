@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: memote==0.17.0
+  type: pixi-conda
+  conda_packages:
+  - memote==0.17.0
 test:
   command: command -v memote >/dev/null && ( memote --version | sed 's/memote, version
     //' )

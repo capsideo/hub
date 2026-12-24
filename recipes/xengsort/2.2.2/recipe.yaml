@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: xengsort==2.2.2
+  type: pixi-conda
+  conda_packages:
+  - xengsort==2.2.2
 test:
   command: xengsort --version
   expected_output: 2.2.2

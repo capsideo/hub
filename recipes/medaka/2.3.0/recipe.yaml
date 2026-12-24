@@ -12,8 +12,9 @@ categories:
 platforms:
 - linux/amd64
 build:
-  type: uv-pypi
-  package: medaka==2.3.0
+  type: pixi-conda
+  conda_packages:
+  - medaka==2.3.0
 test:
   command: medaka --version 2>&1 | sed "s/medaka //g"
   expected_output: 2.3.0

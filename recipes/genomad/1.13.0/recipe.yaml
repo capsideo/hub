@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: genomad==1.13.0
+  type: pixi-conda
+  conda_packages:
+  - genomad==1.13.0
 test:
   command: genomad --version 2>&1 | sed 's/^.*geNomad, version //; s/ .*//'
   expected_output: 1.13.0

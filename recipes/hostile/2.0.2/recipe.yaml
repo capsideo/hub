@@ -11,8 +11,9 @@ categories:
 platforms:
 - linux/amd64
 build:
-  type: uv-pypi
-  package: hostile==2.0.2
+  type: pixi-conda
+  conda_packages:
+  - hostile==2.0.2
 test:
   command: hostile --version
   expected_output: 2.0.2

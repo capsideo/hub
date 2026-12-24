@@ -29,7 +29,7 @@ on:
 
 env:
   # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: ef8a6e2c5ae401a8de38d195b1a6fa2ad91e0b27
+  CAPSIDEO_REF: d5c000e043a410ace1c5251b5c7fc0fe11c5e94d
 
 # One run at a time: two runs would propose the same recipes
 concurrency:
@@ -84,6 +84,11 @@ jobs:
           for f in $(git ls-files --others --exclude-standard -- 'recipes/*/*/recipe.yaml'); do
             d=$(dirname "$f"); name=$(basename "$(dirname "$d")"); ver=$(basename "$d")
             if capsideo lock "$f" || { grep -q 'linux/arm64' "$f" && capsideo bot amd64-only "$f" && capsideo lock "$f"; }; then
+              # A new version from PyPI may start to need programs that PyPI does not install
+              if ! missing=$(capsideo bot check-programs "$f"); then
+                printf '%s\t%s\t%s\t%s\n' "$name" "$ver" "$today" "missing programs: $(cut -f2 <<< "$missing" | tr '\n' ' ') ($run)" >> robot/rejected.tsv
+                rm -rf "$d"; rmdir --ignore-fail-on-non-empty "$(dirname "$d")"; continue
+              fi
               locked+=("$d")
             else
               printf '%s\t%s\t%s\t%s\n' "$name" "$ver" "$today" "lock failed ($run)" >> robot/rejected.tsv

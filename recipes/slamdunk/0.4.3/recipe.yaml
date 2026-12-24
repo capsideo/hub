@@ -10,10 +10,10 @@ categories:
 - bioinformatics
 platforms:
 - linux/amd64
-- linux/arm64
 build:
-  type: uv-pypi
-  package: slamdunk==0.4.3
+  type: pixi-conda
+  conda_packages:
+  - slamdunk==0.4.3
 test:
   command: slamdunk --version | sed 's/^slamdunk //'
   expected_output: 0.4.3

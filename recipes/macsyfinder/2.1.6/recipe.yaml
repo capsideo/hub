@@ -13,8 +13,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: macsyfinder==2.1.6
+  type: pixi-conda
+  conda_packages:
+  - macsyfinder==2.1.6
 test:
   command: macsyfinder --version 2>&1 | sed "1!d;s/^.*MacSyFinder //;s/ .*$//"
   expected_output: 2.1.6

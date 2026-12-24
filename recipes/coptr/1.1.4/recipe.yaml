@@ -13,8 +13,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: coptr==1.1.4
+  type: pixi-conda
+  conda_packages:
+  - coptr==1.1.4
 test:
   command: command -v coptr >/dev/null && ( coptr |& sed -E '11!d ; s/CoPTR.*?\(v(.*?)\).*/\1/'
     )

@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: cnvkit==0.9.14
+  type: pixi-conda
+  conda_packages:
+  - cnvkit==0.9.14
 test:
   command: cnvkit.py version | sed -e "s/cnvkit v//g"
   expected_output: 0.9.14

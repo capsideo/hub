@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: circexplorer2==2.3.8
+  type: pixi-conda
+  conda_packages:
+  - circexplorer2==2.3.8
 test:
   command: CIRCexplorer2 --version 2>&1; true
   expected_output: 2.3.8

@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: humann==3.9
+  type: pixi-conda
+  conda_packages:
+  - humann==3.9
 test:
   command: humann --version 2>&1 | sed 's/humann v//'
   expected_output: '3.9'

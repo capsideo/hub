@@ -22,7 +22,7 @@ env:
   # Must match capsideo/project.py REGISTRY
   REGISTRY: ghcr.io/capsideo
   # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: ef8a6e2c5ae401a8de38d195b1a6fa2ad91e0b27
+  CAPSIDEO_REF: d5c000e043a410ace1c5251b5c7fc0fe11c5e94d
 
 permissions:
   contents: read
@@ -123,6 +123,14 @@ jobs:
           NAME=$(echo "$NAME" | tr '[:upper:]' '[:lower:]')
           echo "image=${REGISTRY}/${NAME}" >> "$GITHUB_OUTPUT"
           echo "tag=${REGISTRY}/${NAME}:${VER}" >> "$GITHUB_OUTPUT"
+
+      # PyPI installs only the Python part of a tool: an image without the programs it calls passes a
+      # --version test and fails in use
+      - name: Check that no required program is missing
+        if: startsWith(matrix.target, 'recipes/')
+        env:
+          TARGET: ${{ matrix.target }}
+        run: capsideo bot check-programs "$TARGET"
 
       # Build -> test (host arch) -> rebuild all platforms and push (rewrite-timestamp)
       - name: Build, test and push

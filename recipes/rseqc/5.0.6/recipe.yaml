@@ -11,8 +11,9 @@ categories:
 platforms:
 - linux/amd64
 build:
-  type: uv-pypi
-  package: rseqc==5.0.6
+  type: pixi-conda
+  conda_packages:
+  - rseqc==5.0.6
 test:
   command: bam_stat.py --version | sed "s/bam_stat.py //"
   expected_output: 5.0.6

@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: cleanifier==1.3.2
+  type: pixi-conda
+  conda_packages:
+  - cleanifier==1.3.2
 test:
   command: cleanifier --version
   expected_output: 1.3.2

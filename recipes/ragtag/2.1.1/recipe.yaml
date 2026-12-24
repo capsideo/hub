@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: ragtag==2.1.1
+  type: pixi-conda
+  conda_packages:
+  - ragtag==2.1.1
 test:
   command: ragtag.py -v | sed 's/v//'
   expected_output: 2.1.1

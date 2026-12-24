@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: local-cd-search==0.3.1
+  type: pixi-conda
+  conda_packages:
+  - local-cd-search==0.3.1
 test:
   command: local-cd-search --help
 labels:

@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: bakta==1.12.2
+  type: pixi-conda
+  conda_packages:
+  - bakta==1.12.2
 test:
   command: bakta --version 2>&1 | sed 's/.*bakta //'
   expected_output: 1.12.2

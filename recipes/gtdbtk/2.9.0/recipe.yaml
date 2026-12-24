@@ -13,8 +13,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: gtdbtk==2.9.0
+  type: pixi-conda
+  conda_packages:
+  - gtdbtk==2.9.0
 test:
   command: gtdbtk --version 2>&1 | grep -Eo '[0-9]+(\.[0-9]+)+' | head -1
   expected_output: 2.9.0

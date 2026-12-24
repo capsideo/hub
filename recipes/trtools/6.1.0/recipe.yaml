@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: trtools==6.1.0
+  type: pixi-conda
+  conda_packages:
+  - trtools==6.1.0
 test:
   command: dumpSTR --version | sed 's/dumpSTR //'
   expected_output: 6.1.0

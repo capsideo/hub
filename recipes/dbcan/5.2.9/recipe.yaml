@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: dbcan==5.2.9
+  type: pixi-conda
+  conda_packages:
+  - dbcan==5.2.9
 test:
   command: 'run_dbcan version | sed ''s/dbCAN version: //g'''
   expected_output: 5.2.9
