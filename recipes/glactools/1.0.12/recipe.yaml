@@ -1,0 +1,24 @@
+name: glactools
+version: 1.0.12
+description: Command-line toolset for the management of genotype likelihoods and allele
+  counts
+homepage: https://grenaud.github.io/glactools/
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - glactools==1.0.12
+test:
+  command: glactools 2>&1 | grep vcf2acf
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/glactools/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/glactools:1.0.12--h5814d7d_0

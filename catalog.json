@@ -1,7 +1,7 @@
 {
   "version": "1.1.0",
-  "total_tools": 328,
-  "total_recipes": 346,
+  "total_tools": 332,
+  "total_recipes": 350,
   "tools": {
     "aardvark": {
       "id": "aardvark",
@@ -115,7 +115,7 @@
         "2.1.3": {
           "version": "2.1.3",
           "canonical_tag": "amulety:2.1.3",
-          "build_type": "uv-pypi",
+          "build_type": "pixi-conda",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
@@ -1370,7 +1370,7 @@
         "0.4.0": {
           "version": "0.4.0",
           "canonical_tag": "cellbender:0.4.0",
-          "build_type": "uv-pypi",
+          "build_type": "pixi-conda",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
@@ -2245,6 +2245,37 @@
             "apptainer": "docker://ghcr.io/capsideo/delly:2.8.5",
             "nextflow": "ghcr.io/capsideo/delly:2.8.5",
             "snakemake": "docker://ghcr.io/capsideo/delly:2.8.5"
+          }
+        }
+      }
+    },
+    "deml": {
+      "id": "deml",
+      "name": "deml",
+      "description": "Maximum likelihood demultiplexing of Illumina sequencing data",
+      "homepage": "https://grenaud.github.io/deML/",
+      "license": "GPL-3.0-only",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.2.1": {
+          "version": "1.2.1",
+          "canonical_tag": "deml:1.2.1",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "deML 2>&1 | grep \"Mandatory parameters\"",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/deml:1.2.1",
+            "apptainer": "docker://ghcr.io/capsideo/deml:1.2.1",
+            "nextflow": "ghcr.io/capsideo/deml:1.2.1",
+            "snakemake": "docker://ghcr.io/capsideo/deml:1.2.1"
           }
         }
       }
@@ -3883,6 +3914,37 @@
             "apptainer": "docker://ghcr.io/capsideo/gfatools:0.5.5",
             "nextflow": "ghcr.io/capsideo/gfatools:0.5.5",
             "snakemake": "docker://ghcr.io/capsideo/gfatools:0.5.5"
+          }
+        }
+      }
+    },
+    "glactools": {
+      "id": "glactools",
+      "name": "glactools",
+      "description": "Command-line toolset for the management of genotype likelihoods and allele counts",
+      "homepage": "https://grenaud.github.io/glactools/",
+      "license": "GPL-3.0-only",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.0.12": {
+          "version": "1.0.12",
+          "canonical_tag": "glactools:1.0.12",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "glactools 2>&1 | grep vcf2acf",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/glactools:1.0.12",
+            "apptainer": "docker://ghcr.io/capsideo/glactools:1.0.12",
+            "nextflow": "ghcr.io/capsideo/glactools:1.0.12",
+            "snakemake": "docker://ghcr.io/capsideo/glactools:1.0.12"
           }
         }
       }
@@ -7092,6 +7154,38 @@
         }
       }
     },
+    "openms-thirdparty": {
+      "id": "openms-thirdparty",
+      "name": "openms-thirdparty",
+      "description": "A helper package to install OpenMS TOPP tools with all their compatible and conda-available versions of adapted thirdparty tools.",
+      "homepage": "https://github.com/OpenMS/OpenMS",
+      "license": "BSD-3-Clause",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "3.6.0": {
+          "version": "3.6.0",
+          "canonical_tag": "openms-thirdparty:3.6.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "OpenMSInfo 2>&1 | grep -i version",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/openms-thirdparty:3.6.0",
+            "apptainer": "docker://ghcr.io/capsideo/openms-thirdparty:3.6.0",
+            "nextflow": "ghcr.io/capsideo/openms-thirdparty:3.6.0",
+            "snakemake": "docker://ghcr.io/capsideo/openms-thirdparty:3.6.0"
+          }
+        }
+      }
+    },
     "panacus": {
       "id": "panacus",
       "name": "panacus",
@@ -8844,7 +8938,7 @@
         "2.6.2": {
           "version": "2.6.2",
           "canonical_tag": "semibin:2.6.2",
-          "build_type": "uv-pypi",
+          "build_type": "pixi-conda",
           "platforms": [
             "linux/amd64",
             "linux/arm64"
@@ -9189,6 +9283,38 @@
             "apptainer": "docker://ghcr.io/capsideo/smudgeplot:0.5.3",
             "nextflow": "ghcr.io/capsideo/smudgeplot:0.5.3",
             "snakemake": "docker://ghcr.io/capsideo/smudgeplot:0.5.3"
+          }
+        }
+      }
+    },
+    "snakemake-minimal": {
+      "id": "snakemake-minimal",
+      "name": "snakemake-minimal",
+      "description": "A popular workflow management system aiming at full in-silico reproducibility.",
+      "homepage": "https://snakemake.github.io",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "9.27.2": {
+          "version": "9.27.2",
+          "canonical_tag": "snakemake-minimal:9.27.2",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "snakemake --version",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/snakemake-minimal:9.27.2",
+            "apptainer": "docker://ghcr.io/capsideo/snakemake-minimal:9.27.2",
+            "nextflow": "ghcr.io/capsideo/snakemake-minimal:9.27.2",
+            "snakemake": "docker://ghcr.io/capsideo/snakemake-minimal:9.27.2"
           }
         }
       }
@@ -9959,7 +10085,7 @@
         "1.1.0": {
           "version": "1.1.0",
           "canonical_tag": "td2:1.1.0",
-          "build_type": "uv-pypi",
+          "build_type": "pixi-conda",
           "platforms": [
             "linux/amd64",
             "linux/arm64"

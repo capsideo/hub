@@ -13,8 +13,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: cellbender==0.4.0
+  type: pixi-conda
+  conda_packages:
+  - cellbender==0.4.0
 test:
   command: cellbender --version
   expected_output: 0.4.0

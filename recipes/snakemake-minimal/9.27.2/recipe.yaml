@@ -1,0 +1,25 @@
+name: snakemake-minimal
+version: 9.27.2
+description: A popular workflow management system aiming at full in-silico reproducibility.
+homepage: https://snakemake.github.io
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - snakemake-minimal==9.27.2
+test:
+  command: snakemake --version
+  expected_output: 9.27.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/snakemake-minimal/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/snakemake-minimal:9.27.2--pyhdfd78af_0

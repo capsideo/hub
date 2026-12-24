@@ -1,0 +1,26 @@
+name: openms-thirdparty
+version: 3.6.0
+description: A helper package to install OpenMS TOPP tools with all their compatible
+  and conda-available versions of adapted thirdparty tools.
+homepage: https://github.com/OpenMS/OpenMS
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - openms-thirdparty==3.6.0
+test:
+  command: OpenMSInfo 2>&1 | grep -i version
+  expected_output: 3.6.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/openms-thirdparty/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/openms-thirdparty:3.6.0--h9ee0642_1

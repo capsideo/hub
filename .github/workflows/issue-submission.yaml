@@ -9,7 +9,7 @@ on:
 
 env:
   # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: 36c71b10d4c406646b5ff57697c4c766d0c431e6
+  CAPSIDEO_REF: ef8a6e2c5ae401a8de38d195b1a6fa2ad91e0b27
 
 permissions:
   contents: read

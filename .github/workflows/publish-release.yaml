@@ -22,7 +22,7 @@ env:
   # Must match capsideo/project.py REGISTRY
   REGISTRY: ghcr.io/capsideo
   # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: 36c71b10d4c406646b5ff57697c4c766d0c431e6
+  CAPSIDEO_REF: ef8a6e2c5ae401a8de38d195b1a6fa2ad91e0b27
 
 permissions:
   contents: read
@@ -73,6 +73,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.targets != '[]'
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     permissions:
       contents: read
       packages: write
@@ -83,6 +84,13 @@ jobs:
       matrix:
         target: ${{ fromJSON(needs.detect.outputs.targets) }}
     steps:
+      # Images with PyTorch need more disk than the runner has left: remove toolchains no step uses
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h /
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -121,14 +129,22 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
           TAG: ${{ steps.name.outputs.tag }}
-        run: capsideo build "$TARGET" --tag "$TAG" --push
+        run: capsideo build "$TARGET" --tag "$TAG" --push --free-space
 
       - name: Resolve pushed digest
         id: digest
         env:
           TAG: ${{ steps.name.outputs.tag }}
         run: |
-          DIGEST=$(docker buildx imagetools inspect "$TAG" --format '{{json .Manifest.Digest}}' | jq -r .)
+          set -euo pipefail
+          # The registry may answer "not found" for some seconds after the push
+          DIGEST=""
+          for i in 1 2 3 4 5 6; do
+            DIGEST=$(docker buildx imagetools inspect "$TAG" --format '{{json .Manifest.Digest}}' | jq -r .) || DIGEST=""
+            [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] && break
+            DIGEST=""; sleep $((i * 10))
+          done
+          [ -n "$DIGEST" ] || { echo "::error::$TAG was pushed but the registry does not serve it"; exit 1; }
           echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
           docker buildx imagetools inspect "$TAG"
 

@@ -12,8 +12,9 @@ platforms:
 - linux/amd64
 - linux/arm64
 build:
-  type: uv-pypi
-  package: td2==1.1.0
+  type: pixi-conda
+  conda_packages:
+  - td2==1.1.0
 test:
   command: TD2 --help
 labels:

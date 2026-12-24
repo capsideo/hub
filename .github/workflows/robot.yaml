@@ -4,7 +4,8 @@ name: Robot (nf-core tools and new versions)
 #   1. proposes the newest version of every tool in the hub, and new tools from nf-core/modules
 #      (the Bioconda packages its modules install, most used first);
 #   2. locks each recipe, then builds and tests its image on amd64 and on arm64 (native runners);
-#   3. commits to main the recipes that pass on amd64 (amd64-only when arm64 fails) and publishes them.
+#   3. commits to main the recipes that pass on amd64 (amd64-only when arm64 fails) and publishes them,
+#      together with any earlier recipe whose image is missing or was left unsigned by a failed run.
 # Tool versions that fail are listed in robot/rejected.tsv and not retried until upstream has a new one.
 
 on:
@@ -28,7 +29,7 @@ on:
 
 env:
   # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: 36c71b10d4c406646b5ff57697c4c766d0c431e6
+  CAPSIDEO_REF: ef8a6e2c5ae401a8de38d195b1a6fa2ad91e0b27
 
 # One run at a time: two runs would propose the same recipes
 concurrency:
@@ -137,9 +138,11 @@ jobs:
             echo skipped > "$out"; echo "::notice::$RECIPE is not built for linux/$ARCH"; exit 0
           fi
           # A tool may print its version unlike its package (plink 1.90 prints 1.9.0): then the test
-          # is retried requiring only that its program exists and runs ("relaxed")
+          # is retried requiring only that its program exists and runs ("relaxed"). The nf-core command
+          # may also belong to another package or version: then the test of the Bioconda recipe ("bioconda")
           if capsideo build "$f" --test; then echo pass > "$out"
           elif capsideo bot relax-test "$f" && capsideo build "$f" --test; then echo relaxed > "$out"
+          elif capsideo bot bioconda-test "$f" && capsideo build "$f" --test; then echo bioconda > "$out"
           else echo fail > "$out"; fi
           cat "$out"
 
@@ -184,13 +187,15 @@ jobs:
             key=$(echo "$d" | tr '/' '_'); name=$(basename "$(dirname "$d")"); ver=$(basename "$d")
             amd=$(cat "results/${key}_amd64" 2>/dev/null || echo fail)
             arm=$(cat "results/${key}_arm64" 2>/dev/null || echo fail)
-            if [ "$amd" != pass ] && [ "$amd" != relaxed ]; then
+            if [[ ! "$amd" =~ ^(pass|relaxed|bioconda)$ ]]; then
               printf '%s\t%s\t%s\t%s\n' "$name" "$ver" "$today" "build or test failed on amd64 ($run)" >> robot/rejected.tsv
               summary+=("- ✖ \`$d\`: build or test failed on amd64"); continue
             fi
             mkdir -p "$(dirname "$d")"; cp -r "proposed/$d" "$d"
             note=""
-            if [ "$amd" = relaxed ] || [ "$arm" = relaxed ]; then
+            if [ "$amd" = bioconda ] || [ "$arm" = bioconda ]; then
+              capsideo bot bioconda-test "$d/recipe.yaml"; note=", test of the Bioconda recipe"
+            elif [ "$amd" = relaxed ] || [ "$arm" = relaxed ]; then
               capsideo bot relax-test "$d/recipe.yaml"; note=", version not compared"
             fi
             if [ "$arm" = fail ]; then
@@ -232,9 +237,20 @@ jobs:
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       # A push made with GITHUB_TOKEN does not start other workflows; a dispatch does
+      # Besides the new recipes, retry up to 20 whose publication failed on an earlier day
       - name: Publish
-        if: steps.commit.outputs.pushed == 'true' && steps.accept.outputs.targets != ''
         env:
           GH_TOKEN: ${{ github.token }}
           TARGETS: ${{ steps.accept.outputs.targets }}
-        run: gh workflow run publish-release.yaml --ref main -f targets="$TARGETS"
+        run: |
+          set -euo pipefail
+          capsideo bot unpublished --recipes-dir recipes > unpublished.tsv
+          cat unpublished.tsv
+          new=$(tr ' ' '\n' <<< "$TARGETS" | sed '/^$/d' | sort -u)
+          retry=$(cut -f1 unpublished.tsv | sort -u | comm -13 <(echo "$new") - | head -n 20)
+          all=$(printf '%s\n%s\n' "$new" "$retry" | sed '/^$/d' | paste -sd' ')
+          if [ -z "$all" ]; then echo "Nothing to publish"; exit 0; fi
+          if [ -n "$retry" ]; then
+            { echo; echo "### Published again (incomplete before)"; sed 's/^/- /' <<< "$retry"; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          gh workflow run publish-release.yaml --ref main -f targets="$all"
