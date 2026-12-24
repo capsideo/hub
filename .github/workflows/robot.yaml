@@ -29,7 +29,7 @@ on:
 
 env:
   # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
-  CAPSIDEO_REF: d5c000e043a410ace1c5251b5c7fc0fe11c5e94d
+  CAPSIDEO_REF: 7e92a89d94c99808ebdcaac362f16ca90c9344d7
 
 # One run at a time: two runs would propose the same recipes
 concurrency:

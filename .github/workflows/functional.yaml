@@ -1,0 +1,182 @@
+name: Functional tests (nf-core)
+
+# Runs nf-core's own tests, on real data, in the hub's image of each tool (robot/functional_test.py)
+# and records the results in robot/functional.tsv. A --version test shows that a program starts; this
+# one shows that it analyses data inside a Nextflow pipeline.
+
+on:
+  schedule:
+    - cron: '0 8 * * 6'
+  workflow_dispatch:
+    inputs:
+      tools:
+        description: "Space-separated tool names, or 'all' (newest version of each)"
+        required: true
+        default: 'all'
+      build:
+        description: 'Build the image from the recipe instead of pulling the published one (nothing is recorded)'
+        type: boolean
+        default: false
+
+env:
+  # Must match capsideo/project.py REGISTRY
+  REGISTRY: ghcr.io/capsideo
+  # Capsideo engine version used by CI (commit SHA of capsideo/capsideo)
+  CAPSIDEO_REF: 7e92a89d94c99808ebdcaac362f16ca90c9344d7
+  # The tests, their data references and the tools that run them are pinned
+  NFCORE_REF: f414cae2bf76820756643cf3e99f473b08d34006
+  NEXTFLOW_VERSION: 26.10.9
+  NEXTFLOW_SHA256: 3d3da1f8a3e4f8b54b757e727216b1a3b49401010bf5887be9cbed6b0859da07
+  NFTEST_VERSION: 0.9.5
+  NFTEST_SHA256: b7679eb90cdc9642bfa89e9634db02ce6e699de53ad35ef0e2f4847634fc1641
+
+concurrency:
+  group: functional-${{ github.event.inputs.build || 'false' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Newest recipe of each tool, in groups
+        id: plan
+        env:
+          TOOLS: ${{ github.event.inputs.tools || 'all' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          from pathlib import Path
+
+          def key(v):
+              return [(0, int(p)) if p.isdigit() else (1, p) for p in re.split(r"[.\-+_]", v) if p]
+
+          wanted = os.environ["TOOLS"].split()
+          targets = []
+          for tool in sorted(Path("recipes").iterdir()):
+              versions = [d.name for d in tool.iterdir() if (d / "recipe.yaml").is_file()] if tool.is_dir() else []
+              if versions and (wanted == ["all"] or tool.name in wanted):
+                  targets.append(f"{tool.name}/{max(versions, key=key)}")
+          n = min(60, len(targets))
+          print("shards=" + json.dumps([" ".join(targets[i::n]) for i in range(n)]))
+          PY
+
+  test:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        targets: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift
+
+      - name: Fetch nf-core/modules
+        run: |
+          git init -q "$RUNNER_TEMP/modules" && cd "$RUNNER_TEMP/modules"
+          git fetch -q --depth 1 https://github.com/nf-core/modules "$NFCORE_REF" && git checkout -q FETCH_HEAD
+
+      - name: Install Nextflow and nf-test
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin" && cd "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 5 -o nextflow "https://github.com/nextflow-io/nextflow/releases/download/v${NEXTFLOW_VERSION}/nextflow"
+          curl -fsSL --retry 5 -o nf-test.tar.gz "https://github.com/askimed/nf-test/releases/download/v${NFTEST_VERSION}/nf-test-${NFTEST_VERSION}.tar.gz"
+          printf '%s  %s\n' "$NEXTFLOW_SHA256" nextflow "$NFTEST_SHA256" nf-test.tar.gz | sha256sum -c -
+          tar xzf nf-test.tar.gz && chmod +x nextflow nf-test
+          echo "$PWD" >> "$GITHUB_PATH"
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.nextflow
+            ${{ runner.temp }}/modules/.nf-test/plugins
+          key: nextflow-${{ env.NEXTFLOW_VERSION }}-${{ env.NFCORE_REF }}
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: github.event.inputs.build == 'true'
+      - name: Install Capsideo CLI
+        if: github.event.inputs.build == 'true'
+        run: uv tool install "git+https://github.com/capsideo/capsideo.git@${CAPSIDEO_REF}"
+
+      - name: Test
+        env:
+          TARGETS: ${{ matrix.targets }}
+          BUILD: ${{ github.event.inputs.build }}
+        run: |
+          set -uo pipefail
+          mkdir -p results
+          for t in $TARGETS; do
+            tool=${t%%/*}; ver=${t#*/}; image="$REGISTRY/$tool:$ver"
+            echo "::group::$t"
+            if [ "$BUILD" = true ]; then
+              image="functional/$tool:$ver"
+              capsideo build "recipes/$t/recipe.yaml" --tag "$image" --test
+            else
+              docker pull -q "$image"
+            fi
+            if docker image inspect "$image" > /dev/null 2>&1; then
+              python3 robot/functional_test.py "$RUNNER_TEMP/modules" "$tool" "$ver" "$image" --out "results/$tool.tsv"
+            else
+              printf '%s\t%s\tno image\t0\t0\t0\t\n' "$tool" "$ver" > "results/$tool.tsv"
+            fi
+            docker system prune -af > /dev/null
+            echo "::endgroup::"
+            cat "results/$tool.tsv"
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: functional-${{ strategy.job-index }}
+          path: results/
+          if-no-files-found: ignore
+
+  record:
+    needs: test
+    if: always() && needs.test.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: functional-*
+          path: results
+          merge-multiple: true
+      - name: Summary
+        run: |
+          { echo "### Functional tests"; echo; echo "| Result | Tools |"; echo "| :--- | ---: |"
+            cat results/*.tsv | cut -f3 | sort | uniq -c | awk '{n=$1; $1=""; print "|" $0 " | " n " |"}'
+            echo; echo "| Tool | Version | Result | Identical | Differ | Failed | Modules |"
+            echo "| :--- | :--- | :--- | ---: | ---: | ---: | :--- |"
+            cat results/*.tsv | sort -t$'\t' -k3,3 -k1,1 | awk -F'\t' '{print "| " $1 " | " $2 " | " $3 " | " $4 " | " $5 " | " $6 " | " $7 " |"}'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the results
+        if: github.event.inputs.build != 'true'
+        run: |
+          set -euo pipefail
+          today=$(date -u +%F); touch robot/functional.tsv
+          sed "s/\$/\t$today/" results/*.tsv > new.tsv
+          { echo "# nf-core tests run in the hub's images (.github/workflows/functional.yaml; results explained in functional_test.py)"
+            printf '# tool\tversion\tresult\tidentical\tdiffer\tfailed\tmodules\tdate\n'
+            # Results of tools not tested in this run are kept
+            { cat new.tsv; grep -v '^#' robot/functional.tsv || true; } | awk -F'\t' '!seen[$1]++' | LC_ALL=C sort
+          } > functional.new && mv functional.new robot/functional.tsv && rm new.tsv
+          git config user.name "capsideo-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add robot/functional.tsv
+          git diff --cached --quiet && exit 0
+          git commit -q -m "robot: functional test results"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 10)); done
+          exit 1
