@@ -41,6 +41,8 @@ def modules_of(root: Path, tool: str) -> list[tuple[Path, bool]]:
         test = env.parent / "tests" / "main.nf.test"
         deps = {d.lower() for d in deps}
         folder = re.sub(r"[^a-z0-9]", "", env.parent.relative_to(root / "modules" / "nf-core").parts[0])
+        if re.search(r"download|fetch|updatedb", env.parent.name):
+            continue  # gigabytes of a reference database, and no analysis
         if tool not in deps or not test.is_file() or (len(deps) > 1 and not key.startswith(folder)):
             continue
         text = test.read_text()
