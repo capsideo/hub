@@ -1,7 +1,7 @@
 {
   "version": "1.1.0",
-  "total_tools": 399,
-  "total_recipes": 418,
+  "total_tools": 402,
+  "total_recipes": 421,
   "tools": {
     "aardvark": {
       "id": "aardvark",
@@ -2658,6 +2658,38 @@
             "apptainer": "docker://ghcr.io/capsideo/deepbgc:0.1.31",
             "nextflow": "ghcr.io/capsideo/deepbgc:0.1.31",
             "snakemake": "docker://ghcr.io/capsideo/deepbgc:0.1.31"
+          }
+        }
+      }
+    },
+    "deepmased": {
+      "id": "deepmased",
+      "name": "deepmased",
+      "description": "Deep learning for Metagenome Assembly Error Detection",
+      "homepage": "https://github.com/leylabmpi/DeepMAsED",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.3.1": {
+          "version": "0.3.1",
+          "canonical_tag": "deepmased:0.3.1",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "DeepMAsED --help",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/deepmased:0.3.1",
+            "apptainer": "docker://ghcr.io/capsideo/deepmased:0.3.1",
+            "nextflow": "ghcr.io/capsideo/deepmased:0.3.1",
+            "snakemake": "docker://ghcr.io/capsideo/deepmased:0.3.1"
           }
         }
       }
@@ -7034,6 +7066,38 @@
             "apptainer": "docker://ghcr.io/capsideo/merquryfk:1.2",
             "nextflow": "ghcr.io/capsideo/merquryfk:1.2",
             "snakemake": "docker://ghcr.io/capsideo/merquryfk:1.2"
+          }
+        }
+      }
+    },
+    "meryl": {
+      "id": "meryl",
+      "name": "meryl",
+      "description": "meryl is a multi-threaded, multi-process, out-of-core k-mer counter",
+      "homepage": "https://github.com/marbl/meryl",
+      "license": "Public Domain",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.4.2": {
+          "version": "1.4.2",
+          "canonical_tag": "meryl:1.4.2",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "meryl --version 2>&1",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/meryl:1.4.2",
+            "apptainer": "docker://ghcr.io/capsideo/meryl:1.4.2",
+            "nextflow": "ghcr.io/capsideo/meryl:1.4.2",
+            "snakemake": "docker://ghcr.io/capsideo/meryl:1.4.2"
           }
         }
       }
@@ -11637,6 +11701,38 @@
             "apptainer": "docker://ghcr.io/capsideo/svdss:2.1.1",
             "nextflow": "ghcr.io/capsideo/svdss:2.1.1",
             "snakemake": "docker://ghcr.io/capsideo/svdss:2.1.1"
+          }
+        }
+      }
+    },
+    "svtk": {
+      "id": "svtk",
+      "name": "svtk",
+      "description": "Utilities for consolidating, filtering, resolving, and annotating structural variants.",
+      "homepage": "https://github.com/talkowski-lab/svtk",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.0.20190615": {
+          "version": "0.0.20190615",
+          "canonical_tag": "svtk:0.0.20190615",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "svtk --help",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/svtk:0.0.20190615",
+            "apptainer": "docker://ghcr.io/capsideo/svtk:0.0.20190615",
+            "nextflow": "ghcr.io/capsideo/svtk:0.0.20190615",
+            "snakemake": "docker://ghcr.io/capsideo/svtk:0.0.20190615"
           }
         }
       }

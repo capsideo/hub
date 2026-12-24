@@ -1,0 +1,26 @@
+name: svtk
+version: 0.0.20190615
+description: Utilities for consolidating, filtering, resolving, and annotating structural
+  variants.
+homepage: https://github.com/talkowski-lab/svtk
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - svtk==0.0.20190615
+  - setuptools<81
+test:
+  command: svtk --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/svtk/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/svtk:0.0.20190615--py39hbcbf7aa_7

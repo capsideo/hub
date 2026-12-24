@@ -1,0 +1,25 @@
+name: deepmased
+version: 0.3.1
+description: Deep learning for Metagenome Assembly Error Detection
+homepage: https://github.com/leylabmpi/DeepMAsED
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - deepmased==0.3.1
+  - setuptools<81
+test:
+  command: DeepMAsED --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/deepmased/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/deepmased:0.3.1--pyh5ca1d4c_0

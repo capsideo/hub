@@ -1,0 +1,24 @@
+name: meryl
+version: '1.4.2'
+description: meryl is a multi-threaded, multi-process, out-of-core k-mer counter
+homepage: https://github.com/marbl/meryl
+license: Public Domain
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - meryl==1.4.2
+test:
+  command: meryl --version 2>&1
+  expected_output: 1.4.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/meryl/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
