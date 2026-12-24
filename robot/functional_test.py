@@ -10,6 +10,7 @@ same tests run with the container of the tested process replaced by the hub's im
              nf-core tested another version of the tool, or the output holds a date or a path)
   failed     a test failed
   timeout    no test finished in the time given
+  error      Docker could not start the image, so nothing was tested
   untested   no nf-core module tests this tool on data without needing other tools
 
 Usage: functional_test.py <nf-core/modules checkout> <tool> <version> <image> --out result.tsv
@@ -25,6 +26,7 @@ import tempfile
 from pathlib import Path
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+SKIPPED = re.compile(r"stub|deprecated", re.IGNORECASE)
 TEST = re.compile(r"^\s*Test \[([0-9a-f]+)\] '(.*?)' ?(.*)$", re.MULTILINE)
 
 
@@ -32,7 +34,8 @@ def modules_of(root: Path, tool: str) -> list[tuple[Path, bool]]:
     """
     (module, whether it installs only this tool) for the modules that can test the tool: those that
     install no other Bioconda package first, then the tool's own modules that install others too
-    (bwa/index also installs samtools), which may turn out not to need them. Fewest tests first.
+    (bwa/index also installs samtools), which may turn out not to need them. Modules of another
+    tool that install only this one come last. Fewest tests first.
     """
     key = re.sub(r"[^a-z0-9]", "", tool)
     found = []
@@ -47,10 +50,10 @@ def modules_of(root: Path, tool: str) -> list[tuple[Path, bool]]:
             continue
         text = test.read_text()
         names = re.findall(r"^\s*test\((.*)\)\s*\{", text, flags=re.MULTILINE)
-        real = [n for n in names if "stub" not in n.lower()]
+        real = [n for n in names if not SKIPPED.search(n)]
         if real and not re.search(r"tag\s+[\"']gpu[\"']", text):
-            found.append((len(deps) > 1, len(names), env.parent))
-    return [(m, not shared) for shared, _, m in sorted(found, key=lambda x: (x[0], x[1], str(x[2])))]
+            found.append((not key.startswith(folder), len(deps) > 1, len(names), env.parent))
+    return [(m, own and not shared) for foreign, shared, _, m in sorted(found, key=lambda x: (*x[:3], str(x[3]))) for own in [not foreign]]
 
 
 def grade(log: str) -> dict[str, str]:
@@ -59,7 +62,7 @@ def grade(log: str) -> dict[str, str]:
     marks = list(TEST.finditer(log))
     results = {}
     for i, m in enumerate(marks):
-        if "stub" in m.group(2).lower():
+        if SKIPPED.search(m.group(2)):
             continue
         body = m.group(3) + log[m.end() : marks[i + 1].start() if i + 1 < len(marks) else len(log)]
         if re.match(r"PASSED", m.group(3)):
@@ -124,13 +127,16 @@ def main() -> int:
     root = a.modules_repo.resolve()
 
     tests: dict[str, str] = {}
-    names, timed_out = [], False
+    names, timed_out, broken = [], False, False
     for module, alone in modules_of(root, a.tool.lower())[: a.max_modules]:
         name = module.relative_to(root / "modules" / "nf-core").as_posix()
         results, log = run_module(root, module, a.image, a.seconds)
         print(f"== {name}: {results or 'no test finished'}")
         if not results or "failed" in results.values():
             print(ANSI.sub("", log)[-6000:])
+        if re.search(r"exit status \(125\)", log):
+            broken = True
+            continue
         if not alone and "failed" in results.values() and re.search(r"command not found|ModuleNotFoundError", log):
             print(f"{name} needs other tools of its module: not counted")
             continue
@@ -138,7 +144,9 @@ def main() -> int:
         timed_out |= not results
         tests |= {f"{name}: {k}": v for k, v in results.items()}
 
-    if not names:
+    if broken:
+        result = "error"
+    elif not names:
         result = "untested"
     elif "failed" in tests.values():
         result = "failed"

@@ -119,7 +119,8 @@ jobs:
             tool=${t%%/*}; ver=${t#*/}; image="$REGISTRY/$tool:$ver"
             echo "::group::$t"
             if [ "$BUILD" = true ]; then
-              image="functional/$tool:$ver"
+              # Under its published name (docker uses the local image): Nextflow prefixes a name that
+              # has no registry with quay.io
               capsideo build "recipes/$t/recipe.yaml" --tag "$image" --test
             else
               docker pull -q "$image"
