@@ -1,0 +1,25 @@
+name: riker
+version: 0.5.1
+description: High-performance tools next generation sequencing QC.
+homepage: https://github.com/fulcrumgenomics/riker
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - riker==0.5.1
+test:
+  command: riker --version 2>&1 | sed 's/riker //'
+  expected_output: 0.5.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/riker/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/riker:0.5.1--hec9b1f2_0

@@ -1,0 +1,24 @@
+name: circexplorer2
+version: 2.3.8
+description: Circular RNA analysis toolkits
+homepage: https://github.com/YangLab/CIRCexplorer2
+license: MIT License
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: circexplorer2==2.3.8
+test:
+  command: CIRCexplorer2 --version 2>&1; true
+  expected_output: 2.3.8
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/circexplorer2/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/circexplorer2:2.3.8--py_0

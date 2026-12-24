@@ -1,0 +1,26 @@
+name: fasta_windows
+version: 0.4.2
+description: Generate fast sequence statistics in windows for each record in a fasta
+  file.
+homepage: https://github.com/tolkit/fasta_windows
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fasta_windows==0.4.2
+test:
+  command: fasta_windows --version | cut -d" " -f3
+  expected_output: 0.4.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fasta_windows/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fasta_windows:0.4.2--hfa8f182_0

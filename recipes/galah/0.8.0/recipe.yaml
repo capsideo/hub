@@ -1,0 +1,26 @@
+name: galah
+version: 0.8.0
+description: Galah aims to be a more scalable metagenome assembled genome (MAG) dereplication
+  method.
+homepage: https://github.com/wwood/galah
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - galah==0.8.0
+test:
+  command: galah --version | sed "s/galah //"
+  expected_output: 0.8.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/galah/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/galah:0.8.0--hfa8f182_0

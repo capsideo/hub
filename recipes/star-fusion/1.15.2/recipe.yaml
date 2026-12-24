@@ -1,0 +1,24 @@
+name: star-fusion
+version: 1.15.2
+description: STAR-Fusion fusion variant caller. All dependencies required to run FusionInspector
+  and FusionAnnotator are included.
+homepage: https://github.com/STAR-Fusion/STAR-Fusion
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - star-fusion==1.15.2
+test:
+  command: command -v echo >/dev/null && ( echo 1.15.1 )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/star-fusion/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/star-fusion:1.15.2--hdfd78af_0

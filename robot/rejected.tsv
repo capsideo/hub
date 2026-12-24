@@ -70,3 +70,11 @@ pangolin	4.4	2026-12-23	lock failed (https://github.com/capsideo/hub/actions/run
 openms-thirdparty	3.6.0	2026-12-23	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51296053055)
 ribotricer	1.6.1	2026-12-23	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51296053055)
 sequenza-utils	3.0.0	2026-12-23	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51296053055)
+glactools	1.0.12	2026-12-24	'NoneType' object has no attribute 'get'
+eggnog-mapper	3.0.0b6	2026-12-24	lock failed (https://github.com/capsideo/hub/actions/runs/51556822261)
+gubbins	3.7	2026-12-24	lock failed (https://github.com/capsideo/hub/actions/runs/51556822261)
+pcangsd	1.37.0	2026-12-24	lock failed (https://github.com/capsideo/hub/actions/runs/51556822261)
+bacphlip	0.9.6	2026-12-24	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51556822261)
+deml	1.2.1	2026-12-24	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51556822261)
+tabix	1.11	2026-12-24	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51556822261)
+transdecoder	7.0.0	2026-12-24	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51556822261)

@@ -1,0 +1,24 @@
+name: bam2prof
+version: 1.1.3
+description: Substitution (ancient DNA damage) profiles from BAM files
+homepage: https://github.com/grenaud/bam2prof
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bam2prof==1.1.3
+test:
+  command: bam2prof --version | sed 's/^bam2prof //'
+  expected_output: 1.1.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bam2prof/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bam2prof:1.1.3--h5814d7d_0

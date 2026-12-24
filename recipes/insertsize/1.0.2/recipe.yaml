@@ -1,0 +1,23 @@
+name: insertsize
+version: 1.0.2
+description: Insert (fragment) size distribution of a BAM file
+homepage: https://github.com/grenaud/insertsize
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - insertsize==1.0.2
+test:
+  command: insize 2>&1 | grep -q "in BAM file"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/insertsize/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/insertsize:1.0.2--hc52dbad_0

@@ -1,0 +1,25 @@
+name: mirdeep2
+version: 2.0.1.3
+description: A completely overhauled tool which discovers microRNA genes by analyzing
+  sequenced RNAs
+homepage: https://www.mdc-berlin.de/8551903/en/research/research_teams/systems_biology_of_gene_regulatory_elements/projects/miRDeep
+license: academic
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mirdeep2==2.0.1.3
+test:
+  command: make_html.pl
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mirdeep2/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mirdeep2:2.0.1.3--hdfd78af_2

@@ -1,0 +1,24 @@
+name: svtyper
+version: 0.7.1
+description: Bayesian genotyper for structural variants
+homepage: https://github.com/hall-lab/svtyper
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: svtyper==0.7.1
+test:
+  command: 'command -v svtyper >/dev/null && ( svtyper -h 2>&1 | grep ''version:''
+    | sed ''s/^version: v//'' )'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/svtyper/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/svtyper:0.7.1--py_0

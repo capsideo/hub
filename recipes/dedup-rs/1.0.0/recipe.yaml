@@ -1,0 +1,26 @@
+name: dedup-rs
+version: 1.0.0
+description: 'Merged-read aware PCR duplicate removal for ancient DNA: a Rust port
+  of DeDup.'
+homepage: https://github.com/apeltzer/dedup-rs
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - dedup-rs==1.0.0
+test:
+  command: dedup-rs --version | sed 's/^dedup-rs //'
+  expected_output: 1.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/dedup-rs/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/dedup-rs:1.0.0--hb05d258_0

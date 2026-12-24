@@ -1,0 +1,26 @@
+name: pmdshodh
+version: 0.4.2
+description: Per-read post-mortem damage (PMD) scoring and filtering of ancient DNA
+  alignments, compatible with PMDtools.
+homepage: https://github.com/dpatel511/pmdshodh
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pmdshodh==0.4.2
+test:
+  command: pmdshodh --version | sed 's/^pmdshodh //'
+  expected_output: 0.4.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pmdshodh/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pmdshodh:0.4.2--hfa8f182_0

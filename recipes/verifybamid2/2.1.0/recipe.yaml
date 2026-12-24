@@ -1,0 +1,25 @@
+name: verifybamid2
+version: 2.1.0
+description: A robust tool for DNA contamination estimation from sequence reads using
+  ancestry-agnostic method.
+homepage: https://github.com/Griffan/VerifyBamID
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - verifybamid2==2.1.0
+test:
+  command: verifybamid2 --help 2>&1 | sed -n '3s/.*Version://p'
+  expected_output: 2.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/verifybamid2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot

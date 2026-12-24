@@ -1,0 +1,25 @@
+name: panteraga
+version: 2.2.1
+description: Generate a Transposable Elements library from a FastGA whole genome alignment.
+homepage: https://github.com/piosierra/panteraGA
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - panteraga==2.2.1
+test:
+  command: panteraGA --version | sed 's/panteraGA //' | xargs
+  expected_output: 2.2.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/panteraga/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/panteraga:2.2.1--hdfd78af_0

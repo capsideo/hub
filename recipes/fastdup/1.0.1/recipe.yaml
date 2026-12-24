@@ -1,0 +1,25 @@
+name: fastdup
+version: 1.0.1
+description: A Scalable Duplicate Marking Tool using Speculation-and-Test Mechanism.
+homepage: https://github.com/zzhofict/FastDup
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fastdup==1.0.1
+test:
+  command: fastdup --version
+  expected_output: 1.0.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fastdup/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fastdup:1.0.1--hb584898_0

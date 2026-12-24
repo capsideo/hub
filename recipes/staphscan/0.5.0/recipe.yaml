@@ -1,0 +1,25 @@
+name: staphscan
+version: 0.5.0
+description: A tool for Staphylococcus aureus analysis.
+homepage: https://github.com/riccabolla/StaphSCAN
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - staphscan==0.5.0
+test:
+  command: staphscan --version | sed 's/staphscan //;'
+  expected_output: 0.5.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/staphscan/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/staphscan:0.5.0--pyhdfd78af_1

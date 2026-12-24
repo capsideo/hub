@@ -1,0 +1,25 @@
+name: bwameth
+version: 0.2.10
+description: A fast and accurate aligner of BS-seq reads.
+homepage: https://github.com/brentp/bwa-meth
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bwameth==0.2.10
+test:
+  command: bwameth.py --version | cut -f2 -d ' '
+  expected_output: 0.2.10
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bwameth/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bwameth:0.2.10--pyh106432d_0

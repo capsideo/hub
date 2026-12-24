@@ -1,0 +1,25 @@
+name: comebin-llmopt
+version: 1.1.3
+description: 'An LLM-optimized, faster COMEBin: binning of metagenomic contigs with
+  contrastive multi-view representation learning'
+homepage: https://github.com/paulzierep/COMEBin-LLMopt
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - comebin-llmopt==1.1.3
+test:
+  command: 'comebin-llmopt -V | sed ''s/COMEBin-LLMopt version: //; s/ (.*)//'''
+  expected_output: 1.1.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/comebin-llmopt/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/comebin-llmopt:1.1.3--hdfd78af_0

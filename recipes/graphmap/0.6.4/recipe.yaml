@@ -1,0 +1,25 @@
+name: graphmap
+version: 0.6.4
+description: A highly sensitive and accurate mapper for long, error-prone reads.
+homepage: https://github.com/lbcb-sci/graphmap2
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - graphmap==0.6.4
+test:
+  command: 'command -v graphmap2 >/dev/null && ( graphmap2 2>&1 | sed -n ''s/Version:
+    v//p'' )'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/graphmap/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/graphmap:0.6.4--hdcf5f25_0

@@ -1,0 +1,25 @@
+name: hgt-site
+version: 0.7.0
+description: Find where foreign DNA has inserted into a host genome, testing each
+  candidate site against chance chimeras.
+homepage: https://github.com/iraajgangavaram/hgt-site
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: hgt-site==0.7.0
+test:
+  command: hgt-site --version | sed "s/^hgt-site //"
+  expected_output: 0.7.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hgt-site/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hgt-site:0.7.0--py
