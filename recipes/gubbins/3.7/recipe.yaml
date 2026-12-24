@@ -1,0 +1,26 @@
+name: gubbins
+version: '3.7'
+description: Rapid phylogenetic analysis of large samples of recombinant bacterial
+  whole genome sequences using Gubbins.
+homepage: https://github.com/nickjcroucher/gubbins
+license: GPL-2.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gubbins==3.7
+test:
+  command: run_gubbins.py --version 2>&1
+  expected_output: '3.7'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gubbins/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gubbins:3.7--py312

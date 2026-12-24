@@ -1,0 +1,24 @@
+name: bio2zarr
+version: 0.2.1
+description: Convert bioinformatics data to Zarr
+homepage: https://sgkit-dev.github.io/bio2zarr/
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bio2zarr==0.2.1
+test:
+  command: vcf2zarr --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bio2zarr/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bio2zarr:0.2.1--pyhdfd78af_0

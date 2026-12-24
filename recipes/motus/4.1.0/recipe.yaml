@@ -1,0 +1,25 @@
+name: motus
+version: 4.1.0
+description: Marker gene-based OTU (mOTU) profiling
+homepage: http://motus-tool.org/
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - motus==4.1.0
+test:
+  command: 'motus --help 2>&1 | grep "Version" | sed "s%^.*Version: %%" | grep -qF
+    "4.1.0"'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/motus/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/motus:4.1.0--pyhdfd78af_0

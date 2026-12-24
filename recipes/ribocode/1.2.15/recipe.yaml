@@ -1,0 +1,25 @@
+name: ribocode
+version: 1.2.15
+description: A package for detecting the actively translated ORFs using ribosome-profiling
+  data
+homepage: https://github.com/xryanglab/RiboCode
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ribocode==1.2.15
+test:
+  command: RiboCode --version  2>&1
+  expected_output: 1.2.15
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ribocode/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ribocode:1.2.15--pyhdc42f0e_1

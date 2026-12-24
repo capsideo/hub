@@ -1,0 +1,24 @@
+name: ariba
+version: 2.14.7
+description: 'ARIBA: Antibiotic Resistance Identification By Assembly.'
+homepage: https://github.com/sanger-pathogens/ariba
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ariba==2.14.7
+test:
+  command: 'ariba version | sed -nE "s/ARIBA version: //p"'
+  expected_output: 2.14.7
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ariba/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ariba:2.14.7--py313

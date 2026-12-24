@@ -1,0 +1,25 @@
+name: arcane
+version: 2.0.0
+description: 'Arcane: Alignment-free single cell RNA-seq gene expression estimation'
+homepage: https://gitlab.com/rahmannlab/arcane
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - arcane==2.0.0
+test:
+  command: arcane --version
+  expected_output: 2.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/arcane/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/arcane:2.0.0--py

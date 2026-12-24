@@ -1,0 +1,25 @@
+name: mudskipper
+version: 0.1.0
+description: mudskipper is a tool for converting genomic BAM/SAM files to transcriptomic
+  BAM/RAD files.
+homepage: https://github.com/OceanGenomics/mudskipper
+license: BSD 3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mudskipper==0.1.0
+test:
+  command: mudskipper -V 2>&1 | sed 's/.*mudskipper //'
+  expected_output: 0.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mudskipper/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mudskipper:0.1.0--h9f5acd7_1

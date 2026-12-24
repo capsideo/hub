@@ -1,0 +1,25 @@
+name: suppa
+version: '2.4'
+description: A tool to study splicing across multiple conditions at high speed and
+  accuracy.
+homepage: https://github.com/comprna/SUPPA
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - suppa==2.4
+test:
+  command: command -v suppa.py >/dev/null && ( suppa.py -v | sed '1!d;s/.* //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/suppa/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/suppa:2.4--pyhdfd78af_0

@@ -1,0 +1,25 @@
+name: concoct
+version: 1.1.0
+description: Clustering cONtigs with COverage and ComposiTion.
+homepage: https://github.com/BinPro/CONCOCT
+license: BSD-2-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - concoct==1.1.0
+test:
+  command: concoct --version | cut -d " " -f2
+  expected_output: 1.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/concoct/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/concoct:1.1.0--py312hb1d17a5_9

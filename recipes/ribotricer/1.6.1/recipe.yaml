@@ -1,0 +1,25 @@
+name: ribotricer
+version: 1.6.1
+description: Python package to detect translating ORF from Ribo-seq data
+homepage: https://github.com/smithlabcode/ribotricer
+license: GNU General Public v3 (GPLv3)
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ribotricer==1.6.1
+test:
+  command: ribotricer --version 2>&1 | sed -n 's/^ribotricer, version //p'
+  expected_output: 1.6.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ribotricer/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ribotricer:1.6.1--py

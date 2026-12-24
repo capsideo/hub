@@ -1,0 +1,25 @@
+name: bowtie
+version: 1.3.1
+description: An ultrafast memory-efficient short read aligner
+homepage: https://github.com/BenLangmead/bowtie
+license: Artistic-2.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bowtie==1.3.1
+test:
+  command: bowtie --version 2>&1 | sed -n 's/.*bowtie-align-s version //p'
+  expected_output: 1.3.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bowtie/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bowtie:1.3.1--hb82490e_11

@@ -1,0 +1,25 @@
+name: sambamba
+version: 1.0.1
+description: Tools for working with SAM/BAM data.
+homepage: https://github.com/biod/sambamba
+license: GPL-2.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - sambamba==1.0.1
+test:
+  command: sambamba --version 2>&1 | grep -oPm1 'sambamba \K[0-9.]+'
+  expected_output: 1.0.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sambamba/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sambamba:1.0.1--he614052_4

@@ -1,0 +1,25 @@
+name: pangolin
+version: '4.4'
+description: Phylogenetic Assignment of Named Global Outbreak LINeages
+homepage: https://github.com/cov-lineages/pangolin
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pangolin==4.4
+test:
+  command: pangolin -v | sed 's/pangolin //'
+  expected_output: '4.4'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pangolin/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pangolin:4.4--pyhdfd78af_1

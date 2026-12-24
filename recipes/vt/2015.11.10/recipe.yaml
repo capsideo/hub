@@ -1,0 +1,23 @@
+name: vt
+version: 2015.11.10
+description: A tool set for manipulating and generating VCF files.
+homepage: https://genome.sph.umich.edu/wiki/Vt
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - vt==2015.11.10
+test:
+  command: vt 2>&1 | grep "Help page"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/vt/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/vt:2015.11.10--2

@@ -1,0 +1,24 @@
+name: gem2
+version: '20200110'
+description: GEM2 is a high-performance mapping tool. It also provide a unique tool
+  to evaluate mappability.
+homepage: https://bioconda.github.io/recipes/gem2/README.html
+license: Custom
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gem2==20200110
+test:
+  command: gem-2-gem -h
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gem2/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gem2:20200110--h9ee0642_1

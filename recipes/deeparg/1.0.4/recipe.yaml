@@ -1,0 +1,24 @@
+name: deeparg
+version: 1.0.4
+description: A deep learning based approach to predict Antibiotic Resistance Genes
+  (ARGs) from metagenomes
+homepage: https://github.com/gaarangoa/deeparg
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - deeparg==1.0.4
+test:
+  command: deeparg -h
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/deeparg/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/deeparg:1.0.4--pyhdfd78af_0

@@ -1,0 +1,24 @@
+name: deepbgc
+version: 0.1.31
+description: DeepBGC - Biosynthetic Gene Cluster detection and classification
+homepage: https://github.com/Merck/DeepBGC
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - deepbgc==0.1.31
+test:
+  command: deepbgc info 2>&1 | sed '6!d;s/.*= version //;s/ .*//'
+  expected_output: 0.1.31
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/deepbgc/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/deepbgc:0.1.31--pyhca03a8a_0

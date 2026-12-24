@@ -1,0 +1,26 @@
+name: pcangsd
+version: 1.37.0
+description: Framework for analyzing low depth NGS data in heterogeneous populations
+  using PCA.
+homepage: https://github.com/Rosemeis/pcangsd
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pcangsd==1.37.0
+test:
+  command: pcangsd --version
+  expected_output: 1.37.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pcangsd/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pcangsd:1.37.0--py313

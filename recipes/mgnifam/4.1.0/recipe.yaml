@@ -1,0 +1,26 @@
+name: mgnifam
+version: 4.1.0
+description: Iterative HMM-based protein family generation over very large sequence
+  databases
+homepage: https://github.com/vagkaratzas/mgnifam
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mgnifam==4.1.0
+test:
+  command: mgnifam --version 2>&1
+  expected_output: 4.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mgnifam/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mgnifam:4.1.0--pyhdfd78af_0

@@ -1,0 +1,25 @@
+name: atlas
+version: 2.0.5
+description: 'ATLAS: Analysis Tools for Ancient and Low-depth Samples'
+homepage: https://atlaswiki.netlify.app
+license: MPL-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - atlas==2.0.5
+test:
+  command: command -v atlas >/dev/null && ( (atlas 2>&1) | grep Atlas | head -n 1
+    | sed -e 's/^[[:space:]]*Atlas //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/atlas/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/atlas:2.0.5--h5bbc00c_0

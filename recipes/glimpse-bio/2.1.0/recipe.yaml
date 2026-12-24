@@ -1,0 +1,25 @@
+name: glimpse-bio
+version: 2.1.0
+description: GLIMPSE is a phasing and imputation method for large-scale low-coverage
+  sequencing studies.
+homepage: https://github.com/odelaneau/GLIMPSE
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - glimpse-bio==2.1.0
+test:
+  command: GLIMPSE2_chunk --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/glimpse-bio/README.html
+  nf_core_modules: '10'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/glimpse-bio:2.1.0--h735aee0_1

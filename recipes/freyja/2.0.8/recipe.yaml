@@ -1,0 +1,26 @@
+name: freyja
+version: 2.0.8
+description: Freyja recovers relative lineage abundances from mixed SARS-CoV-2 samples
+  and provides functionality to analyze lineage dynamics.
+homepage: https://github.com/andersen-lab/Freyja
+license: BSD-2-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - freyja==2.0.8
+test:
+  command: freyja --version | sed 's/.* //'
+  expected_output: 2.0.8
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/freyja/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/freyja:2.0.8--pyhdfd78af_0

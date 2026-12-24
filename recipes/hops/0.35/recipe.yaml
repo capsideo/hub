@@ -1,0 +1,25 @@
+name: hops
+version: '0.35'
+description: Java tool to work with ancient metagenomics
+homepage: https://github.com/rhuebler/HOPS/
+license: GPL >=3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hops==0.35
+test:
+  command: command -v hops >/dev/null && ( hops --version 2>&1 | sed 's/HOPS version//'
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hops/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hops:0.35--hdfd78af_2

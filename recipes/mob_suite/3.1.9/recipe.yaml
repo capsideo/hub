@@ -1,0 +1,26 @@
+name: mob_suite
+version: 3.1.9
+description: MOB-suite is a set of tools for finding, typing and reconstruction of
+  plasmids from draft and complete genome assemblies.
+homepage: https://pypi.org/project/mob-suite/
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mob_suite==3.1.9
+test:
+  command: mob_cluster --version | sed 's/mob_cluster //'
+  expected_output: 3.1.9
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mob_suite/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mob_suite:3.1.9--pyhdfd78af_1

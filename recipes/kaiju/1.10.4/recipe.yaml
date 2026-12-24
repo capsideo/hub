@@ -1,0 +1,25 @@
+name: kaiju
+version: 1.10.4
+description: Fast and sensitive taxonomic classification for metagenomics.
+homepage: https://github.com/bioinformatics-centre/kaiju
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - kaiju==1.10.4
+test:
+  command: kaiju -h 2>&1 | sed -n 1p | sed 's/^.*Kaiju //'
+  expected_output: 1.10.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/kaiju/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/kaiju:1.10.4--hba0d0ff_0

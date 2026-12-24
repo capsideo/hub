@@ -1,0 +1,25 @@
+name: pangolin-data
+version: '1.41'
+description: Repository for storing latest model, protobuf, designation hash and alias
+  files for pangolin assignments
+homepage: https://github.com/cov-lineages/pangolin-data
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pangolin-data==1.41
+test:
+  command: python -c "import pangolin_data"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pangolin-data/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pangolin-data:1.41--pyh106432d_0

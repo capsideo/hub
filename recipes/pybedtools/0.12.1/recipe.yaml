@@ -1,0 +1,25 @@
+name: pybedtools
+version: 0.12.1
+description: Wraps BEDTools for use in Python and adds many additional features.
+homepage: https://github.com/daler/pybedtools
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pybedtools==0.12.1
+test:
+  command: python -c "import pybedtools; help(pybedtools.BedTool.intersect)" | grep
+    "Original BEDTools help"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pybedtools/README.html
+  nf_core_modules: '5'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pybedtools:0.12.1--py311h9a0eb59_0

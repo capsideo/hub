@@ -1,0 +1,23 @@
+name: hap.py
+version: 0.3.15
+description: Haplotype VCF comparison tools
+homepage: https://github.com/Illumina/hap.py
+license: BSD-2-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hap.py==0.3.15
+test:
+  command: hap.py -h
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hap.py/README.html
+  nf_core_modules: '4'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hap.py:0.3.15--py27hcb73b3d_0

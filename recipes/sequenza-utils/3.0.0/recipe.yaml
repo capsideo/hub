@@ -1,0 +1,24 @@
+name: sequenza-utils
+version: 3.0.0
+description: Analysis of cancer sequencing samples, utilities for the R package sequenza
+homepage: http://sequenza-utils.readthedocs.org
+license: GNU General Public v3 (GPLv3)
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - sequenza-utils==3.0.0
+test:
+  command: command -v sequenza-utils >/dev/null && ( sequenza-utils 2>&1 | sed '/version/!d;s/.*version
+    //;s/ .*//' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sequenza-utils/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sequenza-utils:3.0.0--py311h8ddd9a4_8

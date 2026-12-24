@@ -1,0 +1,25 @@
+name: centrifuge
+version: 1.0.4.2
+description: Classifier for metagenomic sequences. Supports classifier scripts
+homepage: https://github.com/DaehwanKimLab/centrifuge
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - centrifuge==1.0.4.2
+test:
+  command: command -v centrifuge >/dev/null && ( centrifuge --version 2>&1 | sed '1!d;s/.*
+    version //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/centrifuge/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/centrifuge:1.0.4.2--h077b44d_1

@@ -1,0 +1,23 @@
+name: gcnvkernel
+version: '0.9'
+description: Python package to support GATK gCNV calling.
+homepage: https://www.broadinstitute.org/gatk/
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gcnvkernel==0.9
+test:
+  command: python -c "import gcnvkernel"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gcnvkernel/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gcnvkernel:0.9--pyhdfd78af_0

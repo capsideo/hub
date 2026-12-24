@@ -1,0 +1,25 @@
+name: sepp
+version: 4.5.6
+description: SATe-enabled phylogenetic placement.
+homepage: https://github.com/smirarab/sepp
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - sepp==4.5.6
+test:
+  command: run_upp.py -v | grep "run_upp" | cut -f2 -d" "
+  expected_output: 4.5.6
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sepp/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sepp:4.5.6--py313h106432d_5

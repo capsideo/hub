@@ -1,0 +1,26 @@
+name: pysam
+version: 0.24.1
+description: Pysam is a Python module for reading and manipulating SAM/BAM/VCF/BCF
+  files. It's a lightweight wrapper of the htslib C-API, the same one that powers
+  samtools, bcftools, and tabix.
+homepage: https://github.com/pysam-developers/pysam
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pysam==0.24.1
+test:
+  command: python -c "import pysam"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pysam/README.html
+  nf_core_modules: '12'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pysam:0.24.1--py310h4a09ff2_0

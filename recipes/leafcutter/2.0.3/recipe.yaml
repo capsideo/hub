@@ -1,0 +1,24 @@
+name: leafcutter
+version: 2.0.3
+description: Annotation-free quantification of RNA splicing from RNA-seq data
+homepage: https://davidaknowles.github.io/leafcutter/
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - leafcutter==2.0.3
+test:
+  command: leafcutter-cluster --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/leafcutter/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/leafcutter:2.0.3--pyhd8ed1ab_0

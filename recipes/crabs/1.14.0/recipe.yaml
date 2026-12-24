@@ -1,0 +1,26 @@
+name: crabs
+version: 1.14.0
+description: Crabs (Creating Reference databases for Amplicon-Based Sequencing) is
+  a program to download and curate reference databases for eDNA metabarcoding analyses.
+homepage: https://github.com/gjeunen/reference_database_creator
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - crabs==1.14.0
+test:
+  command: crabs --help 2>/dev/null | grep -oE 'v[0-9.]+' | cut -c2-
+  expected_output: 1.14.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/crabs/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/crabs:1.14.0--pyhdfd78af_0

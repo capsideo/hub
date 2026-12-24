@@ -1,0 +1,25 @@
+name: pairtools
+version: 1.1.3
+description: CLI tools to process mapped Hi-C data.
+homepage: https://github.com/open2c/pairtools
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pairtools==1.1.3
+test:
+  command: pairtools --version | sed 's/.*pairtools.*version //'
+  expected_output: 1.1.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pairtools/README.html
+  nf_core_modules: '9'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pairtools:1.1.3--py310h4e61836_0

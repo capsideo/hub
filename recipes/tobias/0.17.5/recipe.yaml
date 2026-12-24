@@ -1,0 +1,26 @@
+name: tobias
+version: 0.17.5
+description: Transcription factor Occupancy prediction By Investigation of ATAC-seq
+  Signal.
+homepage: https://github.com/loosolab/TOBIAS
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - tobias==0.17.5
+test:
+  command: TOBIAS --version
+  expected_output: 0.17.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/tobias/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/tobias:0.17.5--py311h96b6c0b_0
