@@ -1,0 +1,328 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/bpp-core-3.0.0-h9f5acd7_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-64/bpp-phyl-3.0.0-hd63eeec_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-64/bpp-popgen-3.0.0-hd63eeec_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-64/bpp-seq-3.0.0-hd63eeec_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-64/bppsuite-3.0.0-hd63eeec_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_10.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-ng-16.2.0-h69a702a_10.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_10.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_10.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-ng-16.2.0-hdf11a46_10.conda
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/bpp-core-3.0.0-hd82cc20_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/bpp-phyl-3.0.0-h4ba1498_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/bpp-popgen-3.0.0-h4ba1498_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/bpp-seq-3.0.0-h4ba1498_0.conda
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/bppsuite-3.0.0-h4ba1498_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_10.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-ng-16.2.0-he9431aa_10.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_10.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_10.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-ng-16.2.0-hdbbeba8_10.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/bpp-core-3.0.0-h9f5acd7_0.conda
+  sha256: ebdebe313b0d6073a12df042bf137fbb7f3b7261831558d6ac43d0b716c5447f
+  md5: a90a8d80d28a384185bb3b215223cf94
+  depends:
+  - libgcc-ng >=12
+  - libstdcxx-ng >=12
+  license: CECILL-2.1
+  run_exports:
+    weak:
+    - bpp-core >=3.0.0,<4.0a0
+  size: 10424517
+  timestamp: 1776145359225
+- conda: https://conda.anaconda.org/bioconda/linux-64/bpp-phyl-3.0.0-hd63eeec_0.conda
+  sha256: 4b95aeef65bf758c72e1f9a6d671911d0234c1fad203410f9a866d445fe3a9c5
+  md5: 6f07e8939ce5732f7b0622039c16b165
+  depends:
+  - bpp-seq >=3.0.0,<4.0a0
+  - libgcc >=14
+  - libstdcxx >=14
+  license: CeCILL
+  run_exports:
+    weak:
+    - bpp-phyl >=3.0.0,<4.0a0
+  size: 123978176
+  timestamp: 1776181420968
+- conda: https://conda.anaconda.org/bioconda/linux-64/bpp-popgen-3.0.0-hd63eeec_0.conda
+  sha256: 01864cbc692f6c0d6f98b01daaf26992b1bc2fa0dd66e93869111366ed6196c2
+  md5: 1ec89d10eb2a646a3863f68ed5138f8f
+  depends:
+  - bpp-seq >=3.0.0,<4.0a0
+  - libgcc >=14
+  - libstdcxx >=14
+  license: CeCILL
+  run_exports:
+    weak:
+    - bpp-popgen >=3.0.0,<4.0a0
+  size: 5748681
+  timestamp: 1776184017578
+- conda: https://conda.anaconda.org/bioconda/linux-64/bpp-seq-3.0.0-hd63eeec_0.conda
+  sha256: b9f9b239b4840eea09cfeeb9fac2a3567c1a92cfcb96fe3294c398514b623936
+  md5: 03e6dfeea8ea4ec54d01b769ce57aa6d
+  depends:
+  - bpp-core >=3.0.0,<4.0a0
+  - libgcc >=14
+  - libstdcxx >=14
+  license: CECILL-2.1
+  run_exports:
+    weak:
+    - bpp-seq >=3.0.0,<4.0a0
+  size: 941946
+  timestamp: 1776149210992
+- conda: https://conda.anaconda.org/bioconda/linux-64/bppsuite-3.0.0-hd63eeec_0.conda
+  sha256: be76ca85d4d963f6724818cb89e86d7bea4e6db8749573b7ee445d285bf7c1a7
+  md5: dc4e0a9b7c1b161e7e22b0fbe25df218
+  depends:
+  - bpp-phyl >=3.0.0,<4.0a0
+  - bpp-popgen >=3.0.0,<4.0a0
+  - libgcc >=14
+  - libstdcxx >=14
+  license: CECILL-2.1
+  run_exports:
+    weak:
+    - bppsuite >=3.0.0,<4.0a0
+  size: 934021
+  timestamp: 1787125894187
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/bpp-core-3.0.0-hd82cc20_0.conda
+  sha256: 0991cbad52ac695062ed1b348b062c30431a702068bf6d360fd374d29f6bed13
+  md5: f904afd03124d649169225c7a13e9be7
+  depends:
+  - libgcc-ng >=12
+  - libstdcxx-ng >=12
+  license: CECILL-2.1
+  run_exports:
+    weak:
+    - bpp-core >=3.0.0,<4.0a0
+  size: 10177104
+  timestamp: 1776145165526
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/bpp-phyl-3.0.0-h4ba1498_0.conda
+  sha256: 4ecfaf2436a5ef84d1393a456c74be434d2ab1cfe369334d236de33251825020
+  md5: de3fcff5023e74f55ad5da9638bfe31b
+  depends:
+  - bpp-seq >=3.0.0,<4.0a0
+  - libgcc >=14
+  - libstdcxx >=14
+  license: CeCILL
+  run_exports:
+    weak:
+    - bpp-phyl >=3.0.0,<4.0a0
+  size: 123193043
+  timestamp: 1776181146530
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/bpp-popgen-3.0.0-h4ba1498_0.conda
+  sha256: 9a2086b15fddc74ac1bb239478bb1d843360d46edbf9632647b5009fbc704fac
+  md5: 9c333d6d3ced1dada9459ce5fa1686e3
+  depends:
+  - bpp-seq >=3.0.0,<4.0a0
+  - libgcc >=14
+  - libstdcxx >=14
+  license: CeCILL
+  run_exports:
+    weak:
+    - bpp-popgen >=3.0.0,<4.0a0
+  size: 5671829
+  timestamp: 1776183797168
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/bpp-seq-3.0.0-h4ba1498_0.conda
+  sha256: d40f8609c203198dbe3c95b34aef34a37477e4ca3c3c4800318a034d798600a5
+  md5: b3b6757ebac60324e7c201e78689da27
+  depends:
+  - bpp-core >=3.0.0,<4.0a0
+  - libgcc >=14
+  - libstdcxx >=14
+  license: CECILL-2.1
+  run_exports:
+    weak:
+    - bpp-seq >=3.0.0,<4.0a0
+  size: 914471
+  timestamp: 1776148980944
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/bppsuite-3.0.0-h4ba1498_0.conda
+  sha256: 76332ba33b5cb3e978bf3d1e2c772d5e8d2b467c0474eed25399bf54c47612ba
+  md5: 25ebf96eea378fcf75a5f2883526887c
+  depends:
+  - bpp-phyl >=3.0.0,<4.0a0
+  - bpp-popgen >=3.0.0,<4.0a0
+  - libgcc >=14
+  - libstdcxx >=14
+  license: CECILL-2.1
+  run_exports:
+    weak:
+    - bppsuite >=3.0.0,<4.0a0
+  size: 956913
+  timestamp: 1787125607190
+- conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
+  build_number: 20
+  sha256: 1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9
+  md5: a9f577daf3de00bca7c3c76c0ecbd1de
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgomp >=7.5.0
+  constrains:
+  - openmp_impl <0.0a0
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports:
+    strong:
+    - _openmp_mutex >=4.5
+  size: 28948
+  timestamp: 1770939786096
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_10.conda
+  sha256: 33ebbb8512f7df4586553b20f8b3639cb7c317eff04f77157a24d5c5d9b7f108
+  md5: dbef2e45329b079f4d861b667eb59146
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - _openmp_mutex >=4.5
+  constrains:
+  - libgcc-ng ==16.2.0=*_10
+  - libgomp 16.2.0 he0feb66_10
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  license_family: GPL
+  run_exports: {}
+  size: 1060938
+  timestamp: 1797949340256
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-ng-16.2.0-h69a702a_10.conda
+  sha256: 00f1b7ccc55c427041791ccc86d1c4d812fa11ff0178c4753f06dd146d620c2a
+  md5: 2f69a342ca50e665d9ddf2c8d4b3adc8
+  depends:
+  - libgcc 16.2.0 ha9f2e26_10
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  license_family: GPL
+  run_exports:
+    strong:
+    - libgcc
+  size: 32214
+  timestamp: 1797949342678
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_10.conda
+  sha256: 8f10809bcc745bca927dabc57eac358045e22aa1382a07af40253d2c55b9dfd8
+  md5: bf4c46a4dd4a9451faa0829433aa37ca
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  license_family: GPL
+  run_exports:
+    strong:
+    - _openmp_mutex >=4.5
+  size: 645351
+  timestamp: 1797949289479
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_10.conda
+  sha256: e1f2d7ab4cbb175629a609b0386d20db4ef0b7da3dcf2775c130fd0a994ddb44
+  md5: 0052466f2ef18ecca8cc7957861bd732
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  - libgcc 16.2.0 ha9f2e26_10
+  constrains:
+  - libstdcxx-ng ==16.2.0=*_10
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  license_family: GPL
+  run_exports: {}
+  size: 6621112
+  timestamp: 1797949355624
+- conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-ng-16.2.0-hdf11a46_10.conda
+  sha256: e77b462d4580267d3e2544fef6a1c1ca66eb8d631a52a04d6a954ec7696638ec
+  md5: ca54fad21282ffc017adacbe39a2c87f
+  depends:
+  - libstdcxx 16.2.0 h934c35e_10
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  license_family: GPL
+  run_exports:
+    strong:
+    - libstdcxx
+  size: 32321
+  timestamp: 1797949383272
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
+  build_number: 20
+  sha256: a2527b1d81792a0ccd2c05850960df119c2b6d8f5fdec97f2db7d25dc23b1068
+  md5: 468fd3bb9e1f671d36c2cbc677e56f1d
+  depends:
+  - libgomp >=7.5.0
+  constrains:
+  - openmp_impl <0.0a0
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports:
+    strong:
+    - _openmp_mutex >=4.5
+  size: 28926
+  timestamp: 1770939656741
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_10.conda
+  sha256: 38a4745c743e4bb6b3bf2aaa8f9945674326389199f51c15d1ee870ea9efc1a3
+  md5: 6ad94bb764ae86c0c4c645b26c8a08b2
+  depends:
+  - _openmp_mutex >=4.5
+  constrains:
+  - libgcc-ng ==16.2.0=*_10
+  - libgomp 16.2.0 h8acb6b2_10
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  license_family: GPL
+  run_exports: {}
+  size: 632304
+  timestamp: 1797949356176
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-ng-16.2.0-he9431aa_10.conda
+  sha256: 86b4237470c49d9b15728fa0695f08f45d035ab081ee142a8eefc1b1318a9ed0
+  md5: e9bdded53175fabae689abda0d769b86
+  depends:
+  - libgcc 16.2.0 h205dda4_10
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  license_family: GPL
+  run_exports:
+    strong:
+    - libgcc
+  size: 32160
+  timestamp: 1797949358454
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_10.conda
+  sha256: c10c513e44fd295b05f2f5528aa2b9beb564ecf377823f8cbde475e30447f590
+  md5: d035235840fdb26323f91755934aea17
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  license_family: GPL
+  run_exports:
+    strong:
+    - _openmp_mutex >=4.5
+  size: 620974
+  timestamp: 1797949288966
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_10.conda
+  sha256: de463baacd0049a0f18818cddd40d3cedf5c2f979289284c5d67a87e7b3abbde
+  md5: fc07313403f9fae1eeabefaf6524f032
+  depends:
+  - libgcc 16.2.0 h205dda4_10
+  constrains:
+  - libstdcxx-ng ==16.2.0=*_10
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  license_family: GPL
+  run_exports: {}
+  size: 6247320
+  timestamp: 1797949369419
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-ng-16.2.0-hdbbeba8_10.conda
+  sha256: a05a6b917fd8f42e046ed6fb2dbd0cec092e09eda7fdf5069cf3fe0cb4de7e82
+  md5: 0eb2eed2f854f50e57baec74b4869800
+  depends:
+  - libstdcxx 16.2.0 hef695bb_10
+  license: GPL-3.0-only WITH GCC-exception-3.1
+  license_family: GPL
+  run_exports:
+    strong:
+    - libstdcxx
+  size: 32176
+  timestamp: 1797949398323

@@ -1,0 +1,25 @@
+name: genrich
+version: 0.6.2
+description: Detecting sites of genomic enrichment.
+homepage: https://github.com/jsh58/Genrich
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - genrich==0.6.2
+test:
+  command: Genrich --version 2>&1 | head -n1 | sed 's/Genrich, version //'
+  expected_output: 0.6.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/genrich/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/genrich:0.6.2--h118bc1c_1

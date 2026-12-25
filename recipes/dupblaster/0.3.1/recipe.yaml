@@ -1,0 +1,26 @@
+name: dupblaster
+version: 0.3.1
+description: Fast duplicate marking for query-grouped SAM/BAM files, inspired by samblaster
+  and Picard MarkDuplicates
+homepage: https://github.com/fulcrumgenomics/dupblaster
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - dupblaster==0.3.1
+test:
+  command: dupblaster --version | sed 's/^dupblaster //'
+  expected_output: 0.3.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/dupblaster/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/dupblaster:0.3.1--hfa8f182_0

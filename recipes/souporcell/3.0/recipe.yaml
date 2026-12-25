@@ -1,0 +1,23 @@
+name: souporcell
+version: '3.0'
+description: Clustering scRNAseq by genotypes.
+homepage: https://github.com/wheaton5/souporcell
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - souporcell==3.0
+test:
+  command: souporcell_pipeline.py -h
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/souporcell/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/souporcell:3.0--hfa8f182_0

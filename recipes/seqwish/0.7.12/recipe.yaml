@@ -1,0 +1,25 @@
+name: seqwish
+version: 0.7.12
+description: Alignment to variation graph inducer
+homepage: https://github.com/pangenome/seqwish
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - seqwish==0.7.12
+test:
+  command: command -v seqwish >/dev/null && ( seqwish --version |& sed 's/v//;s/-.*//'
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/seqwish/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/seqwish:0.7.12--hfa8f182_0

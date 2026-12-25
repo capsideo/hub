@@ -1,0 +1,26 @@
+name: spoligotyper
+version: 0.9.0
+description: In silico spoligotyping of Mycobacterium tuberculosis complex genomes
+  from reads or assemblies
+homepage: https://github.com/duceppemo/spoligotyper
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - spoligotyper==0.9.0
+test:
+  command: spoligotyper --version | sed 's/spoligotyper //'
+  expected_output: 0.9.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/spoligotyper/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/spoligotyper:0.9.0--pyhdfd78af_0

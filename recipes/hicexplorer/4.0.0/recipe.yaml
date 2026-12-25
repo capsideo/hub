@@ -1,0 +1,26 @@
+name: hicexplorer
+version: 4.0.0
+description: Set of programs to process, analyze and visualize Hi-C and capture Hi-C
+  data
+homepage: https://github.com/deeptools/HiCExplorer
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hicexplorer==4.0.0
+test:
+  command: hicPCA --version 2>&1 | sed 's/hicPCA //'
+  expected_output: 4.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hicexplorer/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hicexplorer:4.0.0--py312hfffc319_0

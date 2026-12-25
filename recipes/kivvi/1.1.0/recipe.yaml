@@ -1,0 +1,24 @@
+name: kivvi
+version: 1.1.0
+description: HiFi-based genotyper for large-unit VNTRs including KIV2 and D4Z4
+homepage: https://github.com/PacificBiosciences/kivvi
+license: Pacific Biosciences Software License (https://github.com/PacificBiosciences/kivvi/blob/main/LICENSE.md)
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - kivvi==1.1.0
+test:
+  command: kivvi --version | sed 's/.* //g'
+  expected_output: 1.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/kivvi/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/kivvi:1.1.0--h9ee0642_0

@@ -1,0 +1,26 @@
+name: methylsieve
+version: 0.3.0
+description: Fast per-template tagging and filtering of unconverted reads in bisulfite
+  / EM-seq SAM/BAM files
+homepage: https://github.com/fulcrumgenomics/methylsieve
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - methylsieve==0.3.0
+test:
+  command: methylsieve --version | sed 's/^methylsieve //'
+  expected_output: 0.3.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/methylsieve/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/methylsieve:0.3.0--h54198d6_0

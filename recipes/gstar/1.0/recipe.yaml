@@ -1,0 +1,26 @@
+name: gstar
+version: '1.0'
+description: 'Generic Small RNA-Transcriptome Aligner: RNAplex-based alignment of
+  miRNAs and siRNAs to a transcriptome.'
+homepage: https://github.com/MikeAxtell/GSTAr
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gstar==1.0
+test:
+  command: GSTAr.pl -v 2>&1 | sed 's/GSTAr.pl version //' || true
+  expected_output: '1.0'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gstar/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gstar:1.0--hdfd78af_0

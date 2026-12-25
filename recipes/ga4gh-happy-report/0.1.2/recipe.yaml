@@ -1,0 +1,25 @@
+name: ga4gh-happy-report
+version: 0.1.2
+description: Generate standalone HTML benchmarking reports from GA4GH / hap.py variant-calling
+  metrics CSVs
+homepage: https://github.com/bag-cnag/ga4gh-happy-report
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ga4gh-happy-report==0.1.2
+test:
+  command: ga4gh-happy-report --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ga4gh-happy-report/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ga4gh-happy-report:0.1.2--pyhdfd78af_0

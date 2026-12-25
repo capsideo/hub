@@ -1,0 +1,25 @@
+name: bppsuite
+version: 3.0.0
+description: BppSuite is a suite of ready-to-use programs for phylogenetic and sequence
+  analysis.
+homepage: https://github.com/BioPP/bppsuite
+license: CECILL-2.1
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bppsuite==3.0.0
+test:
+  command: command -v bppml
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bppsuite/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bppsuite:3.0.0--hd63eeec_0

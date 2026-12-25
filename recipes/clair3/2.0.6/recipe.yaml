@@ -1,0 +1,28 @@
+name: clair3
+version: 2.0.6
+description: Clair3 is a small variant caller for long-reads. Clair3 makes the best
+  of both worlds of using pileup or full-alignment as input for deep-learning based
+  long-read small variant calling. Clair3 is simple and modular for easy deployment
+  and integration.
+homepage: https://github.com/HKU-BAL/Clair3
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - clair3==2.0.6
+test:
+  command: run_clair3.sh --version | sed "s/^Clair3 v//"
+  expected_output: 2.0.6
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/clair3/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/clair3:2.0.6--py311hbc58adc_0

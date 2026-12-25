@@ -1,0 +1,25 @@
+name: isescan
+version: 1.7.3
+description: A python pipeline to identify IS (Insertion Sequence) elements in genomes
+  and metagenomes
+homepage: https://github.com/xiezhq/ISEScan
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - isescan==1.7.3
+test:
+  command: isescan.py --version 2>&1 | sed 's/isescan //'
+  expected_output: 1.7.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/isescan/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/isescan:1.7.3--hab16a5f_1

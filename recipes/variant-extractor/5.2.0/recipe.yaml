@@ -1,0 +1,25 @@
+name: variant-extractor
+version: 5.2.0
+description: Deterministic and standard extractor of indels, SNVs and structural variants
+  (SVs) from VCF files.
+homepage: https://pypi.org/project/variant-extractor/
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - variant-extractor==5.2.0
+test:
+  command: python3 -c 'import variant_extractor; print(variant_extractor.__version__)'
+  expected_output: 5.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/variant-extractor/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot

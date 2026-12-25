@@ -1,0 +1,26 @@
+name: telomerehunter2
+version: 1.0.13
+description: An advanced version of TelomereHunter for Python 3. Single-cell and bulk
+  telomere content estimation from NGS data with improved accuracy and new features.
+homepage: https://github.com/ferdinand-popp/telomerehunter2
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - telomerehunter2==1.0.13
+test:
+  command: python -c 'import importlib.metadata; print(importlib.metadata.version("telomerehunter2"))'
+  expected_output: 1.0.13
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/telomerehunter2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/telomerehunter2:1.0.13--pyhdfd78af_0

@@ -1,0 +1,25 @@
+name: nucleoatac
+version: 1.0.0
+description: Nucleosome calling from ATAC-seq data.
+homepage: https://github.com/GreenleafLab/NucleoATAC
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - nucleoatac==1.0.0
+test:
+  command: nucleoatac --version | sed "s/^nucleoatac //"
+  expected_output: 1.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/nucleoatac/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/nucleoatac:1.0.0--py310h3479294_0

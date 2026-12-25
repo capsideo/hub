@@ -1,0 +1,24 @@
+name: cpc2
+version: 1.0.1
+description: Coding Potential Calculator 2 (CPC2)
+homepage: https://github.com/gao-lab/CPC2_standalone
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - cpc2==1.0.1
+test:
+  command: command -v CPC2.py >/dev/null && ( CPC2.py --version )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/cpc2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/cpc2:1.0.1--hdfd78af_1

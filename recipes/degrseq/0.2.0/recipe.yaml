@@ -1,0 +1,24 @@
+name: degrseq
+version: 0.2.0
+description: RNA 5' end counting, cap classification and small RNA cleavage detection
+  (rnadegradome pipeline)
+homepage: https://github.com/IceGreb/degrseq
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: uv-pypi
+  package: degrseq==0.2.0
+test:
+  command: command -v degrseq >/dev/null && ( degrseq --version )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/degrseq/README.html
+  nf_core_modules: '3'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/degrseq:0.1.0--py

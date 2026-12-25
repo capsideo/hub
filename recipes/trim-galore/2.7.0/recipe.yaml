@@ -1,0 +1,25 @@
+name: trim-galore
+version: 2.7.0
+description: Fast adapter and quality trimming for NGS data — Oxidized Edition (Rust)
+homepage: https://www.trimgalore.com/
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - trim-galore==2.7.0
+test:
+  command: trim_galore --version | grep -Eo "[0-9]+(\.[0-9]+)+"
+  expected_output: 2.7.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/trim-galore/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/trim-galore:2.7.0--hf1b6044_0

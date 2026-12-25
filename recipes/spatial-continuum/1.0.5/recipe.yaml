@@ -1,0 +1,26 @@
+name: spatial-continuum
+version: 1.0.5
+description: Universal biophysical reaction-diffusion transport framework and Bedside
+  Composite Resistance Index (CRI) for NSCLC.
+homepage: https://github.com/Lukecele/spatial-continuum-oncology
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - spatial-continuum==1.0.5
+test:
+  command: python3 -c "import importlib.metadata; print(importlib.metadata.version('spatial-continuum'))"
+  expected_output: 1.0.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/spatial-continuum/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/spatial-continuum:1.0.5--pyhdfd78af_0

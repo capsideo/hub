@@ -1,0 +1,25 @@
+name: nail
+version: 0.8.0
+description: Profile Hidden Markov Model (pHMM) biological sequence alignment tool.
+homepage: https://github.com/TravisWheelerLab/nail
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - nail==0.8.0
+test:
+  command: nail --version 2>&1 | sed 's/^.*nail //'
+  expected_output: 0.8.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/nail/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/nail:0.8.0--hab7d0fd_0

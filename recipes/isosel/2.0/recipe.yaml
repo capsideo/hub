@@ -1,0 +1,26 @@
+name: isosel
+version: '2.0'
+description: 'IsoSel: select the best-aligned alternative transcript (isoform) from
+  sets of homologous protein sequences for phylogenetic reconstructions.'
+homepage: https://gitlab.in2p3.fr/guy.perriere/isosel
+license: CECILL-2.1
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - isosel==2.0
+test:
+  command: isosel -h | sed -n 's/^IsoSel version //p'
+  expected_output: '2.0'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/isosel/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/isosel:2.0--h8471819_0

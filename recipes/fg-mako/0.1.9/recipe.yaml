@@ -1,0 +1,25 @@
+name: fg-mako
+version: 0.1.9
+description: Fast SAM/BAM sorter (installs the `mako` binary).
+homepage: https://github.com/fg-labs/mako
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fg-mako==0.1.9
+test:
+  command: mako --version | sed '1!d; s/^[^ ]* //; s/ .*//'
+  expected_output: 0.1.9
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fg-mako/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fg-mako:0.1.9--h7296c89_0

@@ -1,0 +1,26 @@
+name: hipstr
+version: '0.7'
+description: Genotype and phase short tandem repeats using Illumina whole-genome sequencing
+  data.
+homepage: https://github.com/tfwillems/HipSTR
+license: GPL-2.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hipstr==0.7
+test:
+  command: HipSTR --version 2>&1 | sed 's/^HipSTR version //'
+  expected_output: '0.7'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hipstr/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hipstr:0.7--hcf09f9e_1

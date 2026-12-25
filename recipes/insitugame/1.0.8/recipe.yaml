@@ -1,0 +1,26 @@
+name: insitugame
+version: 1.0.8
+description: In situ spatial evolutionary game assay for inferring tumor subclonal
+  payoff matrices and adaptive therapy regimens.
+homepage: https://lukecele.github.io/spatial-game-assay/
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - insitugame==1.0.8
+test:
+  command: command -v python >/dev/null && ( python -c "import importlib.metadata;
+    print(importlib.metadata.version('insitugame'))" )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/insitugame/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/insitugame:1.0.8--pyhdfd78af_0

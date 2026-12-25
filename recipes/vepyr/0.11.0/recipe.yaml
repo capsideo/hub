@@ -1,0 +1,25 @@
+name: vepyr
+version: 0.11.0
+description: Rust-powered Ensembl VEP variant annotation for Python.
+homepage: https://github.com/biodatageeks/vepyr
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - vepyr==0.11.0
+test:
+  command: vepyr --version | cut -d' ' -f2
+  expected_output: 0.11.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/vepyr/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/vepyr:0.11.0--py310h093eb96_0
