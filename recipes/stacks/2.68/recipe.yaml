@@ -1,0 +1,25 @@
+name: stacks
+version: '2.68'
+description: Stacks is a software pipeline for building loci from short-read sequences.
+homepage: https://catchenlab.life.illinois.edu/stacks
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - stacks==2.68
+test:
+  command: populations -v 2>&1 | sed 's/^.* //'
+  expected_output: '2.68'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/stacks/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/stacks:2.68--h077b44d_3

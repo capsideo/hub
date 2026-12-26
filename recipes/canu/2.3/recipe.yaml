@@ -1,0 +1,25 @@
+name: canu
+version: '2.3'
+description: Canu is a fork of the Celera Assembler designed for high-noise single-molecule
+  sequencing.
+homepage: https://github.com/marbl/canu
+license: GPL-2.0-or-later and others
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - canu==2.3
+test:
+  command: canu --version
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/canu/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/canu:2.3--h636b4d1_3

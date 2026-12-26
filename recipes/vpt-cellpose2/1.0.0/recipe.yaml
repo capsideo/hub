@@ -1,0 +1,25 @@
+name: vpt-cellpose2
+version: 1.0.0
+description: Meta-package for VPT with Cellpose 2 plugin
+homepage: https://bioconda.github.io/recipes/vpt-cellpose2/README.html
+license: The license for this meta-package is MIT; VPT and its plugins are under the
+  Apache-2.0 license
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - vpt-cellpose2==1.0.0
+test:
+  command: 'command -v pip >/dev/null && ( pip show vpt | sed -n ''s/Version: //p''
+    )'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/vpt-cellpose2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/vpt-cellpose2:1.0.0--hdfd78af_1

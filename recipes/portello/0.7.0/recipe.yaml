@@ -1,0 +1,25 @@
+name: portello
+version: 0.7.0
+description: Transfer HiFi read mappings from their own assembly contigs to a standard
+  reference
+homepage: https://github.com/PacificBiosciences/portello
+license: Pacific Biosciences Software License Agreement
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - portello==0.7.0
+test:
+  command: portello --version | sed -e 's/portello //'
+  expected_output: 0.7.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/portello/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/portello:0.7.0--h9ee0642_0

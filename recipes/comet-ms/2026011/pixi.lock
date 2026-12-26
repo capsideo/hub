@@ -1,0 +1,43 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/comet-ms-2026011-h9ee0642_0.conda
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/comet-ms-2026011-h23ed54d_0.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/comet-ms-2026011-h9ee0642_0.conda
+  sha256: 010f567add5b06273f1cddb7d033094e623028ef9980e0195a4bdf65abe9e0fe
+  md5: 9c102cb1986060af9e779d0248dc5721
+  license: Apache-2.0
+  run_exports:
+    weak:
+    - comet-ms >=2026011
+  size: 2362827
+  timestamp: 1774645080461
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/comet-ms-2026011-h23ed54d_0.conda
+  sha256: e3f9b3bc8e2522c4200c8d2da3e8dcf7edc9a8cf6837e6c71d0aae124bd4b870
+  md5: d3e9e83bc524cef44685d540291d1a32
+  license: Apache-2.0
+  run_exports:
+    weak:
+    - comet-ms >=2026011
+  size: 2223029
+  timestamp: 1776423019567

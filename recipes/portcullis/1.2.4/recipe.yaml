@@ -1,0 +1,25 @@
+name: portcullis
+version: 1.2.4
+description: Splice junction analysis and filtering from BAM files.
+homepage: https://github.com/maplesond/portcullis
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - portcullis==1.2.4
+test:
+  command: portcullis --version |& sed '1!d ; s/portcullis //'
+  expected_output: 1.2.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/portcullis/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/portcullis:1.2.4--py310hfc0ef84_5

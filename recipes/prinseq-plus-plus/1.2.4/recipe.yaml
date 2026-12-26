@@ -1,0 +1,25 @@
+name: prinseq-plus-plus
+version: 1.2.4
+description: PRINSEQ++ - Multi-threaded C++ sequence cleaning.
+homepage: https://github.com/Adrian-Cantu/PRINSEQ-plus-plus
+license: GPL-2.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - prinseq-plus-plus==1.2.4
+test:
+  command: command -v prinseq++ >/dev/null && ( prinseq++ --version | cut -f 2 -d
+    ' ' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/prinseq-plus-plus/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/prinseq-plus-plus:1.2.4--h077b44d_8

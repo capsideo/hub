@@ -1,0 +1,25 @@
+name: mashtree
+version: 1.4.6
+description: Create a tree using Mash distances.
+homepage: https://github.com/lskatz/mashtree
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mashtree==1.4.6
+test:
+  command: mashtree --version 2>&1 | sed 's/Mashtree //'
+  expected_output: 1.4.6
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mashtree/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mashtree:1.4.6--pl5321h87e0c26_4

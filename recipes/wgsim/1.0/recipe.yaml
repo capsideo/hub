@@ -1,0 +1,26 @@
+name: wgsim
+version: '1.0'
+description: Wgsim is a small tool for simulating sequence reads from a reference
+  genome.
+homepage: https://github.com/lh3/wgsim
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - wgsim==1.0
+test:
+  command: 'command -v wgsim >/dev/null && ( wgsim 2>&1 | sed -n ''s/Version: //p''
+    )'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/wgsim/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/wgsim:1.0--h577a1d6_10

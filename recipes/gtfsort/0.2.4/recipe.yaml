@@ -1,0 +1,26 @@
+name: gtfsort
+version: 0.2.4
+description: A chr/pos/feature GTF sorter that uses a lexicographically-based index
+  ordering algorithm.
+homepage: https://github.com/alejandrogzi/gtfsort
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gtfsort==0.2.4
+test:
+  command: gtfsort --version |& sed "s/gtfsort //"
+  expected_output: 0.2.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gtfsort/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gtfsort:0.2.4--hb42e459_0

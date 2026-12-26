@@ -1,0 +1,24 @@
+name: phanotate
+version: 1.6.7
+description: Phanotate gene caller for phages
+homepage: https://github.com/deprekate/PHANOTATE
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - phanotate==1.6.7
+test:
+  command: phanotate.py --version
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/phanotate/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/phanotate:1.6.7--py310h1153794_4

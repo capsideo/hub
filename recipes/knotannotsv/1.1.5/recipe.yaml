@@ -1,0 +1,24 @@
+name: knotannotsv
+version: 1.1.5
+description: Post-processing and annotation helper around AnnotSV results (Perl-based).
+homepage: https://github.com/mobidic/knotAnnotSV
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - knotannotsv==1.1.5
+test:
+  command: perl -MYAML::XS -e 'print $YAML::XS::VERSION, "\n";'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/knotannotsv/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/knotannotsv:1.1.5--hdfd78af_0

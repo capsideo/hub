@@ -1,3 +1,5 @@
 # Tool versions the robot tried and that failed: not retried until upstream has a newer version.
 # Delete a line to retry it. Columns (tab-separated): tool, version, date, reason
 meryl	2013	2026-12-24	lock failed (https://github.com/capsideo/hub/actions/runs/51632478183)
+humid	1.0.37	2026-12-26	lock failed (https://github.com/capsideo/hub/actions/runs/51926479497)
+bamcmp	2.2	2026-12-26	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/51926479497)

@@ -1,0 +1,26 @@
+name: maxbin2
+version: 2.2.7
+description: MaxBin is software for binning assembled metagenomic sequences based
+  on an Expectation-Maximization algorithm.
+homepage: https://sourceforge.net/projects/maxbin
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - maxbin2==2.2.7
+test:
+  command: run_MaxBin.pl -v | sed "1!d;s/MaxBin //"
+  expected_output: 2.2.7
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/maxbin2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/maxbin2:2.2.7--h503566f_8

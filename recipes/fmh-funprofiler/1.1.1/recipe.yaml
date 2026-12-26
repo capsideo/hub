@@ -1,0 +1,27 @@
+name: fmh-funprofiler
+version: 1.1.1
+description: fmh-funprofiler is a pipeline that leverages FracMinHash (implemented
+  in sourmash) to functionally profile metagenomic samples, offering a faster and
+  more memory-efficient alternative to alignment-based methods.
+homepage: https://github.com/KoslickiLab/fmh-funprofiler
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fmh-funprofiler==1.1.1
+test:
+  command: python -c "import importlib.metadata; print(importlib.metadata.version('fmh-funprofiler'))"
+  expected_output: 1.1.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fmh-funprofiler/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fmh-funprofiler:1.1.1--pyh106432d_0

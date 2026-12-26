@@ -1,0 +1,24 @@
+name: transrate
+version: 1.0.3
+description: Reference free quality assessment of de-novo transcriptome assemblies
+homepage: https://github.com/blahah/transrate/
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - transrate==1.0.3
+test:
+  command: transrate --version
+  expected_output: 1.0.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/transrate/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/transrate:1.0.3--h87e0c26_7

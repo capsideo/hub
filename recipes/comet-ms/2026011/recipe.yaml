@@ -1,0 +1,26 @@
+name: comet-ms
+version: '2026011'
+description: Comet is an open source tandem mass spectrometry (MS/MS) sequence database
+  search tool.
+homepage: https://uwpr.github.io/Comet/
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - comet-ms==2026011
+test:
+  command: command -v comet >/dev/null && ( comet 2>&1 | head -2 | tail -1 | sed 's;.*"\(.*\).*";\1;g'
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/comet-ms/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/comet-ms:2026011--h9ee0642_0

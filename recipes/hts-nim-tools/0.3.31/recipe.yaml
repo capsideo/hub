@@ -1,0 +1,25 @@
+name: hts-nim-tools
+version: 0.3.31
+description: Useful command-line tools written to show-case hts-nim.
+homepage: https://github.com/brentp/hts-nim-tools
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hts-nim-tools==0.3.31
+test:
+  command: 'command -v hts_nim_tools >/dev/null && ( hts_nim_tools | sed -n ''s/version:
+    //p'' )'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hts-nim-tools/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hts-nim-tools:0.3.31--hfbdc700_0

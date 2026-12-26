@@ -1,0 +1,25 @@
+name: phispy
+version: 5.0.10
+description: Prophage finder using multiple metrics
+homepage: https://github.com/linsalrob/PhiSpy
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - phispy==5.0.10
+test:
+  command: PhiSpy.py --version 2>&1
+  expected_output: 5.0.10
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/phispy/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/phispy:5.0.10--py312h4a53a30_0

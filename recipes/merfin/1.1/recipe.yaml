@@ -1,0 +1,25 @@
+name: merfin
+version: '1.1'
+description: Improved variant filtering and polishing via k-mer validation.
+homepage: https://github.com/arangrhie/merfin
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - merfin==1.1
+test:
+  command: merfin --version |& sed 's/merfin //'
+  expected_output: '1.1'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/merfin/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/merfin:1.1--hd63eeec_0

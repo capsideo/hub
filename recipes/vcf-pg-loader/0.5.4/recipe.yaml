@@ -1,0 +1,25 @@
+name: vcf-pg-loader
+version: 0.5.4
+description: High-performance VCF to PostgreSQL loader with clinical-grade compliance
+homepage: https://github.com/Zacharyr41/vcf-pg-loader
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - vcf-pg-loader==0.5.4
+test:
+  command: vcf-pg-loader --version | sed 's/.*version //'
+  expected_output: 0.5.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/vcf-pg-loader/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/vcf-pg-loader:0.5.4--pyhdfd78af_0

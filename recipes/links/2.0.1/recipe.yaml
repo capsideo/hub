@@ -1,0 +1,24 @@
+name: links
+version: 2.0.1
+description: Long Interval Nucleotide K-mer Scaffolder.
+homepage: https://github.com/BirolLab/LINKS
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - links==2.0.1
+test:
+  command: LINKS | grep 'Usage'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/links/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/links:2.0.1--hd63eeec_8

@@ -1,0 +1,24 @@
+name: splitubam
+version: 0.1.1
+description: Split one ubam into multiple, per line, fast
+homepage: https://github.com/fellen31/splitubam
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - splitubam==0.1.1
+test:
+  command: splitubam --version | sed 's/.* //'
+  expected_output: 0.1.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/splitubam/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/splitubam:0.1.1--ha96b9cd_1

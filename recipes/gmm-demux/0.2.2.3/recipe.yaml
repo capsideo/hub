@@ -1,0 +1,25 @@
+name: gmm-demux
+version: 0.2.2.3
+description: GMM-Demux is a Gaussian-Mixture-Model-based software for processing sample
+  barcoding data (cell hashing and MULTI-seq).
+homepage: https://github.com/CHPGenetics/GMM-demux
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gmm-demux==0.2.2.3
+test:
+  command: GMM-demux --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gmm-demux/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gmm-demux:0.2.2.3--pyh7e72e81_1

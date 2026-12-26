@@ -1,0 +1,24 @@
+name: hypo
+version: 1.0.3
+description: Super Fast and Accurate Polisher for Long Read Genome Assemblies.
+homepage: https://github.com/kensung-lab/hypo
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hypo==1.0.3
+test:
+  command: hypo -h
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hypo/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hypo:1.0.3--hf426362_3

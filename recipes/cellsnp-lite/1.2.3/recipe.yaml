@@ -1,0 +1,25 @@
+name: cellsnp-lite
+version: 1.2.3
+description: Efficient genotyping bi-allelic SNPs on single cells.
+homepage: https://github.com/single-cell-genetics/cellsnp-lite
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - cellsnp-lite==1.2.3
+test:
+  command: cellsnp-lite --v | cut -f2 -d ' '
+  expected_output: 1.2.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/cellsnp-lite/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/cellsnp-lite:1.2.3--ha0c3a46_6

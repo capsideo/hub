@@ -1,0 +1,25 @@
+name: orfm
+version: 2.1.1
+description: OrfM is a simple and not slow ORF caller.
+homepage: https://github.com/wwood/OrfM
+license: LGPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - orfm==2.1.1
+test:
+  command: orfm --version | sed 's/orfm //'
+  expected_output: 2.1.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/orfm/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/orfm:2.1.1--h54198d6_1

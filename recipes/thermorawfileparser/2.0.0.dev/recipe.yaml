@@ -1,0 +1,24 @@
+name: thermorawfileparser
+version: 2.0.0.dev
+description: Parser for Thermo RAW files based on the ThermoFisher ThermoRawFileReader
+  library.
+homepage: https://github.com/compomics/ThermoRawFileParser
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - thermorawfileparser==2.0.0.dev
+test:
+  command: ThermoRawFileParser --version
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/thermorawfileparser/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/thermorawfileparser:2.0.0.dev--h9ee0642_1

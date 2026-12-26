@@ -1,0 +1,25 @@
+name: syri
+version: 1.8.2
+description: Synteny and rearrangement identifier between whole-genome assemblies.
+homepage: https://github.com/schneebergerlab/syri
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - syri==1.8.2
+test:
+  command: syri --version
+  expected_output: 1.8.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/syri/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/syri:1.8.2--py310h0c14f88_0
