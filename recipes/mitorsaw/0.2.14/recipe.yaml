@@ -1,0 +1,24 @@
+name: mitorsaw
+version: 0.2.14
+description: A tool for mitochondrial analysis for HiFi sequencing data
+homepage: https://github.com/PacificBiosciences/mitorsaw
+license: Pacific Biosciences Software License Agreement
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mitorsaw==0.2.14
+test:
+  command: mitorsaw --version | sed 's/mitorsaw //'
+  expected_output: 0.2.14
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mitorsaw/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mitorsaw:0.2.14--h9ee0642_0

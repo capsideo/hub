@@ -1,0 +1,26 @@
+name: cyvcf2
+version: 0.35.0
+description: A cython wrapper around htslib built for fast parsing of Variant Call
+  Format (VCF) files.
+homepage: https://github.com/brentp/cyvcf2
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - cyvcf2==0.35.0
+test:
+  command: python -c 'import cyvcf2; print(cyvcf2.__version__)'
+  expected_output: 0.35.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/cyvcf2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/cyvcf2:0.35.0--py313h7cd2ea1_0

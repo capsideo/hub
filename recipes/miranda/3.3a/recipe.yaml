@@ -1,0 +1,25 @@
+name: miranda
+version: 3.3a
+description: An algorithm for finding genomic targets for microRNAs.
+homepage: http://www.microrna.org
+license: GPLv2 + RNAlib license (no commercial redistribution)
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - miranda==3.3a
+test:
+  command: miranda -v | grep 'miranda v' | sed 's/.*v\([0-9]\.[0-9][a-z]\).*/\1/'
+  expected_output: 3.3a
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/miranda/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/miranda:3.3a--h7b50bb2_9

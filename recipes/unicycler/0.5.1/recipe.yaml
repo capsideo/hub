@@ -1,0 +1,25 @@
+name: unicycler
+version: 0.5.1
+description: Hybrid assembly pipeline for bacterial genomes.
+homepage: https://github.com/rrwick/Unicycler
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - unicycler==0.5.1
+test:
+  command: TERM=xterm unicycler --version 2>&1 | sed "s/^.*Unicycler v//; s/ .*$//"
+  expected_output: 0.5.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/unicycler/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/unicycler:0.5.1--py312hdcc493e_5

@@ -1,0 +1,26 @@
+name: gangstr
+version: 2.5.0
+description: GangSTR is a tool for genome-wide profiling tandem repeats from short
+  reads.
+homepage: https://github.com/gymreklab/GangSTR
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gangstr==2.5.0
+test:
+  command: GangSTR --version 2>&1
+  expected_output: 2.5.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gangstr/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gangstr:2.5.0--h7337834_10

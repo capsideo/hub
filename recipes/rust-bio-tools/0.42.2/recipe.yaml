@@ -1,0 +1,26 @@
+name: rust-bio-tools
+version: 0.42.2
+description: A growing collection of fast and secure command line utilities for dealing
+  with NGS data implemented on top of Rust-Bio.
+homepage: https://github.com/rust-bio/rust-bio-tools
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - rust-bio-tools==0.42.2
+test:
+  command: rbt --version | grep -oE '[0-9]+(\.[0-9]+)+' | head -n 1
+  expected_output: 0.42.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/rust-bio-tools/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/rust-bio-tools:0.42.2--h5c46d4b_3

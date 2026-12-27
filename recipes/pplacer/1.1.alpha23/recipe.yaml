@@ -1,0 +1,27 @@
+name: pplacer
+version: 1.1.alpha23
+description: Pplacer places query sequences on a fixed reference phylogenetic tree
+  to maximize phylogenetic likelihood or posterior probability according to a reference
+  alignment.
+homepage: http://matsen.fredhutch.org/pplacer/
+license: GPL-3.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pplacer==1.1.alpha23
+test:
+  command: pplacer --version | sed 's/^v//; s/-.*//'
+  expected_output: 1.1.alpha23
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pplacer/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pplacer:1.1.alpha23--h01ede22_1

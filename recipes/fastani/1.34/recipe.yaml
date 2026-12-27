@@ -1,0 +1,26 @@
+name: fastani
+version: '1.34'
+description: FastANI is developed for fast alignment-free computation of whole-genome
+  Average Nucleotide Identity (ANI).
+homepage: https://github.com/ParBLiSS/FastANI
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fastani==1.34
+test:
+  command: fastANI --version 2>&1 | head -1 | sed "s/version\ //"
+  expected_output: '1.34'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fastani/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fastani:1.34--hb66fcc3_7

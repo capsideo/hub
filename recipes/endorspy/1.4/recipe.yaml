@@ -1,0 +1,26 @@
+name: endorspy
+version: '1.4'
+description: endorS.py calculates endogenous DNA from samtools flagstat files and
+  print to screen.
+homepage: https://github.com/aidaanva/endorS.py
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - endorspy==1.4
+test:
+  command: command -v endorspy >/dev/null && ( endorspy --version 2>&1 | sed 's/^endorS.py
+    //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/endorspy/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/endorspy:1.4--hdfd78af_0

@@ -1,0 +1,25 @@
+name: sickle-trim
+version: '1.33'
+description: Windowed Adaptive Trimming for fastq files using quality.
+homepage: https://github.com/najoshi/sickle
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - sickle-trim==1.33
+test:
+  command: sickle --version 2>&1 | head -1 | sed "s/sickle version //"
+  expected_output: '1.33'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sickle-trim/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sickle-trim:1.33--h577a1d6_12

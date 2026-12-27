@@ -1,0 +1,25 @@
+name: strvctvre
+version: '1.10'
+description: StrVCTVRE, a structural variant classifier for exonic deletions and duplications
+homepage: https://github.com/andrewSharo/StrVCTVRE/tree/master
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - strvctvre==1.10
+test:
+  command: 'command -v StrVCTVRE.py >/dev/null && ( StrVCTVRE.py --help |& sed -n
+    ''s/StrVCTVRE: version *//p'' )'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/strvctvre/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/strvctvre:1.10--pyh7e72e81_0

@@ -1,0 +1,26 @@
+name: 10x_bamtofastq
+version: 1.4.1
+description: Tool for converting 10x BAMs produced by Cell Ranger, Space Ranger, Cell
+  Ranger ATAC, Cell Ranger DNA, and Long Ranger back to FASTQ files that can be used
+  as inputs to re-run analysis.
+homepage: https://github.com/10XGenomics/bamtofastq
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - 10x_bamtofastq==1.4.1
+test:
+  command: bamtofastq --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/10x_bamtofastq/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/10x_bamtofastq:1.4.1--h3ab6199_4

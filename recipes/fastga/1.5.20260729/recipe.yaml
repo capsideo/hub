@@ -1,0 +1,24 @@
+name: fastga
+version: 1.5.20260729
+description: FastGA - A Fast Genome Aligner.
+homepage: https://github.com/thegenemyers/FASTGA
+license: BSD-like
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fastga==1.5.20260729
+test:
+  command: FastGA 2>&1 | grep Usage
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fastga/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fastga:1.5.20260729--h118bc1c_0

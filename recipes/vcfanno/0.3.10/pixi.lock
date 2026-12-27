@@ -1,0 +1,47 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/vcfanno-0.3.10-h1079eea_0.conda
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/vcfanno-0.3.10-h434876b_0.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/vcfanno-0.3.10-h1079eea_0.conda
+  sha256: f6b543c24813746be381e346891751b4bff246ba3e45178ff256181e0a8c2bde
+  md5: 7bf63f9338e7d5c7614b6e99c3cf7274
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - vcfanno >=0.3.10,<0.4.0a0
+  size: 6148102
+  timestamp: 1794804823639
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/vcfanno-0.3.10-h434876b_0.conda
+  sha256: cfc45e601f7b96b432d1ae19a649e13d1fd1e88ac96174eeccec3fb9c2a0d049
+  md5: fdfbb22c22116ba554190e7f6890fbc6
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - vcfanno >=0.3.10,<0.4.0a0
+  size: 5584914
+  timestamp: 1794804396710

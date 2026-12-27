@@ -1,0 +1,26 @@
+name: crispresso2
+version: 2.3.4
+description: A software pipeline designed to enable rapid and intuitive interpretation
+  of genome editing experiments.
+homepage: https://github.com/pinellolab/CRISPResso2
+license: CC0-1.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - crispresso2==2.3.4
+test:
+  command: CRISPResso --version 2>&1 | sed -n 's/^CRISPResso //p'
+  expected_output: 2.3.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/crispresso2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/crispresso2:2.3.4--py313h93e676e_0

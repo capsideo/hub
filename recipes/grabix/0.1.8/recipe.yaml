@@ -1,0 +1,25 @@
+name: grabix
+version: 0.1.8
+description: A wee tool for random access into BGZF files.
+homepage: https://github.com/arq5x/grabix
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - grabix==0.1.8
+test:
+  command: 'grabix |& sed -n ''s/^version: //p'''
+  expected_output: 0.1.8
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/grabix/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/grabix:0.1.8--h077b44d_12

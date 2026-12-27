@@ -1,0 +1,24 @@
+name: ucsc-liftover
+version: '502'
+description: Move annotations from one assembly to another
+homepage: https://hgdownload.soe.ucsc.edu/admin/exe
+license: Varies; see https://genome.ucsc.edu/license
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ucsc-liftover==502
+test:
+  command: command -v liftOver
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ucsc-liftover/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ucsc-liftover:502--ha7d8dd5_0-amd64

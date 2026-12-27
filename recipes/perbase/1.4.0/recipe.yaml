@@ -1,0 +1,25 @@
+name: perbase
+version: 1.4.0
+description: Per-base metrics on BAM/CRAM files.
+homepage: https://github.com/sstadick/perbase
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - perbase==1.4.0
+test:
+  command: perbase --version |& sed "1!d ; s/perbase //"
+  expected_output: 1.4.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/perbase/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/perbase:1.4.0--h15397dd_0

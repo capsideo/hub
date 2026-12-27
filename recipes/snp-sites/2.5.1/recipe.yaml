@@ -1,0 +1,25 @@
+name: snp-sites
+version: 2.5.1
+description: Finds SNP sites from a multi-FASTA alignment file.
+homepage: https://github.com/sanger-pathogens/snp-sites
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - snp-sites==2.5.1
+test:
+  command: snp-sites -V 2>&1 | sed 's/snp-sites //'
+  expected_output: 2.5.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/snp-sites/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/snp-sites:2.5.1--h577a1d6_7

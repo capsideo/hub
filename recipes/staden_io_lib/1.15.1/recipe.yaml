@@ -1,0 +1,25 @@
+name: staden_io_lib
+version: 1.15.1
+description: Staden io_lib is a library of file reading and writing code e.g. for
+  SAM/BAM/CRAM.
+homepage: https://github.com/jkbonfield/io_lib
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - staden_io_lib==1.15.1
+test:
+  command: 'cram_size 2>&1 | grep ''Usage: cram_size'''
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/staden_io_lib/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/staden_io_lib:1.15.1--hfc9290b_0

@@ -1,0 +1,25 @@
+name: genomad
+version: 1.15.0
+description: Identification of mobile genetic elements.
+homepage: https://portal.nersc.gov/genomad
+license: BSD-4-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - genomad==1.15.0
+test:
+  command: command -v genomad >/dev/null && ( genomad --version 2>&1 | sed 's/^.*geNomad,
+    version //; s/ .*//' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/genomad/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/genomad:1.15.0--py

@@ -1,0 +1,25 @@
+name: wfmash
+version: 0.24.2
+description: A pangenome-scale aligner.
+homepage: https://github.com/waveygang/wfmash
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - wfmash==0.24.2
+test:
+  command: wfmash --version 2>&1 | cut -f 1 -d "-" | cut -f 2 -d "v"
+  expected_output: 0.24.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/wfmash/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/wfmash:0.24.2--hc76708e_1

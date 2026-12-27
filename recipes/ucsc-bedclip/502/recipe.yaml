@@ -1,0 +1,24 @@
+name: ucsc-bedclip
+version: '502'
+description: Remove lines from bed file that refer to off-chromosome locations.
+homepage: https://hgdownload.soe.ucsc.edu/admin/exe
+license: Varies; see https://genome.ucsc.edu/license
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ucsc-bedclip==502
+test:
+  command: command -v bedClip
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ucsc-bedclip/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ucsc-bedclip:502--ha7d8dd5_0-amd64
