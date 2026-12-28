@@ -1,0 +1,26 @@
+name: fastq_utils
+version: 0.25.3
+description: Validation and manipulation of FASTQ files, scRNA-seq barcode pre-processing
+  and UMI quantification.
+homepage: https://github.com/nunofonseca/fastq_utils
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fastq_utils==0.25.3
+test:
+  command: fastq_info -h 2>&1 | head -n 1 | sed 's/^fastq_utils //'
+  expected_output: 0.25.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fastq_utils/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fastq_utils:0.25.3--ha9dfd29_0

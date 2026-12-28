@@ -1,0 +1,25 @@
+name: ltr_harvest_parallel
+version: '1.3'
+description: Perl wrapper for parallel execution of LTR_harvest
+homepage: https://github.com/oushujun/LTR_HARVEST_parallel
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ltr_harvest_parallel==1.3
+test:
+  command: 'LTR_HARVEST_parallel -h 2>&1 | sed -n ''s/Version: v//p'''
+  expected_output: '1.3'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ltr_harvest_parallel/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ltr_harvest_parallel:1.3--hdfd78af_0

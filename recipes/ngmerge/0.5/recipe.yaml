@@ -1,0 +1,25 @@
+name: ngmerge
+version: '0.5'
+description: Merging paired-end reads and removing sequencing adapters.
+homepage: https://github.com/jsh58/NGmerge
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ngmerge==0.5
+test:
+  command: NGmerge --version 2>&1 | sed -n '1s/^NGmerge, version //p'
+  expected_output: '0.5'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ngmerge/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ngmerge:0.5--h89d970f_0

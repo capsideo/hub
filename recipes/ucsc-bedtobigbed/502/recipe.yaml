@@ -1,0 +1,24 @@
+name: ucsc-bedtobigbed
+version: '502'
+description: 'Convert bed file to bigBed. (BigBed version: 4)'
+homepage: https://hgdownload.soe.ucsc.edu/admin/exe
+license: Varies; see https://genome.ucsc.edu/license
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ucsc-bedtobigbed==502
+test:
+  command: command -v bedToBigBed
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ucsc-bedtobigbed/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ucsc-bedtobigbed:502--ha7d8dd5_0-amd64

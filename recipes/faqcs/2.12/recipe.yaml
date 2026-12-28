@@ -1,0 +1,25 @@
+name: faqcs
+version: '2.12'
+description: Quality Control of Next Generation Sequencing Data.
+homepage: https://github.com/LANL-Bioinformatics/FaQCs
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - faqcs==2.12
+test:
+  command: 'FaQCs --version 2>&1 | sed ''s/^.*Version: //'''
+  expected_output: '2.12'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/faqcs/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/faqcs:2.12--r44h077b44d_0

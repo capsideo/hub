@@ -1,0 +1,26 @@
+name: dysgu
+version: 1.10.0
+description: A collection of tools for calling structural variants using short or
+  long reads.
+homepage: https://github.com/kcleal/dysgu
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - dysgu==1.10.0
+test:
+  command: dysgu --version 2>&1 | sed 's/.*version //'
+  expected_output: 1.10.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/dysgu/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/dysgu:1.10.0--py311h39195ad_0

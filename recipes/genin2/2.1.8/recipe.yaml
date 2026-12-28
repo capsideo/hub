@@ -1,0 +1,26 @@
+name: genin2
+version: 2.1.8
+description: Genin2 is a lightining-fast bioinformatic tool to predict genotypes for
+  H5 viruses belonging to the European clade 2.3.4.4b.
+homepage: https://github.com/izsvenezie-virology/genin2
+license: AGPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - genin2==2.1.8
+test:
+  command: genin2 --version | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+'
+  expected_output: 2.1.8
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/genin2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/genin2:2.1.8--pyhdfd78af_1

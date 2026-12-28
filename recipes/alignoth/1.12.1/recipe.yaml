@@ -1,0 +1,25 @@
+name: alignoth
+version: 1.12.1
+description: A tool for creating alignment plots from bam files.
+homepage: https://alignoth.github.io
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - alignoth==1.12.1
+test:
+  command: alignoth --version | sed 's/alignoth //g'
+  expected_output: 1.12.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/alignoth/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/alignoth:1.12.1--h9e2517d_0

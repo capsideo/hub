@@ -1,0 +1,25 @@
+name: clusty
+version: 1.2.2
+description: Clusty is a tool for large-scale data clustering.
+homepage: https://github.com/refresh-bio/clusty
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - clusty==1.2.2
+test:
+  command: clusty --version 2>&1 || true
+  expected_output: 1.2.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/clusty/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/clusty:1.2.2--h9ee0642_0

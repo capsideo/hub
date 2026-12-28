@@ -1,0 +1,24 @@
+name: svync
+version: 0.3.0
+description: A tool to standardize VCF files from structural variant callers
+homepage: https://github.com/nvnieuwk/svync
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - svync==0.3.0
+test:
+  command: command -v svync >/dev/null && ( svync --version | sed 's/svync version
+    //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/svync/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/svync:0.3.0--h9ee0642_0

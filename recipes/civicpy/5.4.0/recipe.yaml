@@ -1,0 +1,25 @@
+name: civicpy
+version: 5.4.0
+description: CIViC variant knowledgebase analysis toolkit.
+homepage: https://civicpy.org
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - civicpy==5.4.0
+test:
+  command: civicpy --version | sed 's/.*version //'
+  expected_output: 5.4.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/civicpy/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/civicpy:5.4.0--pyhdfd78af_1

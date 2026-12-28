@@ -1,0 +1,25 @@
+name: strobealign
+version: 0.20.0
+description: Align short reads using dynamic seed size with strobemers
+homepage: https://github.com/ksahlin/strobealign
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - strobealign==0.20.0
+test:
+  command: strobealign --version | sed '1!d;s/.* //'
+  expected_output: 0.20.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/strobealign/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/strobealign:0.20.0--hab7d0fd_0

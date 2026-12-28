@@ -1,0 +1,43 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/fa-lint-1.2.0-he881be0_0.tar.bz2
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/fa-lint-1.2.0-h8865c2f_0.tar.bz2
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/fa-lint-1.2.0-he881be0_0.tar.bz2
+  sha256: 7c7e3b346599841cf09d44aa511e7ad529e9edb20d1059d5a69d7b7fbca67df7
+  md5: 19f28e57fdcdb2a070e5087e02cb6ca6
+  license: MIT
+  run_exports:
+    weak:
+    - fa-lint >=1.2.0,<2.0a0
+  size: 945475
+  timestamp: 1749806816182
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/fa-lint-1.2.0-h8865c2f_0.tar.bz2
+  sha256: a5a182f32b3b63dbbfd15a0e103dd2fc779c5a8d204fab41ec10b5576985d323
+  md5: 183021288b289719d23a2b7f2dd7122c
+  license: MIT
+  run_exports:
+    weak:
+    - fa-lint >=1.2.0,<2.0a0
+  size: 860436
+  timestamp: 1749806621198

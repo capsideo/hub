@@ -1,0 +1,24 @@
+name: mappy
+version: '2.31'
+description: Minimap2 Python binding.
+homepage: https://github.com/lh3/minimap2
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mappy==2.31
+test:
+  command: python -c "import mappy"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mappy/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mappy:2.31--py313hfeada96_0

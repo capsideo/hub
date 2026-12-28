@@ -1,0 +1,25 @@
+name: vireosnp
+version: 0.5.10
+description: vireoSNP - donor deconvolution for multiplexed scRNA-seq data.
+homepage: https://github.com/huangyh09/vireoSNP
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - vireosnp==0.5.10
+test:
+  command: vireo | sed "1!d ; s/Welcome to vireoSNP v//; s/\!//"
+  expected_output: 0.5.10
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/vireosnp/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/vireosnp:0.5.10--pyh106432d_0

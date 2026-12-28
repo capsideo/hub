@@ -1,0 +1,49 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/strobealign-0.20.0-hab7d0fd_0.conda
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/strobealign-0.20.0-hea25411_0.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/strobealign-0.20.0-hab7d0fd_0.conda
+  sha256: 8119242e63b8079829852a4300e7adc7de3873c5266747aa6143af74d85cbe2e
+  md5: 0ebea090368289647c2e23b4e6980125
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  constrains:
+  - __glibc >=2.17
+  license: MIT
+  run_exports:
+    weak:
+    - strobealign >=0.20.0,<0.21.0a0
+  size: 773575
+  timestamp: 1793974756724
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/strobealign-0.20.0-hea25411_0.conda
+  sha256: 1b57df615053732ba8caff86184cf8781a400a632ee3abf7abb9a7f888959c90
+  md5: 1997a4a6959e4d324cb2fce0541d973a
+  constrains:
+  - __glibc >=2.17
+  license: MIT
+  run_exports:
+    weak:
+    - strobealign >=0.20.0,<0.21.0a0
+  size: 747469
+  timestamp: 1793974528854

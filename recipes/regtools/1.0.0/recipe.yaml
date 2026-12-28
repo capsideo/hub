@@ -1,0 +1,26 @@
+name: regtools
+version: 1.0.0
+description: Tools that integrate DNA-seq and RNA-seq data to help interpret mutations
+  in a regulatory and splicing context.
+homepage: https://github.com/griffithlab/regtools
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - regtools==1.0.0
+test:
+  command: "regtools --version 2>&1 | sed -n 's/Version:\t//p'"
+  expected_output: 1.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/regtools/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/regtools:1.0.0--h077b44d_5

@@ -1,0 +1,25 @@
+name: pcne
+version: 3.3.2
+description: Estimates plasmid copy number from assembled genome.
+homepage: https://github.com/riccabolla/PCNE
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pcne==3.3.2
+test:
+  command: command -v pcne >/dev/null && ( pcne -v | grep 'version' | tail -n 1 |
+    sed 's/.*version //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pcne/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pcne:3.3.2--hdfd78af_0

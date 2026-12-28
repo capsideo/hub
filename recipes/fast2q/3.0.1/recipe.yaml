@@ -1,0 +1,25 @@
+name: fast2q
+version: 3.0.1
+description: A Python3 program that counts sequence occurrences in FASTQ files.
+homepage: https://github.com/afombravo/2FAST2Q
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fast2q==3.0.1
+test:
+  command: '2fast2q -v | sed -n "s/Version: //p"'
+  expected_output: 3.0.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fast2q/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fast2q:3.0.1--pyhdfd78af_0

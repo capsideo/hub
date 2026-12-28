@@ -1,0 +1,24 @@
+name: paraclu
+version: '10'
+description: Paraclu finds clusters in data attached to sequences.
+homepage: https://gitlab.com/mcfrith/paraclu
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - paraclu==10
+test:
+  command: paraclu 2>&1 >/dev/null | grep 'I need a minValue and a fileName'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/paraclu/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/paraclu:10--h077b44d_6

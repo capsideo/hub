@@ -1,0 +1,25 @@
+name: metaspace2020
+version: 2.1.0
+description: Python library for connecting to the METASPACE platform.
+homepage: https://github.com/metaspace2020/metaspace
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - metaspace2020==2.1.0
+test:
+  command: python -c "import metaspace; print(metaspace.__version__)"
+  expected_output: 2.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/metaspace2020/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/metaspace2020:2.1.0--pyh106432d_0

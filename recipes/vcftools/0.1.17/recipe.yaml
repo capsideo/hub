@@ -1,0 +1,25 @@
+name: vcftools
+version: 0.1.17
+description: A set of tools written in Perl and C++ for working with VCF files.
+homepage: https://github.com/vcftools/vcftools
+license: LGPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - vcftools==0.1.17
+test:
+  command: vcftools --version 2>&1 | sed "s/^.*VCFtools (//;s/).*//"
+  expected_output: 0.1.17
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/vcftools/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/vcftools:0.1.17--pl5321h077b44d_0

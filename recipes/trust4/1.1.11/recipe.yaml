@@ -1,0 +1,25 @@
+name: trust4
+version: 1.1.11
+description: TCR and BCR assembly from bulk or single-cell RNA-seq data.
+homepage: https://github.com/liulab-dfci/TRUST4
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - trust4==1.1.11
+test:
+  command: run-trust4 2>&1 | sed '/^TRUST4/!d; s/.*TRUST4 v//; s/ .*//'
+  expected_output: 1.1.11
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/trust4/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/trust4:1.1.11--hba0d0ff_0

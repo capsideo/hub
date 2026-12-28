@@ -1,0 +1,25 @@
+name: strdust
+version: 1.7.1
+description: Tandem repeat genotyper for long reads.
+homepage: https://github.com/wdecoster/STRdust
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - strdust==1.7.1
+test:
+  command: STRdust --version |& sed '1!d ; s/STRdust //'
+  expected_output: 1.7.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/strdust/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/strdust:1.7.1--hf5b9375_0-amd64

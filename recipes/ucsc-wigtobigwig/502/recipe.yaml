@@ -1,0 +1,24 @@
+name: ucsc-wigtobigwig
+version: '502'
+description: Convert ascii format wig file (in fixedStep, variableStep
+homepage: https://hgdownload.soe.ucsc.edu/admin/exe
+license: Varies; see https://genome.ucsc.edu/license
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ucsc-wigtobigwig==502
+test:
+  command: command -v wigToBigWig
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ucsc-wigtobigwig/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ucsc-wigtobigwig:502--ha7d8dd5_0-amd64

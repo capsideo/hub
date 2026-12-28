@@ -1,0 +1,25 @@
+name: fa-lint
+version: 1.2.0
+description: A Fasta linter/validator
+homepage: https://github.com/GallVp/fa-lint
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fa-lint==1.2.0
+test:
+  command: fa-lint --version
+  expected_output: 1.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fa-lint/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fa-lint:1.2.0--he881be0_0

@@ -1,0 +1,26 @@
+name: binette
+version: 1.4.1
+description: A fast and accurate binning refinement tool to constructs high quality
+  MAGs from the output of multiple binning tools.
+homepage: https://github.com/genotoul-bioinfo/Binette
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - binette==1.4.1
+test:
+  command: binette --version | sed 's/Binette //'
+  expected_output: 1.4.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/binette/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/binette:1.4.1--py
