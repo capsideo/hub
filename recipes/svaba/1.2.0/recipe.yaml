@@ -1,0 +1,25 @@
+name: svaba
+version: 1.2.0
+description: Structural variation and indel detection by local assembly
+homepage: https://github.com/walaj/svaba
+license: GPLv3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - svaba==1.2.0
+test:
+  command: svaba --version 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1
+  expected_output: 1.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/svaba/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/svaba:1.2.0--h69ac913_1

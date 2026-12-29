@@ -1,0 +1,26 @@
+name: bam-readcount
+version: 1.0.1
+description: bam-readcount generates metrics at single nucleotide positions.
+homepage: https://github.com/genome/bam-readcount
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bam-readcount==1.0.1
+test:
+  command: 'bam-readcount --version | awk -F''version: '' ''{print $2}'' | awk -F''-''
+    ''{print $1}'''
+  expected_output: 1.0.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bam-readcount/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bam-readcount:1.0.1--h9aeec6d_3

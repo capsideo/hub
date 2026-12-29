@@ -1,0 +1,25 @@
+name: annosine2
+version: 2.0.9
+description: AnnoSINE_v2 - SINE Annotation Tool for Plant and Animal Genomes.
+homepage: https://github.com/liaoherui/AnnoSINE_v2
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - annosine2==2.0.9
+test:
+  command: python -c 'import importlib.metadata as m; print(m.version("annosine2"))'
+  expected_output: 2.0.9
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/annosine2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/annosine2:2.0.9--pyh7e72e81_0

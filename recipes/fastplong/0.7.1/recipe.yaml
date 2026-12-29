@@ -1,0 +1,25 @@
+name: fastplong
+version: 0.7.1
+description: Ultra-fast preprocessing and quality control for long-read sequencing
+  data.
+homepage: https://github.com/OpenGene/fastplong
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fastplong==0.7.1
+test:
+  command: fastplong --version 2>&1 | sed -e "s/fastplong //g"
+  expected_output: 0.7.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fastplong/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot

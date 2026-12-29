@@ -1,0 +1,26 @@
+name: argnorm
+version: 1.1.0
+description: Normalize antibiotic resistance genes (ARGs) abundance tables (e.g.,
+  from metagenomics) by using the ARO ontology (developed by CARD).
+homepage: https://github.com/BigDataBiology/argNorm
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - argnorm==1.1.0
+test:
+  command: argnorm --version
+  expected_output: 1.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/argnorm/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/argnorm:1.1.0--pyhdfd78af_0

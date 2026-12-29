@@ -1,0 +1,25 @@
+name: mtm-align
+version: '20220104'
+description: Align multiple protein structures
+homepage: http://yanglab.nankai.edu.cn/mTM-align/help/
+license: Unknown
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mtm-align==20220104
+test:
+  command: mtm-align -h | sed -n "s/.*Version \([0-9]*\).*/\1/p"
+  expected_output: '20220104'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mtm-align/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mtm-align:20220104--h9948957_3

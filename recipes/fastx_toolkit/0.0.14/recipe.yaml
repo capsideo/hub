@@ -1,0 +1,53 @@
+name: fastx_toolkit
+version: 0.0.14
+description: '''The FASTX-Toolkit is a collection of command line tools for
+
+  Short-Reads FASTA/FASTQ files preprocessing.
+
+
+  Next-Generation sequencing machines usually produce FASTA or FASTQ files,
+
+  containing multiple short-reads sequences (possibly with quality
+
+  information).
+
+
+  The main processing of such FASTA/FASTQ files is mapping (aka aligning) the
+
+  sequences to reference genomes or other databases using specialized
+
+  programs. Example of such mapping programs are: Blat, SHRiMP, LastZ, MAQ
+
+  and many many others
+
+
+  However, it is sometimes more productive to preprocess the FASTA/FASTQ files
+
+  before mapping the sequences to the genome - manipulating the sequences to
+
+  produce better mapping results.
+
+
+  The FASTX-Toolkit tools perform some of these preprocessing tasks.'''
+homepage: https://github.com/agordon/fastx_toolkit
+license: AGPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fastx_toolkit==0.0.14
+test:
+  command: fastx_collapser -h 2>&1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1
+  expected_output: 0.0.14
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fastx_toolkit/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fastx_toolkit:0.0.14--h503566f_13

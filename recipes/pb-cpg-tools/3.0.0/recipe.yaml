@@ -1,0 +1,24 @@
+name: pb-cpg-tools
+version: 3.0.0
+description: Collection of tools for the analysis of CpG data
+homepage: https://github.com/PacificBiosciences/pb-CpG-tools
+license: Pacific Biosciences Software License Agreement
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pb-cpg-tools==3.0.0
+test:
+  command: aligned_bam_to_cpg_scores --version | sed 's/.* //'
+  expected_output: 3.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pb-cpg-tools/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pb-cpg-tools:3.0.0--h9ee0642_0

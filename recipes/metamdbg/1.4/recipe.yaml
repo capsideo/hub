@@ -1,0 +1,25 @@
+name: metamdbg
+version: '1.4'
+description: 'MetaMDBG: a lightweight assembler for long and accurate metagenomics
+  reads.'
+homepage: https://github.com/GaetanBenoitDev/metaMDBG
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - metamdbg==1.4
+test:
+  command: 'metaMDBG | sed -n "s/.*Version: //p"'
+  expected_output: '1.4'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/metamdbg/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/metamdbg:1.4--h3be2455_0

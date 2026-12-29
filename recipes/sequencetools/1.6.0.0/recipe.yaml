@@ -1,0 +1,24 @@
+name: sequencetools
+version: 1.6.0.0
+description: A tool (pileupCaller) for processing ancient DNA sequencing data
+homepage: https://github.com/stschiff/sequenceTools
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - sequencetools==1.6.0.0
+test:
+  command: pileupCaller --version 2>&1
+  expected_output: 1.6.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sequencetools/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sequencetools:1.6.0.0--hebebf5b_0

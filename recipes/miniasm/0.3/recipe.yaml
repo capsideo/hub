@@ -1,0 +1,26 @@
+name: miniasm
+version: '0.3'
+description: Ultrafast de novo assembly for long noisy reads (though having no consensus
+  step).
+homepage: https://github.com/lh3/miniasm
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - miniasm==0.3
+test:
+  command: miniasm -V 2>&1
+  expected_output: '0.3'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/miniasm/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/miniasm:0.3--h577a1d6_5

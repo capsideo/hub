@@ -1,0 +1,25 @@
+name: gfastats
+version: 1.3.11
+description: The swiss army knife for genome assembly
+homepage: https://github.com/vgl-hub/gfastats
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - gfastats==1.3.11
+test:
+  command: gfastats -v | sed '1!d;s/.*v//'
+  expected_output: 1.3.11
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/gfastats/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/gfastats:1.3.11--h077b44d_0

@@ -1,0 +1,25 @@
+name: fqtk
+version: 0.5.0
+description: A toolkit for working with FASTQ files.
+homepage: https://github.com/fulcrumgenomics/fqtk
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fqtk==0.5.0
+test:
+  command: fqtk --version 2>&1 | cut -d " " -f2
+  expected_output: 0.5.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fqtk/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fqtk:0.5.0--hb42e459_0

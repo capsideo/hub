@@ -1,0 +1,24 @@
+name: velocyto.py
+version: 0.17.17
+description: A library for the analysis of RNA velocity.
+homepage: https://github.com/velocyto-team/velocyto.py
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - velocyto.py==0.17.17
+test:
+  command: velocyto --version | sed 's/^.*version //'
+  expected_output: 0.17.17
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/velocyto.py/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/velocyto.py:0.17.17--py36hc1659b7_0

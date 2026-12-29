@@ -1,0 +1,26 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/paraphase-4.1.0-h9ee0642_0.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/paraphase-4.1.0-h9ee0642_0.conda
+  sha256: cd4c119504630df1f5300cd7334cf2dd34d1d0abae7b4920db49047571e93f7f
+  md5: 88abd6e84cb09787608707fafc34fe45
+  license: Pacific Biosciences Software License (https://github.com/PacificBiosciences/paraphase/blob/main/LICENSE.md)
+  run_exports:
+    weak:
+    - paraphase >=4.1.0,<5.0a0
+  size: 3108539
+  timestamp: 1790376015037

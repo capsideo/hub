@@ -1,0 +1,24 @@
+name: samshee
+version: 0.2.14
+description: A schema-agnostic parser and writer for illumina sample sheets v2.
+homepage: https://github.com/lit-regensburg/samshee
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - samshee==0.2.14
+test:
+  command: python -c "import samshee"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/samshee/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/samshee:0.2.14--pyhdfd78af_0

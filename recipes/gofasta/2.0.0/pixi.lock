@@ -1,0 +1,45 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/gofasta-2.0.0-hb192632_0.conda
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/gofasta-2.0.0-h07adaa6_0.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/gofasta-2.0.0-hb192632_0.conda
+  sha256: 56d6b7a01b5af86e083fc7c3bf757fdbfc700e4a22c5c32431946bd14a6cfd8a
+  md5: bfc7eb8ef7f021468c357211f551b536
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  license: MIT
+  run_exports:
+    weak:
+    - gofasta >=2.0.0,<3.0a0
+  size: 2866667
+  timestamp: 1796675942267
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/gofasta-2.0.0-h07adaa6_0.conda
+  sha256: 35ab134bf4e6e552bbdf829d0bdb1c60b6bbf6a00454287a854ed5244b9c78aa
+  md5: b544edf10e190797c5a1c05e1715c07f
+  license: MIT
+  run_exports:
+    weak:
+    - gofasta >=2.0.0,<3.0a0
+  size: 2628200
+  timestamp: 1796675379128

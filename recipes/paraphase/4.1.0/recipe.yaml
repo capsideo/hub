@@ -1,0 +1,24 @@
+name: paraphase
+version: 4.1.0
+description: HiFi-based caller for highly similar paralogous genes
+homepage: https://github.com/PacificBiosciences/paraphase
+license: Pacific Biosciences Software License (https://github.com/PacificBiosciences/paraphase/blob/main/LICENSE.md)
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - paraphase==4.1.0
+test:
+  command: paraphase --version | sed '1!d;s/.* //'
+  expected_output: 4.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/paraphase/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/paraphase:4.1.0--h9ee0642_0

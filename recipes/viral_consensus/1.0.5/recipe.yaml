@@ -1,0 +1,25 @@
+name: viral_consensus
+version: 1.0.5
+description: Fast viral consensus genome reconstruction.
+homepage: https://niema.net/ViralConsensus
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - viral_consensus==1.0.5
+test:
+  command: viral_consensus --version | sed 's/.*v//'
+  expected_output: 1.0.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/viral_consensus/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/viral_consensus:1.0.5--he58c905_1

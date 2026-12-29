@@ -1,0 +1,25 @@
+name: chopper
+version: 0.15.0
+description: A rust command line for filtering and trimming long reads.
+homepage: https://github.com/wdecoster/chopper
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - chopper==0.15.0
+test:
+  command: chopper --version 2>&1 | cut -d ' ' -f 2
+  expected_output: 0.15.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/chopper/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/chopper:0.15.0--h7f49ad2_0

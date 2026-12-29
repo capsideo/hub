@@ -1,0 +1,24 @@
+name: pretextgraph
+version: 0.1.0
+description: Embeds bedgraph data into Pretext contact maps.
+homepage: https://github.com/sanger-tol/PretextGraph
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pretextgraph==0.1.0
+test:
+  command: PretextGraph 2>&1 | sed "/Version/!d; s/.*Version //"
+  expected_output: 0.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pretextgraph/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pretextgraph:0.1.0--hc52dbad_0

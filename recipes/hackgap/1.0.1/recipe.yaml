@@ -1,0 +1,26 @@
+name: hackgap
+version: 1.0.1
+description: hackgap (hash-based counting of k-mers with gaps) provides a fast jit-compiled
+  k-kmer counter which supports gapped k-mers.
+homepage: https://gitlab.com/rahmannlab/hackgap
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hackgap==1.0.1
+test:
+  command: hackgap --version
+  expected_output: 1.0.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hackgap/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hackgap:1.0.1--pyhdfd78af_0

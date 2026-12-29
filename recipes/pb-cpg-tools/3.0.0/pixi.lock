@@ -1,0 +1,26 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/pb-cpg-tools-3.0.0-h9ee0642_0.tar.bz2
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/pb-cpg-tools-3.0.0-h9ee0642_0.tar.bz2
+  sha256: 252233985808c1bad00511600968ae1cf48314a882d2438e739117857f1ef876
+  md5: 9f5913dcd424ab5adac7beac311f1463
+  license: Pacific Biosciences Software License Agreement
+  run_exports:
+    weak:
+    - pb-cpg-tools >=3.0.0,<4.0a0
+  size: 3458547
+  timestamp: 1738153725406

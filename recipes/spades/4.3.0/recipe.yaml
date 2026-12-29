@@ -1,0 +1,26 @@
+name: spades
+version: 4.3.0
+description: SPAdes (St. Petersburg genome assembler) is intended for both standard
+  isolates and single-cell MDA bacteria assemblies.
+homepage: https://github.com/ablab/spades
+license: GPL-2.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - spades==4.3.0
+test:
+  command: spades.py --version 2>&1 | sed -n 's/^.*SPAdes genome assembler v//p'
+  expected_output: 4.3.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/spades/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/spades:4.3.0--hde4eca7_2
