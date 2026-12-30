@@ -1,0 +1,25 @@
+name: genomescope2
+version: 2.1.0
+description: Reference-free profiling of polyploid genomes
+homepage: https://github.com/tbenavi1/genomescope2.0
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - genomescope2==2.1.0
+test:
+  command: command -v genomescope2 >/dev/null && ( genomescope2 -v | sed "s/GenomeScope
+    //" )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/genomescope2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/genomescope2:2.1.0--py313r44hdfd78af_0

@@ -1,0 +1,25 @@
+name: kalign3
+version: 3.4.0
+description: Kalign is a fast and accurate multiple sequence alignment algorithm.
+homepage: https://github.com/TimoLassmann/kalign
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - kalign3==3.4.0
+test:
+  command: kalign -v | sed "s/^.*kalign[[:space:]]*//"
+  expected_output: 3.4.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/kalign3/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/kalign3:3.4.0--h503566f_2

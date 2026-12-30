@@ -1,0 +1,26 @@
+name: alevin-fry
+version: 0.21.1
+description: alevin-fry is a tool for the efficient processing of single-cell data
+  based on RAD files produced by alevin
+homepage: https://github.com/COMBINE-lab/alevin-fry
+license: BSD 3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - alevin-fry==0.21.1
+test:
+  command: alevin-fry --version | sed 's/alevin-fry //'
+  expected_output: 0.21.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/alevin-fry/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/alevin-fry:0.21.1--hd612981_0

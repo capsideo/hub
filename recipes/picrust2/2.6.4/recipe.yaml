@@ -1,0 +1,25 @@
+name: picrust2
+version: 2.6.4
+description: 'PICRUSt: Phylogenetic Investigation of Communities by Reconstruction
+  of Unobserved States'
+homepage: https://github.com/picrust/picrust2
+license: GNU General Public License v3.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - picrust2==2.6.4
+test:
+  command: picrust2_pipeline.py --version | sed 's/PICRUSt2 //'
+  expected_output: 2.6.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/picrust2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/picrust2:2.6.4--pyhdfd78af_0

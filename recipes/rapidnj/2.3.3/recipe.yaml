@@ -1,0 +1,27 @@
+name: rapidnj
+version: 2.3.3
+description: RapidNJ is an algorithmic engineered implementation of canonical neighbour-joining.
+  It uses an efficient search heuristic to speed-up the core computations of the neighbour-joining
+  method that enables RapidNJ to outperform other state-of-the-art neighbour-joining
+  implementations.
+homepage: https://birc.au.dk/software/rapidnj
+license: GPL-2.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - rapidnj==2.3.3
+test:
+  command: rapidnj -h 2>&1 | grep "neighbour-joining"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/rapidnj/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/rapidnj:2.3.3--hd63eeec_0

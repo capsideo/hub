@@ -1,0 +1,26 @@
+name: methall
+version: 0.1.0
+description: Haplotype-resolved methylation over regions, per sample and per family,
+  linked to variants
+homepage: https://gitlab.com/genomedx/annotation/methall
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - methall==0.1.0
+test:
+  command: methall --version
+  expected_output: 0.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/methall/README.html
+  nf_core_modules: '2'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/methall:0.1.0--pyhdfd78af_0-amd64

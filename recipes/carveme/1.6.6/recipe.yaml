@@ -1,0 +1,25 @@
+name: carveme
+version: 1.6.6
+description: 'CarveMe: automated genome-scale metabolic model reconstruction'
+homepage: https://github.com/cdanielmachado/carveme
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - carveme==1.6.6
+test:
+  command: python -c "from importlib.metadata import version; print(version('carveme'))"
+  expected_output: 1.6.6
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/carveme/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/carveme:1.6.6--pyhdfd78af_1

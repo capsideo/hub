@@ -1,0 +1,25 @@
+name: parsnp
+version: 2.1.6
+description: Parsnp is a command-line-tool for efficient microbial core genome alignment
+  and SNP detection.
+homepage: https://github.com/marbl/parsnp
+license: custom; see https://raw.githubusercontent.com/marbl/parsnp/master/LICENSE
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - parsnp==2.1.6
+test:
+  command: command -v parsnp >/dev/null && ( parsnp --version 2>/dev/null | tail -n
+    1 | sed 's/parsnp //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/parsnp/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/parsnp:2.1.6--h3be2455_0

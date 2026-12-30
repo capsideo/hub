@@ -1,0 +1,25 @@
+name: snp-dists
+version: 2.3.1
+description: Convert a FASTA alignment to SNP distance matrix.
+homepage: https://github.com/tseemann/snp-dists
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - snp-dists==2.3.1
+test:
+  command: command -v snp-dists >/dev/null && ( snp-dists -v 2>&1 | sed "s/snp-dists
+    //;" )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/snp-dists/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/snp-dists:2.3.1--he84ed4f_0

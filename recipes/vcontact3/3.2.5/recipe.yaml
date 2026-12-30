@@ -1,0 +1,24 @@
+name: vcontact3
+version: 3.2.5
+description: Viral Contig Automatic Clustering and Taxonomy
+homepage: https://bitbucket.org/MAVERICLab/vcontact3
+license: GPLv3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - vcontact3==3.2.5
+test:
+  command: vcontact3 version
+  expected_output: 3.2.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/vcontact3/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/vcontact3:3.2.5--py

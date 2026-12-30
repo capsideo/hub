@@ -1,0 +1,24 @@
+name: lima
+version: 26.2.1
+description: lima - The PacBio Barcode Demultiplexer
+homepage: https://lima.how
+license: BSD-3-Clause-Clear
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - lima==26.2.1
+test:
+  command: lima --version | head -n1 | sed 's/lima //g' | sed 's/ (.\+//g'
+  expected_output: 26.2.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/lima/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/lima:26.2.1--h9ee0642_0

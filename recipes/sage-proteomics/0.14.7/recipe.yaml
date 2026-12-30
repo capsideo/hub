@@ -1,0 +1,25 @@
+name: sage-proteomics
+version: 0.14.7
+description: Proteomics searching so fast it feels like magic.
+homepage: https://github.com/lazear/sage
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - sage-proteomics==0.14.7
+test:
+  command: command -v sage >/dev/null && ( sage --version |& sed '1!d ; s/sage //'
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sage-proteomics/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sage-proteomics:0.14.7--hc1c3326_2

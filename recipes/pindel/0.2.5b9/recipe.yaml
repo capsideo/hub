@@ -1,0 +1,28 @@
+name: pindel
+version: 0.2.5b9
+description: Pindel can detect breakpoints of large deletions, medium sized insertions,
+  inversions, tandem duplications and other structural variants at single-based resolution
+  from next-gen sequence data
+homepage: http://gmt.genome.wustl.edu/packages/pindel/index.html
+license: GPLv3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pindel==0.2.5b9
+test:
+  command: pindel | grep '^Pindel version' | uniq | sed 's/Pindel version //; s/,
+    [0-9]\+.//'
+  expected_output: 0.2.5b9
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pindel/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pindel:0.2.5b9--h077b44d_12

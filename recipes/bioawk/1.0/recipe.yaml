@@ -1,0 +1,24 @@
+name: bioawk
+version: '1.0'
+description: BWK awk modified for biological data
+homepage: https://github.com/lh3/bioawk
+license: Free software license (https://github.com/lh3/bioawk/blob/master/README.awk#L1)
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bioawk==1.0
+test:
+  command: echo "hw" | bioawk '{print}'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bioawk/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bioawk:1.0--h577a1d6_13

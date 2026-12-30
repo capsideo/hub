@@ -1,0 +1,25 @@
+name: porechop_abi
+version: 0.5.1
+description: Adapter inferrence and removal of Oxford Nanopore reads.
+homepage: https://github.com/bonsai-team/Porechop_ABI
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - porechop_abi==0.5.1
+test:
+  command: porechop_abi --version
+  expected_output: 0.5.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/porechop_abi/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/porechop_abi:0.5.1--py310h275bdba_0

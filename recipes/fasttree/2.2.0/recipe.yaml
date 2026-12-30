@@ -1,0 +1,26 @@
+name: fasttree
+version: 2.2.0
+description: FastTree infers approximately-maximum-likelihood phylogenetic trees from
+  alignments of nucleotide or protein sequences.
+homepage: https://morgannprice.github.io/fasttree
+license: GPL-2.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - fasttree==2.2.0
+test:
+  command: fasttree -help 2>&1 | head -1 | sed 's/^FastTree \([0-9.]*\) .*$/\1/'
+  expected_output: 2.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/fasttree/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/fasttree:2.2.0--h7b50bb2_1
