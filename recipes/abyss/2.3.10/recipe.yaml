@@ -1,0 +1,26 @@
+name: abyss
+version: 2.3.10
+description: Assembly By Short Sequences - a de novo, parallel, paired-end short read
+  sequence assembler.
+homepage: https://github.com/BirolLab/abyss
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - abyss==2.3.10
+test:
+  command: abyss-pe version | grep abyss | cut -d" " -f3
+  expected_output: 2.3.10
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/abyss/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/abyss:2.3.10--h4a2768f_3

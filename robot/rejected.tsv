@@ -7,3 +7,8 @@ metator	1.3.10	2026-12-29	build or test failed on amd64 (https://github.com/caps
 epic2	0.0.54	2026-12-30	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/52726649878)
 est-sfs	2.04	2026-12-30	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/52726649878)
 oncocnv	7.0	2026-12-30	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/52726649878)
+ltr_finder_parallel	1.5	2026-12-31	lock failed (https://github.com/capsideo/hub/actions/runs/52943588364)
+prokka	1.16.15	2026-12-31	lock failed (https://github.com/capsideo/hub/actions/runs/52943588364)
+snippy	5.1.0	2026-12-31	lock failed (https://github.com/capsideo/hub/actions/runs/52943588364)
+emu	3.6.2	2026-12-31	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/52943588364)
+poolsnp	1.1.0	2026-12-31	build or test failed on amd64 (https://github.com/capsideo/hub/actions/runs/52943588364)

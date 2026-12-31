@@ -1,0 +1,25 @@
+name: yak
+version: '0.1'
+description: Yet another k-mer analyzer.
+homepage: https://github.com/lh3/yak
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - yak==0.1
+test:
+  command: yak version
+  expected_output: '0.1'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/yak/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/yak:0.1--h577a1d6_6

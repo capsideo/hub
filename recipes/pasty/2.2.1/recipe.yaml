@@ -1,0 +1,26 @@
+name: pasty
+version: 2.2.1
+description: A tool easily taken advantage of for in silico serogrouping of Pseudomonas
+  aeruginosa isolates
+homepage: https://github.com/rpetit3/pasty
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pasty==2.2.1
+test:
+  command: pasty --version 2>&1 | sed 's/^.*pasty, version //;'
+  expected_output: 2.2.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pasty/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pasty:2.2.1--hdfd78af_0

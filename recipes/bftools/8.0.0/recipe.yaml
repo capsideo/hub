@@ -1,0 +1,25 @@
+name: bftools
+version: 8.0.0
+description: Bio-Formats Command line tools
+homepage: https://docs.openmicroscopy.org/bio-formats/8.0.0/users/comlinetools/index.html
+license: GNU copyleft License
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bftools==8.0.0
+test:
+  command: showinf -version | sed -n '1s/[^ ]* //p'
+  expected_output: 8.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bftools/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bftools:8.0.0--hdfd78af_0

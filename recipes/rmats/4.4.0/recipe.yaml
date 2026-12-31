@@ -1,0 +1,26 @@
+name: rmats
+version: 4.4.0
+description: MATS is a computational tool to detect differential alternative splicing
+  events from RNA-Seq data.
+homepage: http://rnaseq-mats.sourceforge.net
+license: Free for non-commercial use, see LICENSE file
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - rmats==4.4.0
+test:
+  command: rmats.py --version | sed -e "s/v//g"
+  expected_output: 4.4.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/rmats/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/rmats:4.4.0--py312h34de56a_0

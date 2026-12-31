@@ -1,0 +1,24 @@
+name: cadd-scripts
+version: 1.7.3
+description: CADD scripts release for offline scoring
+homepage: https://github.com/kircherlab/CADD-scripts
+license: Restricted. Free for non-commercial users.
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - cadd-scripts==1.7.3
+test:
+  command: cadd.sh -h
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/cadd-scripts/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/cadd-scripts:1.7.3--hdfd78af_0

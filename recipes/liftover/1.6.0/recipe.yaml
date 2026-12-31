@@ -1,0 +1,25 @@
+name: liftover
+version: 1.6.0
+description: A Python package for converting point coordinates between genome assemblies,
+  inspired by pyliftover.
+homepage: https://github.com/jeremymcrae/liftover
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - liftover==1.6.0
+test:
+  command: python -c "import liftover"
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/liftover/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/liftover:1.6.0--py310h03affb9_0

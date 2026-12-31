@@ -1,0 +1,26 @@
+name: ribowaltz
+version: '2.0'
+description: Calculation of optimal P-site offsets, diagnostic analysis and visual
+  inspection of ribosome profiling data.
+homepage: https://github.com/LabTranslationalArchitectomics/riboWaltz
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ribowaltz==2.0
+test:
+  command: Rscript -e "library(riboWaltz); cat(as.character(packageVersion('riboWaltz')))"
+  expected_output: '2.0'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ribowaltz/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ribowaltz:2.0--r44hdfd78af_1

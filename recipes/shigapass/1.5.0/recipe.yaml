@@ -1,0 +1,25 @@
+name: shigapass
+version: 1.5.0
+description: 'ShigaPass: An in silico tool to predict Shigella serotypes'
+homepage: https://github.com/imanyass/ShigaPass/
+license: GPL3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - shigapass==1.5.0
+test:
+  command: ShigaPass.sh -v 2>&1 | sed 's/^.*ShigaPass version //'
+  expected_output: 1.5.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/shigapass/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/shigapass:1.5.0--hdfd78af_0

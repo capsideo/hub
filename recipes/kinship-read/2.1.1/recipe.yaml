@@ -1,0 +1,24 @@
+name: kinship-read
+version: 2.1.1
+description: Relationship Estimation from Ancient DNA version 2 (READv2)
+homepage: https://github.com/GuntherLab/READv2
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - kinship-read==2.1.1
+test:
+  command: command -v kinship-read >/dev/null && ( kinship-read --version | sed 's/v//'
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/kinship-read/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/kinship-read:2.1.1--pyh7cba7a3_0

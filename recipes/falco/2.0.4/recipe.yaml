@@ -1,0 +1,26 @@
+name: falco
+version: 2.0.4
+description: falco is a drop-in C++ implementation of FastQC to assess the quality
+  of sequence reads.
+homepage: https://github.com/smithlabcode/falco
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - falco==2.0.4
+test:
+  command: falco --version | sed '1!d;s/.* //'
+  expected_output: 2.0.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/falco/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/falco:2.0.4--h3be2455_0

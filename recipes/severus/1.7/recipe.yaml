@@ -1,0 +1,25 @@
+name: severus
+version: '1.7'
+description: A tool for somatic structural variant calling using long reads
+homepage: https://github.com/KolmogorovLab/Severus
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - severus==1.7
+test:
+  command: severus --version
+  expected_output: '1.7'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/severus/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/severus:1.7--pyhdfd78af_0

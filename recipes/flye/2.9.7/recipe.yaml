@@ -1,0 +1,26 @@
+name: flye
+version: 2.9.7
+description: A fast and accurate de novo assembler for single molecule sequencing
+  reads using repeat graphs.
+homepage: https://github.com/mikolmogorov/Flye
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - flye==2.9.7
+test:
+  command: flye --version
+  expected_output: 2.9.7
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/flye/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/flye:2.9.7--py311h93bbee8_0

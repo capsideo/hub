@@ -1,0 +1,25 @@
+name: eagle2
+version: 2.4.1
+description: The Eagle software estimates haplotype phase either within a genotyped
+  cohort or using a phased reference panel.
+homepage: https://github.com/poruloh/Eagle
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - eagle2==2.4.1
+test:
+  command: eagle --help | sed -n 's/.*Eagle v\([0-9.]\+\).*/\1/p'
+  expected_output: 2.4.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/eagle2/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/eagle2:2.4.1--h6a68c12_0

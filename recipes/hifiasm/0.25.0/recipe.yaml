@@ -1,0 +1,25 @@
+name: hifiasm
+version: 0.25.0
+description: Haplotype-resolved assembler for accurate Hifi reads.
+homepage: https://github.com/chhylp123/hifiasm
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hifiasm==0.25.0
+test:
+  command: hifiasm --version 2>&1
+  expected_output: 0.25.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hifiasm/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hifiasm:0.25.0--h5ca1c30_0

@@ -1,0 +1,26 @@
+name: virusrecom
+version: 1.4.0
+description: An information-theory-based method for recombination detection of viral
+  lineages.
+homepage: https://github.com/ZhijianZhou01/virusrecom
+license: LGPL-2.1-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - virusrecom==1.4.0
+test:
+  command: 'virusrecom -h 2>&1 | sed -n ''s/.*Version: \([^ ]*\).*/\1/p'''
+  expected_output: 1.4.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/virusrecom/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/virusrecom:1.4.0--pyhdfd78af_0

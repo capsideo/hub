@@ -1,0 +1,26 @@
+name: metabuli
+version: 1.2.0
+description: 'Metabuli: specific and sensitive metagenomic classification via joint
+  analysis of DNA and amino acid.'
+homepage: https://github.com/steineggerlab/Metabuli
+license: GPLv3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - metabuli==1.2.0
+test:
+  command: metabuli 2>&1 | awk '/metabuli Version:/ {print $3}'
+  expected_output: 1.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/metabuli/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/metabuli:1.2.0--pl5321h0bb26bb_0

@@ -1,0 +1,27 @@
+name: rnaquast
+version: 2.3.2
+description: rnaQUAST is a tool for evaluating RNA-Seq assemblies using reference
+  genome and gene database. In addition, rnaQUAST is also capable of estimating gene
+  database coverage by raw reads and de novo quality assessment using third-party
+  software.
+homepage: https://github.com/ablab/rnaquast
+license: GPL-2.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - rnaquast==2.3.2
+test:
+  command: rnaQUAST.py -h | grep -i 'rnaQUAST.py v' | sed -E 's/.*v\.([0-9.]+).*/\1/'
+  expected_output: 2.3.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/rnaquast/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/rnaquast:2.3.2--h9ee0642_0

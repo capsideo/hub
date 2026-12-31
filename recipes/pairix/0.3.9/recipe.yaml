@@ -1,0 +1,25 @@
+name: pairix
+version: 0.3.9
+description: 2D indexing on bgzipped text files of paired genomic coordinates
+homepage: https://github.com/4dn-dcic/pairix
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pairix==0.3.9
+test:
+  command: 'command -v pairix >/dev/null && ( pairix --help 2>&1 | sed -n ''s/^Version:
+    //p'' )'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pairix/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pairix:0.3.9--py311h13f8228_1-amd64
