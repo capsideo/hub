@@ -1,0 +1,25 @@
+name: tsebra
+version: 1.1.2.5
+description: TSEBRA is a combiner tool that selects transcripts from gene predictions
+  based on the support by extrisic evidence in form of introns and start/stop codons.
+homepage: https://github.com/Gaius-Augustus/TSEBRA
+license: Artistic-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - tsebra==1.1.2.5
+test:
+  command: tsebra.py --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/tsebra/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/tsebra:1.1.2.5--pyhca03a8a_0

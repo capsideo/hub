@@ -1,0 +1,26 @@
+name: grimer
+version: 1.1.0
+description: GRIMER performs analysis of microbiome studies and generates a portable
+  and interactive dashboard
+homepage: https://github.com/pirovc/grimer
+license: MIT License
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - grimer==1.1.0
+test:
+  command: grimer --version 2>&1 | tail -1 | sed "s/grimer //"
+  expected_output: 1.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/grimer/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/grimer:1.1.0--pyhdfd78af_0

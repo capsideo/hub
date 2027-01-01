@@ -1,0 +1,25 @@
+name: pychopper
+version: 2.7.10
+description: A tool to identify, orient and rescue full length cDNA reads from nanopore
+  data.
+homepage: https://github.com/epi2me-labs/pychopper
+license: Mozilla Public License 2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pychopper==2.7.10
+test:
+  command: pychopper --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pychopper/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pychopper:2.7.10--pyhdfd78af_0

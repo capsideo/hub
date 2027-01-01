@@ -1,0 +1,27 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/hificnv-1.0.1-h9ee0642_0.tar.bz2
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/hificnv-1.0.1-h9ee0642_0.tar.bz2
+  sha256: cc2c7380b8232f378b634eaec0c18b03159b4057bd8361b3fd4131934c13a65d
+  md5: 7539f8a27667932160422e7f878f3573
+  license: BSD-3-Clause-Clear
+  license_family: BSD
+  run_exports:
+    weak:
+    - hificnv >=1.0.1,<2.0a0
+  size: 2508522
+  timestamp: 1729611010059

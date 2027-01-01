@@ -1,0 +1,25 @@
+name: authentict
+version: 1.0.1
+description: Estimates present-day DNA contamination in ancient DNA single-stranded
+  libraries.
+homepage: https://github.com/StephanePeyregne/AuthentiCT
+license: GPL3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - authentict==1.0.1
+test:
+  command: AuthentiCT --version
+  expected_output: 1.0.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/authentict/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/authentict:1.0.1--py311h9f5acd7_0

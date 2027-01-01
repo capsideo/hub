@@ -1,0 +1,25 @@
+name: geofetch
+version: 0.12.11
+description: Downloads data and metadata from GEO and SRA and creates standard PEPs.
+homepage: https://github.com/pepkit/geofetch
+license: BSD-2-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - geofetch==0.12.11
+test:
+  command: geofetch --version 2>&1 | sed '1!d; s/^geofetch //'
+  expected_output: 0.12.11
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/geofetch/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/geofetch:0.12.11--pyhdfd78af_0

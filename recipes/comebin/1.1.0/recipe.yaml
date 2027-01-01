@@ -1,0 +1,26 @@
+name: comebin
+version: 1.1.0
+description: COMEBin allows effective binning of metagenomic contigs using COntrastive
+  Multi-viEw representation learning
+homepage: https://github.com/ziyewang/COMEBin
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - comebin==1.1.0
+test:
+  command: 'run_comebin.sh -V | sed ''s/COMEBin version: //'''
+  expected_output: 1.1.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/comebin/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/comebin:1.1.0--hdfd78af_2

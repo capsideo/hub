@@ -1,0 +1,25 @@
+name: umicollapse
+version: 1.1.0
+description: Accelerating the deduplication and collapsing process for reads with
+  Unique Molecular Identifiers (UMI).
+homepage: https://github.com/Daniel-Liu-c0deb0t/UMICollapse
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - umicollapse==1.1.0
+test:
+  command: which umicollapse
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/umicollapse/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/umicollapse:1.1.0--hdfd78af_2

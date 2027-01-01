@@ -1,0 +1,25 @@
+name: pybiolib
+version: 1.4.723
+description: BioLib Python Client.
+homepage: https://github.com/biolib
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pybiolib==1.4.723
+test:
+  command: biolib --version 2>&1 | sed 's/.*version //'
+  expected_output: 1.4.723
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pybiolib/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pybiolib:1.4.723--py

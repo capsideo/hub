@@ -1,0 +1,25 @@
+name: panaroo
+version: 1.8.1
+description: panaroo - an updated pipeline for pangenome investigation
+homepage: https://gtonkinhill.github.io/panaroo
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - panaroo==1.8.1
+test:
+  command: panaroo --version 2>&1 | sed 's/^.*panaroo //'
+  expected_output: 1.8.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/panaroo/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/panaroo:1.8.1--pyhdfd78af_0

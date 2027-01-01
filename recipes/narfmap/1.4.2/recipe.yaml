@@ -1,0 +1,24 @@
+name: narfmap
+version: 1.4.2
+description: NARFMAP is a fork of the Dragen mapper/aligner Open Source Software.
+homepage: https://github.com/bioinformaticsorphanage/NARFMAP
+license: GPL-3
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - narfmap==1.4.2
+test:
+  command: echo $(dragen-os --version 2>&1)
+  expected_output: 1.4.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/narfmap/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/narfmap:1.4.2--h5ca1c30_4

@@ -1,0 +1,25 @@
+name: plotsr
+version: 1.2.0
+description: Visualiser for structural annotations between multiple genomes
+homepage: https://github.com/schneebergerlab/plotsr
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - plotsr==1.2.0
+test:
+  command: plotsr --version
+  expected_output: 1.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/plotsr/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/plotsr:1.2.0--pyhcca532d_0

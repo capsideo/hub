@@ -1,0 +1,25 @@
+name: treerecs
+version: '1.2'
+description: correct, rearrange and (re-)root gene trees with regard to a given species
+  tree
+homepage: https://project.inria.fr/treerecs/
+license: AGPL
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - treerecs==1.2
+test:
+  command: treerecs --version | tail -n 1 | cut -d ' ' -f 2
+  expected_output: '1.2'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/treerecs/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/treerecs:1.2--h9f5acd7_3

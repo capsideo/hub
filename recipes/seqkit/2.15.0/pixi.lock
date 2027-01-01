@@ -1,0 +1,47 @@
+version: 7
+platforms:
+- name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
+- name: linux-aarch64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=aarch64
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    - url: https://conda.anaconda.org/bioconda/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/bioconda/linux-64/seqkit-2.15.0-hb192632_0.conda
+      linux-aarch64:
+      - conda: https://conda.anaconda.org/bioconda/linux-aarch64/seqkit-2.15.0-h07adaa6_0.conda
+packages:
+- conda: https://conda.anaconda.org/bioconda/linux-64/seqkit-2.15.0-hb192632_0.conda
+  sha256: 836c99a21f63fa4b91ff646ab7fe0079ef3f0f2e8d87521cb1210fee3faa422d
+  md5: 7fa061a30f89c055698fc64238dcd601
+  depends:
+  - __glibc >=2.17,<3.0.a0
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - seqkit >=2.15.0,<3.0a0
+  size: 7467207
+  timestamp: 1798720192271
+- conda: https://conda.anaconda.org/bioconda/linux-aarch64/seqkit-2.15.0-h07adaa6_0.conda
+  sha256: 61de1049b4bf2c5902fe7064610ac26c2a137afa28f1c0e6d4340a56a1eb16af
+  md5: 5f693dd23791e23de0bb957f3379b394
+  license: MIT
+  license_family: MIT
+  run_exports:
+    weak:
+    - seqkit >=2.15.0,<3.0a0
+  size: 6823300
+  timestamp: 1798719972123

@@ -1,0 +1,25 @@
+name: evigene
+version: 23.7.15
+description: A genome informatics project for Evidence Directed Gene Construction
+  for Eukaryotes
+homepage: http://arthropods.eugenes.org/EvidentialGene/
+license: Don Gilbert, gilbertd At indiana edu, 2018
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - evigene==23.7.15
+test:
+  command: capture_die=$(bash -c "$EVIGENEHOME/scripts/prot/tr2aacds.pl || true" 2>&1)
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/evigene/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/evigene:23.7.15--hdfd78af_1

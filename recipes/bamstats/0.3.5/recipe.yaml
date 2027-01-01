@@ -1,0 +1,24 @@
+name: bamstats
+version: 0.3.5
+description: A command line tool to compute mapping statistics from a BAM file
+homepage: https://github.com/guigolab/bamstats
+license: BSD-3-Clause
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bamstats==0.3.5
+test:
+  command: 'bamstats --version | grep "version: " | sed -e s"/version: //"'
+  expected_output: 0.3.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bamstats/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bamstats:0.3.5--he881be0_0

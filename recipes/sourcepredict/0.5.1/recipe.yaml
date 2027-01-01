@@ -1,0 +1,25 @@
+name: sourcepredict
+version: 0.5.1
+description: Classification and prediction of the origin of metagenomic samples.
+homepage: https://github.com/maxibor/sourcepredict
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - sourcepredict==0.5.1
+test:
+  command: python -c "import sourcepredict; print(sourcepredict.__version__)"
+  expected_output: 0.5.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sourcepredict/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sourcepredict:0.5.1--pyhdfd78af_0

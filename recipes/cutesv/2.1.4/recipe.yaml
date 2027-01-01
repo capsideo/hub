@@ -1,0 +1,26 @@
+name: cutesv
+version: 2.1.4
+description: cuteSV is a long-read based human genomic structural variation detection
+  tool.
+homepage: https://github.com/tjiangHIT/cuteSV
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - cutesv==2.1.4
+test:
+  command: cuteSV --version 2>&1 | sed 's/cuteSV //'
+  expected_output: 2.1.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/cutesv/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/cutesv:2.1.4--pyhdfd78af_1

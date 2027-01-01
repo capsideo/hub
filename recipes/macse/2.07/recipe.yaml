@@ -1,0 +1,26 @@
+name: macse
+version: '2.07'
+description: 'MACSE: Multiple Alignment of Coding SEquences Accounting for Frameshifts
+  and Stop Codons.'
+homepage: https://bioweb.supagro.inra.fr/macse/
+license: CeCILL-2.1
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - macse==2.07
+test:
+  command: macse --version | sed -n 's/.*V\([0-9]*\.[0-9]*\).*/\1/p'
+  expected_output: '2.07'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/macse/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/macse:2.07--hdfd78af_0

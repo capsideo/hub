@@ -1,0 +1,25 @@
+name: compleasm
+version: 0.2.10
+description: 'Compleasm: a faster and more accurate reimplementation of BUSCO'
+homepage: https://github.com/huangnengCSU/compleasm
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - compleasm==0.2.10
+test:
+  command: compleasm --version | sed 's/compleasm //'
+  expected_output: 0.2.10
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/compleasm/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/compleasm:0.2.10--pyhdfd78af_1
