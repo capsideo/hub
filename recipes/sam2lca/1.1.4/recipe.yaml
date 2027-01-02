@@ -1,0 +1,25 @@
+name: sam2lca
+version: 1.1.4
+description: Lowest Common Ancestor on SAM/BAM/CRAM alignment files.
+homepage: https://github.com/maxibor/sam2lca
+license: GPL-3.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - sam2lca==1.1.4
+test:
+  command: sam2lca --version | sed 's/.*version //'
+  expected_output: 1.1.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/sam2lca/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/sam2lca:1.1.4--pyhdfd78af_1

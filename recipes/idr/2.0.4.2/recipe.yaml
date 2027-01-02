@@ -1,0 +1,27 @@
+name: idr
+version: 2.0.4.2
+description: The IDR (Irreproducible Discovery Rate) framework is a uniﬁed approach
+  to measure the reproducibility of ﬁndings identiﬁed from replicate experiments and
+  provide highly stable thresholds based on reproducibility.
+homepage: https://github.com/kundajelab/idr
+license: GPLv2
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - idr==2.0.4.2
+test:
+  command: idr --version |& sed '1!d;s/^.*IDR //'
+  expected_output: 2.0.4.2
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/idr/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/idr:2.0.4.2--py39h031d066_12

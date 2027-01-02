@@ -1,0 +1,25 @@
+name: longstitch
+version: 1.0.5
+description: A genome assembly correction and scaffolding pipeline using long reads.
+homepage: https://github.com/BirolLab/longstitch
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - longstitch==1.0.5
+test:
+  command: longstitch | sed -n 's/LongStitch v//p'
+  expected_output: 1.0.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/longstitch/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/longstitch:1.0.5--hdfd78af_2

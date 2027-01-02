@@ -1,0 +1,25 @@
+name: ngmaster
+version: 2.1.0
+description: In silico multi-antigen sequence typing for N. gonorrhoeae (NG-MAST and
+  NG-STAR).
+homepage: https://github.com/MDU-PHL/ngmaster
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ngmaster==2.1.0
+test:
+  command: PYTHON_GIL=1 ngmaster --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ngmaster/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ngmaster:2.1.0--pyhdfd78af_0

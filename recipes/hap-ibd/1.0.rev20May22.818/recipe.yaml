@@ -1,0 +1,26 @@
+name: hap-ibd
+version: 1.0.rev20May22.818
+description: Hap-ibd Detects identity-by-descent (IBD) segments and homozygosity-by-descent
+  (HBD) segments in phased genotype data.
+homepage: https://github.com/browning-lab/hap-ibd
+license: Apache-2.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - hap-ibd==1.0.rev20May22.818
+test:
+  command: command -v hap-ibd >/dev/null && ( hap-ibd 2>&1 | sed '1!d;s/^.* version
+    //;s/,.*//' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/hap-ibd/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/hap-ibd:1.0.rev20May22.818--hdfd78af_0

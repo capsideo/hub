@@ -1,0 +1,25 @@
+name: shigatyper
+version: 2.0.5
+description: Typing tool for Shigella spp. from WGS Illumina sequencing
+homepage: https://github.com/CFSAN-Biostatistics/shigatyper
+license: Public Domain
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - shigatyper==2.0.5
+test:
+  command: shigatyper --version | sed 's/ShigaTyper //'
+  expected_output: 2.0.5
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/shigatyper/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/shigatyper:2.0.5--pyhdfd78af_0

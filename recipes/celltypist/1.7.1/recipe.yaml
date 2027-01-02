@@ -1,0 +1,25 @@
+name: celltypist
+version: 1.7.1
+description: A tool for semi-automatic cell type annotation.
+homepage: https://github.com/Teichlab/celltypist
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - celltypist==1.7.1
+test:
+  command: python3 -c 'import importlib.metadata; print(importlib.metadata.version("celltypist"))'
+  expected_output: 1.7.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/celltypist/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/celltypist:1.7.1--pyhdfd78af_2

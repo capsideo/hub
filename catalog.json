@@ -1,7 +1,7 @@
 {
   "version": "1.1.0",
-  "total_tools": 690,
-  "total_recipes": 730,
+  "total_tools": 725,
+  "total_recipes": 767,
   "tools": {
     "10x_bamtofastq": {
       "id": "10x_bamtofastq",
@@ -197,6 +197,38 @@
         }
       }
     },
+    "abritamr": {
+      "id": "abritamr",
+      "name": "abritamr",
+      "description": "Idenify bacterial AMR genes and SNPs in genome assemblies",
+      "homepage": "https://github.com/MDU-PHL/abritamr",
+      "license": "GPL-3.0-only",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.3.0": {
+          "version": "1.3.0",
+          "canonical_tag": "abritamr:1.3.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "abritamr --version 2>&1 | sed 's/^.*abritamr \\([0-9.]*\\).*/\\1/'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/abritamr:1.3.0",
+            "apptainer": "docker://ghcr.io/capsideo/abritamr:1.3.0",
+            "nextflow": "ghcr.io/capsideo/abritamr:1.3.0",
+            "snakemake": "docker://ghcr.io/capsideo/abritamr:1.3.0"
+          }
+        }
+      }
+    },
     "abyss": {
       "id": "abyss",
       "name": "abyss",
@@ -293,6 +325,38 @@
         }
       }
     },
+    "agrvate": {
+      "id": "agrvate",
+      "name": "agrvate",
+      "description": "Rapid identification of Staphylococcus aureus agr locus type and agr operon variants.",
+      "homepage": "https://github.com/VishnuRaghuram94/AgrVATE",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.0.2": {
+          "version": "1.0.2",
+          "canonical_tag": "agrvate:1.0.2",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "agrvate --version | sed 's/[^0-9.]//g'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/agrvate:1.0.2",
+            "apptainer": "docker://ghcr.io/capsideo/agrvate:1.0.2",
+            "nextflow": "ghcr.io/capsideo/agrvate:1.0.2",
+            "snakemake": "docker://ghcr.io/capsideo/agrvate:1.0.2"
+          }
+        }
+      }
+    },
     "alevin-fry": {
       "id": "alevin-fry",
       "name": "alevin-fry",
@@ -385,6 +449,37 @@
             "apptainer": "docker://ghcr.io/capsideo/ampcombi:3.0.0",
             "nextflow": "ghcr.io/capsideo/ampcombi:3.0.0",
             "snakemake": "docker://ghcr.io/capsideo/ampcombi:3.0.0"
+          }
+        }
+      }
+    },
+    "amplify": {
+      "id": "amplify",
+      "name": "amplify",
+      "description": "Attentive deep learning model for antimicrobial peptide prediction",
+      "homepage": "https://github.com/BirolLab/AMPlify",
+      "license": "GPL-3.0-or-later",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "2.0.1": {
+          "version": "2.0.1",
+          "canonical_tag": "amplify:2.0.1",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "AMPlify -h",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/amplify:2.0.1",
+            "apptainer": "docker://ghcr.io/capsideo/amplify:2.0.1",
+            "nextflow": "ghcr.io/capsideo/amplify:2.0.1",
+            "snakemake": "docker://ghcr.io/capsideo/amplify:2.0.1"
           }
         }
       }
@@ -626,6 +721,38 @@
             "apptainer": "docker://ghcr.io/capsideo/arcane:2.0.0",
             "nextflow": "ghcr.io/capsideo/arcane:2.0.0",
             "snakemake": "docker://ghcr.io/capsideo/arcane:2.0.0"
+          }
+        }
+      }
+    },
+    "arcas-hla": {
+      "id": "arcas-hla",
+      "name": "arcas-hla",
+      "description": "high-resolution HLA typing from RNA seq",
+      "homepage": "https://github.com/RabadanLab/arcasHLA",
+      "license": "GPL-3.0-only",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.6.0": {
+          "version": "0.6.0",
+          "canonical_tag": "arcas-hla:0.6.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "arcasHLA --help",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/arcas-hla:0.6.0",
+            "apptainer": "docker://ghcr.io/capsideo/arcas-hla:0.6.0",
+            "nextflow": "ghcr.io/capsideo/arcas-hla:0.6.0",
+            "snakemake": "docker://ghcr.io/capsideo/arcas-hla:0.6.0"
           }
         }
       }
@@ -1075,6 +1202,38 @@
         }
       }
     },
+    "bamaligncleaner": {
+      "id": "bamaligncleaner",
+      "name": "bamaligncleaner",
+      "description": "Removes unaligned references in BAM alignment file.",
+      "homepage": "https://github.com/maxibor/bamAlignCleaner",
+      "license": "GPL-3.0-or-later",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.4": {
+          "version": "0.4",
+          "canonical_tag": "bamaligncleaner:0.4",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "bamAlignCleaner --version | sed 's/.*version //'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/bamaligncleaner:0.4",
+            "apptainer": "docker://ghcr.io/capsideo/bamaligncleaner:0.4",
+            "nextflow": "ghcr.io/capsideo/bamaligncleaner:0.4",
+            "snakemake": "docker://ghcr.io/capsideo/bamaligncleaner:0.4"
+          }
+        }
+      }
+    },
     "bamstats": {
       "id": "bamstats",
       "name": "bamstats",
@@ -1433,6 +1592,38 @@
             "apptainer": "docker://ghcr.io/capsideo/bftools:8.0.0",
             "nextflow": "ghcr.io/capsideo/bftools:8.0.0",
             "snakemake": "docker://ghcr.io/capsideo/bftools:8.0.0"
+          }
+        }
+      }
+    },
+    "bigscape": {
+      "id": "bigscape",
+      "name": "bigscape",
+      "description": "Biosynthetic Genes Similarity Clustering and Prospecting Engine.",
+      "homepage": "https://github.com/medema-group/BiG-SCAPE",
+      "license": "AGPL-3.0-or-later",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "2.0.3": {
+          "version": "2.0.3",
+          "canonical_tag": "bigscape:2.0.3",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "bigscape --version | sed 's/BiG-SCAPE //'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/bigscape:2.0.3",
+            "apptainer": "docker://ghcr.io/capsideo/bigscape:2.0.3",
+            "nextflow": "ghcr.io/capsideo/bigscape:2.0.3",
+            "snakemake": "docker://ghcr.io/capsideo/bigscape:2.0.3"
           }
         }
       }
@@ -2516,6 +2707,38 @@
             "apptainer": "docker://ghcr.io/capsideo/cellsnp-lite:1.2.3",
             "nextflow": "ghcr.io/capsideo/cellsnp-lite:1.2.3",
             "snakemake": "docker://ghcr.io/capsideo/cellsnp-lite:1.2.3"
+          }
+        }
+      }
+    },
+    "celltypist": {
+      "id": "celltypist",
+      "name": "celltypist",
+      "description": "A tool for semi-automatic cell type annotation.",
+      "homepage": "https://github.com/Teichlab/celltypist",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.7.1": {
+          "version": "1.7.1",
+          "canonical_tag": "celltypist:1.7.1",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "python3 -c 'import importlib.metadata; print(importlib.metadata.version(\"celltypist\"))'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/celltypist:1.7.1",
+            "apptainer": "docker://ghcr.io/capsideo/celltypist:1.7.1",
+            "nextflow": "ghcr.io/capsideo/celltypist:1.7.1",
+            "snakemake": "docker://ghcr.io/capsideo/celltypist:1.7.1"
           }
         }
       }
@@ -4147,6 +4370,37 @@
             "apptainer": "docker://ghcr.io/capsideo/deacon:0.20.0",
             "nextflow": "ghcr.io/capsideo/deacon:0.20.0",
             "snakemake": "docker://ghcr.io/capsideo/deacon:0.20.0"
+          }
+        }
+      }
+    },
+    "debreak": {
+      "id": "debreak",
+      "name": "debreak",
+      "description": "DeBreak, Deciphering the exact breakpoints of structural variations using long sequencing reads",
+      "homepage": "https://github.com/ChongLab/DeBreak",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.3": {
+          "version": "1.3",
+          "canonical_tag": "debreak:1.3",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "debreak -h",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/debreak:1.3",
+            "apptainer": "docker://ghcr.io/capsideo/debreak:1.3",
+            "nextflow": "ghcr.io/capsideo/debreak:1.3",
+            "snakemake": "docker://ghcr.io/capsideo/debreak:1.3"
           }
         }
       }
@@ -5856,6 +6110,38 @@
         }
       }
     },
+    "ffq": {
+      "id": "ffq",
+      "name": "ffq",
+      "description": "A command line tool that makes it easier to find sequencing data from the SRA / GEO / ENA.",
+      "homepage": "https://github.com/pachterlab/ffq",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.3.1": {
+          "version": "0.3.1",
+          "canonical_tag": "ffq:0.3.1",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "ffq --help 2>&1 | sed 's/^.*ffq //; s/: A command.*$//'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/ffq:0.3.1",
+            "apptainer": "docker://ghcr.io/capsideo/ffq:0.3.1",
+            "nextflow": "ghcr.io/capsideo/ffq:0.3.1",
+            "snakemake": "docker://ghcr.io/capsideo/ffq:0.3.1"
+          }
+        }
+      }
+    },
     "fg-mako": {
       "id": "fg-mako",
       "name": "fg-mako",
@@ -6362,6 +6648,37 @@
             "apptainer": "docker://ghcr.io/capsideo/freyja:2.0.8",
             "nextflow": "ghcr.io/capsideo/freyja:2.0.8",
             "snakemake": "docker://ghcr.io/capsideo/freyja:2.0.8"
+          }
+        }
+      }
+    },
+    "fusion-inspector": {
+      "id": "fusion-inspector",
+      "name": "fusion-inspector",
+      "description": "In silico Validation of Fusion Transcript Predictions.",
+      "homepage": "https://github.com/FusionInspector/FusionInspector",
+      "license": "BSD-3-Clause",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "2.11.5": {
+          "version": "2.11.5",
+          "canonical_tag": "fusion-inspector:2.11.5",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "FusionInspector --version |& sed -n 's/.*version: //p'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/fusion-inspector:2.11.5",
+            "apptainer": "docker://ghcr.io/capsideo/fusion-inspector:2.11.5",
+            "nextflow": "ghcr.io/capsideo/fusion-inspector:2.11.5",
+            "snakemake": "docker://ghcr.io/capsideo/fusion-inspector:2.11.5"
           }
         }
       }
@@ -7623,6 +7940,37 @@
         }
       }
     },
+    "goat": {
+      "id": "goat",
+      "name": "goat",
+      "description": "Query metadata for any taxon across the tree of life.",
+      "homepage": "https://github.com/genomehubs/goat-cli",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.2.5": {
+          "version": "0.2.5",
+          "canonical_tag": "goat:0.2.5",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "goat-cli --version | cut -d' ' -f2",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/goat:0.2.5",
+            "apptainer": "docker://ghcr.io/capsideo/goat:0.2.5",
+            "nextflow": "ghcr.io/capsideo/goat:0.2.5",
+            "snakemake": "docker://ghcr.io/capsideo/goat:0.2.5"
+          }
+        }
+      }
+    },
     "gofasta": {
       "id": "gofasta",
       "name": "gofasta",
@@ -7828,6 +8176,37 @@
             "apptainer": "docker://ghcr.io/capsideo/graphtyper:2.7.7",
             "nextflow": "ghcr.io/capsideo/graphtyper:2.7.7",
             "snakemake": "docker://ghcr.io/capsideo/graphtyper:2.7.7"
+          }
+        }
+      }
+    },
+    "grep": {
+      "id": "grep",
+      "name": "grep",
+      "description": "Grep searches one or more input files for lines containing a match to a specified pattern",
+      "homepage": "https://www.gnu.org/software/grep/",
+      "license": "GPL",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "3.4": {
+          "version": "3.4",
+          "canonical_tag": "grep:3.4",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "grep --version",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/grep:3.4",
+            "apptainer": "docker://ghcr.io/capsideo/grep:3.4",
+            "nextflow": "ghcr.io/capsideo/grep:3.4",
+            "snakemake": "docker://ghcr.io/capsideo/grep:3.4"
           }
         }
       }
@@ -8215,6 +8594,38 @@
         }
       }
     },
+    "hap-ibd": {
+      "id": "hap-ibd",
+      "name": "hap-ibd",
+      "description": "Hap-ibd Detects identity-by-descent (IBD) segments and homozygosity-by-descent (HBD) segments in phased genotype data.",
+      "homepage": "https://github.com/browning-lab/hap-ibd",
+      "license": "Apache-2.0",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.0.rev20May22.818": {
+          "version": "1.0.rev20May22.818",
+          "canonical_tag": "hap-ibd:1.0.rev20May22.818",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "command -v hap-ibd >/dev/null && ( hap-ibd 2>&1 | sed '1!d;s/^.* version //;s/,.*//' )",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/hap-ibd:1.0.rev20May22.818",
+            "apptainer": "docker://ghcr.io/capsideo/hap-ibd:1.0.rev20May22.818",
+            "nextflow": "ghcr.io/capsideo/hap-ibd:1.0.rev20May22.818",
+            "snakemake": "docker://ghcr.io/capsideo/hap-ibd:1.0.rev20May22.818"
+          }
+        }
+      }
+    },
     "hap.py": {
       "id": "hap.py",
       "name": "hap.py",
@@ -8274,6 +8685,38 @@
             "apptainer": "docker://ghcr.io/capsideo/haplocheck:1.3.3",
             "nextflow": "ghcr.io/capsideo/haplocheck:1.3.3",
             "snakemake": "docker://ghcr.io/capsideo/haplocheck:1.3.3"
+          }
+        }
+      }
+    },
+    "haplogrep": {
+      "id": "haplogrep",
+      "name": "haplogrep",
+      "description": "A tool for mtDNA haplogroup classification.",
+      "homepage": "https://haplogrep.i-med.ac.at",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "2.4.0": {
+          "version": "2.4.0",
+          "canonical_tag": "haplogrep:2.4.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "haplogrep --version 2>&1 | sed '2!d;s/.*v//'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/haplogrep:2.4.0",
+            "apptainer": "docker://ghcr.io/capsideo/haplogrep:2.4.0",
+            "nextflow": "ghcr.io/capsideo/haplogrep:2.4.0",
+            "snakemake": "docker://ghcr.io/capsideo/haplogrep:2.4.0"
           }
         }
       }
@@ -8944,6 +9387,37 @@
         }
       }
     },
+    "hpsuissero": {
+      "id": "hpsuissero",
+      "name": "hpsuissero",
+      "description": "Rapid Haemophilus parasuis serotyping pipeline for Nanopore Data",
+      "homepage": "https://github.com/jimmyliu1326/HpsuisSero",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.0.1": {
+          "version": "1.0.1",
+          "canonical_tag": "hpsuissero:1.0.1",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "HpsuisSero.sh",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/hpsuissero:1.0.1",
+            "apptainer": "docker://ghcr.io/capsideo/hpsuissero:1.0.1",
+            "nextflow": "ghcr.io/capsideo/hpsuissero:1.0.1",
+            "snakemake": "docker://ghcr.io/capsideo/hpsuissero:1.0.1"
+          }
+        }
+      }
+    },
     "hts-nim-tools": {
       "id": "hts-nim-tools",
       "name": "hts-nim-tools",
@@ -9162,6 +9636,38 @@
             "apptainer": "docker://ghcr.io/capsideo/icount-mini:4.0.2",
             "nextflow": "ghcr.io/capsideo/icount-mini:4.0.2",
             "snakemake": "docker://ghcr.io/capsideo/icount-mini:4.0.2"
+          }
+        }
+      }
+    },
+    "idr": {
+      "id": "idr",
+      "name": "idr",
+      "description": "The IDR (Irreproducible Discovery Rate) framework is a uni\ufb01ed approach to measure the reproducibility of \ufb01ndings identi\ufb01ed from replicate experiments and provide highly stable thresholds based on reproducibility.",
+      "homepage": "https://github.com/kundajelab/idr",
+      "license": "GPLv2",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "2.0.4.2": {
+          "version": "2.0.4.2",
+          "canonical_tag": "idr:2.0.4.2",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "idr --version |& sed '1!d;s/^.*IDR //'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/idr:2.0.4.2",
+            "apptainer": "docker://ghcr.io/capsideo/idr:2.0.4.2",
+            "nextflow": "ghcr.io/capsideo/idr:2.0.4.2",
+            "snakemake": "docker://ghcr.io/capsideo/idr:2.0.4.2"
           }
         }
       }
@@ -9437,6 +9943,37 @@
         }
       }
     },
+    "interproscan": {
+      "id": "interproscan",
+      "name": "interproscan",
+      "description": "InterPro integrates together predictive information about proteins function from a number of partner resources",
+      "homepage": "https://github.com/ebi-pf-team/interproscan",
+      "license": "GPLv3",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "5.59_91.0": {
+          "version": "5.59_91.0",
+          "canonical_tag": "interproscan:5.59_91.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "command -v interproscan.sh >/dev/null && ( interproscan.sh --version | sed \"1!d; s/.*version //\" )",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/interproscan:5.59_91.0",
+            "apptainer": "docker://ghcr.io/capsideo/interproscan:5.59_91.0",
+            "nextflow": "ghcr.io/capsideo/interproscan:5.59_91.0",
+            "snakemake": "docker://ghcr.io/capsideo/interproscan:5.59_91.0"
+          }
+        }
+      }
+    },
     "iphop": {
       "id": "iphop",
       "name": "iphop",
@@ -9500,6 +10037,38 @@
         }
       }
     },
+    "irescue": {
+      "id": "irescue",
+      "name": "irescue",
+      "description": "Uncertainty-aware quantification of transposable elements expression in scRNA-seq.",
+      "homepage": "https://github.com/bodegalab/irescue",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.2.0": {
+          "version": "1.2.0",
+          "canonical_tag": "irescue:1.2.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "irescue --version 2>&1 | sed '1!d ; s/IRescue //'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/irescue:1.2.0",
+            "apptainer": "docker://ghcr.io/capsideo/irescue:1.2.0",
+            "nextflow": "ghcr.io/capsideo/irescue:1.2.0",
+            "snakemake": "docker://ghcr.io/capsideo/irescue:1.2.0"
+          }
+        }
+      }
+    },
     "isescan": {
       "id": "isescan",
       "name": "isescan",
@@ -9527,6 +10096,37 @@
             "apptainer": "docker://ghcr.io/capsideo/isescan:1.7.3",
             "nextflow": "ghcr.io/capsideo/isescan:1.7.3",
             "snakemake": "docker://ghcr.io/capsideo/isescan:1.7.3"
+          }
+        }
+      }
+    },
+    "isoquant": {
+      "id": "isoquant",
+      "name": "isoquant",
+      "description": "IsoQuant is a tool for reference-based analysis of long RNA reads, such as gene/transcript quantification and discovery.",
+      "homepage": "https://github.com/ablab/IsoQuant",
+      "license": "GPL-2.0-or-later",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "4.2.0": {
+          "version": "4.2.0",
+          "canonical_tag": "isoquant:4.2.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "NUMBA_CACHE_DIR=$PWD/.numba_cache isoquant --version | sed 's/IsoQuant //'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/isoquant:4.2.0",
+            "apptainer": "docker://ghcr.io/capsideo/isoquant:4.2.0",
+            "nextflow": "ghcr.io/capsideo/isoquant:4.2.0",
+            "snakemake": "docker://ghcr.io/capsideo/isoquant:4.2.0"
           }
         }
       }
@@ -10439,6 +11039,38 @@
         }
       }
     },
+    "liftoff": {
+      "id": "liftoff",
+      "name": "liftoff",
+      "description": "An accurate GFF3/GTF lift over pipeline",
+      "homepage": "https://github.com/agshumate/Liftoff",
+      "license": "GPL-3.0-only",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.6.3": {
+          "version": "1.6.3",
+          "canonical_tag": "liftoff:1.6.3",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "liftoff --version | sed \"s/v//\"",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/liftoff:1.6.3",
+            "apptainer": "docker://ghcr.io/capsideo/liftoff:1.6.3",
+            "nextflow": "ghcr.io/capsideo/liftoff:1.6.3",
+            "snakemake": "docker://ghcr.io/capsideo/liftoff:1.6.3"
+          }
+        }
+      }
+    },
     "liftover": {
       "id": "liftover",
       "name": "liftover",
@@ -10626,6 +11258,38 @@
             "apptainer": "docker://ghcr.io/capsideo/longphase:2.1.1",
             "nextflow": "ghcr.io/capsideo/longphase:2.1.1",
             "snakemake": "docker://ghcr.io/capsideo/longphase:2.1.1"
+          }
+        }
+      }
+    },
+    "longstitch": {
+      "id": "longstitch",
+      "name": "longstitch",
+      "description": "A genome assembly correction and scaffolding pipeline using long reads.",
+      "homepage": "https://github.com/BirolLab/longstitch",
+      "license": "GPL-3.0-or-later",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.0.5": {
+          "version": "1.0.5",
+          "canonical_tag": "longstitch:1.0.5",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "longstitch | sed -n 's/LongStitch v//p'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/longstitch:1.0.5",
+            "apptainer": "docker://ghcr.io/capsideo/longstitch:1.0.5",
+            "nextflow": "ghcr.io/capsideo/longstitch:1.0.5",
+            "snakemake": "docker://ghcr.io/capsideo/longstitch:1.0.5"
           }
         }
       }
@@ -11283,6 +11947,38 @@
             "apptainer": "docker://ghcr.io/capsideo/mbuffer:20160228",
             "nextflow": "ghcr.io/capsideo/mbuffer:20160228",
             "snakemake": "docker://ghcr.io/capsideo/mbuffer:20160228"
+          }
+        }
+      }
+    },
+    "mcroni": {
+      "id": "mcroni",
+      "name": "mcroni",
+      "description": "mcr-1 analysis",
+      "homepage": "https://github.com/liampshaw/mcroni",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.0.4": {
+          "version": "1.0.4",
+          "canonical_tag": "mcroni:1.0.4",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "mcroni --help",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/mcroni:1.0.4",
+            "apptainer": "docker://ghcr.io/capsideo/mcroni:1.0.4",
+            "nextflow": "ghcr.io/capsideo/mcroni:1.0.4",
+            "snakemake": "docker://ghcr.io/capsideo/mcroni:1.0.4"
           }
         }
       }
@@ -12593,6 +13289,37 @@
         }
       }
     },
+    "misopy": {
+      "id": "misopy",
+      "name": "misopy",
+      "description": "Mixture of Isoforms model (MISO) for isoform quantitation using RNA-Seq",
+      "homepage": "http://genes.mit.edu/burgelab/miso/",
+      "license": "GPL2",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.5.4": {
+          "version": "0.5.4",
+          "canonical_tag": "misopy:0.5.4",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "python -c \"import pkg_resources; print(pkg_resources.get_distribution('misopy').version)\"",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/misopy:0.5.4",
+            "apptainer": "docker://ghcr.io/capsideo/misopy:0.5.4",
+            "nextflow": "ghcr.io/capsideo/misopy:0.5.4",
+            "snakemake": "docker://ghcr.io/capsideo/misopy:0.5.4"
+          }
+        }
+      }
+    },
     "mitorsaw": {
       "id": "mitorsaw",
       "name": "mitorsaw",
@@ -13449,6 +14176,38 @@
             "apptainer": "docker://ghcr.io/capsideo/nextclade:3.31.0",
             "nextflow": "ghcr.io/capsideo/nextclade:3.31.0",
             "snakemake": "docker://ghcr.io/capsideo/nextclade:3.31.0"
+          }
+        }
+      }
+    },
+    "ngmaster": {
+      "id": "ngmaster",
+      "name": "ngmaster",
+      "description": "In silico multi-antigen sequence typing for N. gonorrhoeae (NG-MAST and NG-STAR).",
+      "homepage": "https://github.com/MDU-PHL/ngmaster",
+      "license": "GPL-3.0-only",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "2.1.0": {
+          "version": "2.1.0",
+          "canonical_tag": "ngmaster:2.1.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "PYTHON_GIL=1 ngmaster --help",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/ngmaster:2.1.0",
+            "apptainer": "docker://ghcr.io/capsideo/ngmaster:2.1.0",
+            "nextflow": "ghcr.io/capsideo/ngmaster:2.1.0",
+            "snakemake": "docker://ghcr.io/capsideo/ngmaster:2.1.0"
           }
         }
       }
@@ -14376,6 +15135,37 @@
         }
       }
     },
+    "pbbam": {
+      "id": "pbbam",
+      "name": "pbbam",
+      "description": "PacBio BAM C++ library",
+      "homepage": "https://github.com/PacificBiosciences/pbbam",
+      "license": "BSD-3-Clause-Clear",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "2.4.0": {
+          "version": "2.4.0",
+          "canonical_tag": "pbbam:2.4.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "command -v pbmerge >/dev/null && ( pbmerge --version | head -n1 | sed 's/pbmerge //' | sed -E 's/ .+//' )",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/pbbam:2.4.0",
+            "apptainer": "docker://ghcr.io/capsideo/pbbam:2.4.0",
+            "nextflow": "ghcr.io/capsideo/pbbam:2.4.0",
+            "snakemake": "docker://ghcr.io/capsideo/pbbam:2.4.0"
+          }
+        }
+      }
+    },
     "pbjasmine": {
       "id": "pbjasmine",
       "name": "pbjasmine",
@@ -14403,6 +15193,69 @@
             "apptainer": "docker://ghcr.io/capsideo/pbjasmine:26.1.3",
             "nextflow": "ghcr.io/capsideo/pbjasmine:26.1.3",
             "snakemake": "docker://ghcr.io/capsideo/pbjasmine:26.1.3"
+          }
+        }
+      }
+    },
+    "pbmarkdup": {
+      "id": "pbmarkdup",
+      "name": "pbmarkdup",
+      "description": "pbmarkdup - Mark duplicate reads from PacBio sequencing of an amplified library",
+      "homepage": "https://github.com/PacificBiosciences/pbbioconda",
+      "license": "BSD-3-Clause-Clear",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.2.0": {
+          "version": "1.2.0",
+          "canonical_tag": "pbmarkdup:1.2.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "pbmarkdup --version | cut -d' ' -f2",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/pbmarkdup:1.2.0",
+            "apptainer": "docker://ghcr.io/capsideo/pbmarkdup:1.2.0",
+            "nextflow": "ghcr.io/capsideo/pbmarkdup:1.2.0",
+            "snakemake": "docker://ghcr.io/capsideo/pbmarkdup:1.2.0"
+          }
+        }
+      }
+    },
+    "pbptyper": {
+      "id": "pbptyper",
+      "name": "pbptyper",
+      "description": "In silico Penicillin Binding Protein (PBP) typer for Streptococcus pneumoniae assemblies",
+      "homepage": "https://github.com/rpetit3/pbptyper",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "2.0.0": {
+          "version": "2.0.0",
+          "canonical_tag": "pbptyper:2.0.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "pbptyper --version 2>&1 | sed 's/^.*pbptyper, version //;'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/pbptyper:2.0.0",
+            "apptainer": "docker://ghcr.io/capsideo/pbptyper:2.0.0",
+            "nextflow": "ghcr.io/capsideo/pbptyper:2.0.0",
+            "snakemake": "docker://ghcr.io/capsideo/pbptyper:2.0.0"
           }
         }
       }
@@ -14964,6 +15817,37 @@
         }
       }
     },
+    "platypus-variant": {
+      "id": "platypus-variant",
+      "name": "platypus-variant",
+      "description": "A Haplotype-Based Variant Caller For Next Generation Sequence Data",
+      "homepage": "http://www.well.ox.ac.uk/platypus",
+      "license": "GPLv3",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.8.1.2": {
+          "version": "0.8.1.2",
+          "canonical_tag": "platypus-variant:0.8.1.2",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "platypus callVariants -h",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/platypus-variant:0.8.1.2",
+            "apptainer": "docker://ghcr.io/capsideo/platypus-variant:0.8.1.2",
+            "nextflow": "ghcr.io/capsideo/platypus-variant:0.8.1.2",
+            "snakemake": "docker://ghcr.io/capsideo/platypus-variant:0.8.1.2"
+          }
+        }
+      }
+    },
     "plink": {
       "id": "plink",
       "name": "plink",
@@ -15105,6 +15989,38 @@
             "apptainer": "docker://ghcr.io/capsideo/pmdshodh:0.5.0",
             "nextflow": "ghcr.io/capsideo/pmdshodh:0.5.0",
             "snakemake": "docker://ghcr.io/capsideo/pmdshodh:0.5.0"
+          }
+        }
+      }
+    },
+    "pmdtools": {
+      "id": "pmdtools",
+      "name": "pmdtools",
+      "description": "Compute postmortem damage patterns and decontaminate ancient genomes",
+      "homepage": "https://github.com/pontussk/PMDtools",
+      "license": "GPL-3.0",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.60": {
+          "version": "0.60",
+          "canonical_tag": "pmdtools:0.60",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "command -v pmdtools >/dev/null && ( pmdtools --version | sed 's/.*v//' )",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/pmdtools:0.60",
+            "apptainer": "docker://ghcr.io/capsideo/pmdtools:0.60",
+            "nextflow": "ghcr.io/capsideo/pmdtools:0.60",
+            "snakemake": "docker://ghcr.io/capsideo/pmdtools:0.60"
           }
         }
       }
@@ -15747,6 +16663,38 @@
         }
       }
     },
+    "py_fasta_validator": {
+      "id": "py_fasta_validator",
+      "name": "py_fasta_validator",
+      "description": "Simply and quickly validate a fasta file. Invalid files return non-zero exit codes",
+      "homepage": "https://github.com/linsalrob/py_fasta_validator",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.6": {
+          "version": "0.6",
+          "canonical_tag": "py_fasta_validator:0.6",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "py_fasta_validator --version | cut -d\" \" -f3",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/py_fasta_validator:0.6",
+            "apptainer": "docker://ghcr.io/capsideo/py_fasta_validator:0.6",
+            "nextflow": "ghcr.io/capsideo/py_fasta_validator:0.6",
+            "snakemake": "docker://ghcr.io/capsideo/py_fasta_validator:0.6"
+          }
+        }
+      }
+    },
     "pybedtools": {
       "id": "pybedtools",
       "name": "pybedtools",
@@ -15998,6 +16946,23 @@
             "apptainer": "docker://ghcr.io/capsideo/pypolca:0.5.0",
             "nextflow": "ghcr.io/capsideo/pypolca:0.5.0",
             "snakemake": "docker://ghcr.io/capsideo/pypolca:0.5.0"
+          }
+        },
+        "0.5.1": {
+          "version": "0.5.1",
+          "canonical_tag": "pypolca:0.5.1",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "command -v pypolca >/dev/null && ( pypolca --version | sed 's/^pypolca, version //' )",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/pypolca:0.5.1",
+            "apptainer": "docker://ghcr.io/capsideo/pypolca:0.5.1",
+            "nextflow": "ghcr.io/capsideo/pypolca:0.5.1",
+            "snakemake": "docker://ghcr.io/capsideo/pypolca:0.5.1"
           }
         }
       }
@@ -16704,6 +17669,38 @@
         }
       }
     },
+    "ribodetector": {
+      "id": "ribodetector",
+      "name": "ribodetector",
+      "description": "Accurate and rapid RiboRNA sequences Detector based on deep learning",
+      "homepage": "https://github.com/hzi-bifo/RiboDetector",
+      "license": "GPL-3.0-or-later",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "0.3.3": {
+          "version": "0.3.3",
+          "canonical_tag": "ribodetector:0.3.3",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "ribodetector --version | sed \"s/ribodetector //\"",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/ribodetector:0.3.3",
+            "apptainer": "docker://ghcr.io/capsideo/ribodetector:0.3.3",
+            "nextflow": "ghcr.io/capsideo/ribodetector:0.3.3",
+            "snakemake": "docker://ghcr.io/capsideo/ribodetector:0.3.3"
+          }
+        }
+      }
+    },
     "ribotish": {
       "id": "ribotish",
       "name": "ribotish",
@@ -17259,6 +18256,38 @@
             "apptainer": "docker://ghcr.io/capsideo/salmon:2.14.0",
             "nextflow": "ghcr.io/capsideo/salmon:2.14.0",
             "snakemake": "docker://ghcr.io/capsideo/salmon:2.14.0"
+          }
+        }
+      }
+    },
+    "sam2lca": {
+      "id": "sam2lca",
+      "name": "sam2lca",
+      "description": "Lowest Common Ancestor on SAM/BAM/CRAM alignment files.",
+      "homepage": "https://github.com/maxibor/sam2lca",
+      "license": "GPL-3.0",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.1.4": {
+          "version": "1.1.4",
+          "canonical_tag": "sam2lca:1.1.4",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "sam2lca --version | sed 's/.*version //'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/sam2lca:1.1.4",
+            "apptainer": "docker://ghcr.io/capsideo/sam2lca:1.1.4",
+            "nextflow": "ghcr.io/capsideo/sam2lca:1.1.4",
+            "snakemake": "docker://ghcr.io/capsideo/sam2lca:1.1.4"
           }
         }
       }
@@ -17848,6 +18877,23 @@
             "nextflow": "ghcr.io/capsideo/seqtk:1.5",
             "snakemake": "docker://ghcr.io/capsideo/seqtk:1.5"
           }
+        },
+        "1.7": {
+          "version": "1.7",
+          "canonical_tag": "seqtk:1.7",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "command -v seqtk >/dev/null && ( seqtk 2>&1 | sed -n 's/^Version: //p' )",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/seqtk:1.7",
+            "apptainer": "docker://ghcr.io/capsideo/seqtk:1.7",
+            "nextflow": "ghcr.io/capsideo/seqtk:1.7",
+            "snakemake": "docker://ghcr.io/capsideo/seqtk:1.7"
+          }
         }
       }
     },
@@ -18100,6 +19146,38 @@
             "apptainer": "docker://ghcr.io/capsideo/shigapass:1.5.0",
             "nextflow": "ghcr.io/capsideo/shigapass:1.5.0",
             "snakemake": "docker://ghcr.io/capsideo/shigapass:1.5.0"
+          }
+        }
+      }
+    },
+    "shigatyper": {
+      "id": "shigatyper",
+      "name": "shigatyper",
+      "description": "Typing tool for Shigella spp. from WGS Illumina sequencing",
+      "homepage": "https://github.com/CFSAN-Biostatistics/shigatyper",
+      "license": "Public Domain",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "2.0.5": {
+          "version": "2.0.5",
+          "canonical_tag": "shigatyper:2.0.5",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "shigatyper --version | sed 's/ShigaTyper //'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/shigatyper:2.0.5",
+            "apptainer": "docker://ghcr.io/capsideo/shigatyper:2.0.5",
+            "nextflow": "ghcr.io/capsideo/shigatyper:2.0.5",
+            "snakemake": "docker://ghcr.io/capsideo/shigatyper:2.0.5"
           }
         }
       }
@@ -20225,6 +21303,37 @@
         }
       }
     },
+    "telescope": {
+      "id": "telescope",
+      "name": "telescope",
+      "description": "Single locus resolution of Transposable ELEment expression. This is an updated release from the original code to\nfix a bug and reinstate --stranded_mode. The code for 1.0.4 is from a fork (https://github.com/hanalysis/telescope)\nof the original repo, with cherry-picked commits from the sc-remove branch of the original.",
+      "homepage": "https://github.com/mlbendall/telescope",
+      "license": "MIT",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.0.4.1": {
+          "version": "1.0.4.1",
+          "canonical_tag": "telescope:1.0.4.1",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64"
+          ],
+          "test_command": "telescope --version | sed '1!d;s/.* //'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/telescope:1.0.4.1",
+            "apptainer": "docker://ghcr.io/capsideo/telescope:1.0.4.1",
+            "nextflow": "ghcr.io/capsideo/telescope:1.0.4.1",
+            "snakemake": "docker://ghcr.io/capsideo/telescope:1.0.4.1"
+          }
+        }
+      }
+    },
     "telomerehunter2": {
       "id": "telomerehunter2",
       "name": "telomerehunter2",
@@ -20429,6 +21538,38 @@
             "apptainer": "docker://ghcr.io/capsideo/tmalign:20240303",
             "nextflow": "ghcr.io/capsideo/tmalign:20240303",
             "snakemake": "docker://ghcr.io/capsideo/tmalign:20240303"
+          }
+        }
+      }
+    },
+    "tmb": {
+      "id": "tmb",
+      "name": "tmb",
+      "description": "This tool was designed to calculate a Tumor Mutational Burden (TMB) score from a VCF file.",
+      "homepage": "https://github.com/bioinfo-pf-curie/TMB",
+      "license": "CECILL-2.1",
+      "categories": [
+        "automated-capsideo",
+        "bioconda-migrated",
+        "biocontainers-migrated",
+        "bioinformatics"
+      ],
+      "versions": {
+        "1.6.0": {
+          "version": "1.6.0",
+          "canonical_tag": "tmb:1.6.0",
+          "build_type": "pixi-conda",
+          "platforms": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "test_command": "pyTMB --version | cut -d ' ' -f 2 | tr -d '()'",
+          "hpc_ready": true,
+          "container_uris": {
+            "docker": "docker://ghcr.io/capsideo/tmb:1.6.0",
+            "apptainer": "docker://ghcr.io/capsideo/tmb:1.6.0",
+            "nextflow": "ghcr.io/capsideo/tmb:1.6.0",
+            "snakemake": "docker://ghcr.io/capsideo/tmb:1.6.0"
           }
         }
       }

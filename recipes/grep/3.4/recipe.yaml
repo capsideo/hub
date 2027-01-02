@@ -1,0 +1,24 @@
+name: grep
+version: '3.4'
+description: Grep searches one or more input files for lines containing a match to
+  a specified pattern
+homepage: https://www.gnu.org/software/grep/
+license: GPL
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - grep==3.4
+test:
+  command: grep --version
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/grep/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/grep:3.4--hf43ccf4_4

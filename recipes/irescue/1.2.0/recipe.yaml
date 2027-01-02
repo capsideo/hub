@@ -1,0 +1,26 @@
+name: irescue
+version: 1.2.0
+description: Uncertainty-aware quantification of transposable elements expression
+  in scRNA-seq.
+homepage: https://github.com/bodegalab/irescue
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - irescue==1.2.0
+test:
+  command: irescue --version 2>&1 | sed '1!d ; s/IRescue //'
+  expected_output: 1.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/irescue/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/irescue:1.2.0--pyhdfd78af_0

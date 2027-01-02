@@ -1,0 +1,24 @@
+name: misopy
+version: 0.5.4
+description: Mixture of Isoforms model (MISO) for isoform quantitation using RNA-Seq
+homepage: http://genes.mit.edu/burgelab/miso/
+license: GPL2
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - misopy==0.5.4
+test:
+  command: python -c "import pkg_resources; print(pkg_resources.get_distribution('misopy').version)"
+  expected_output: 0.5.4
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/misopy/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/misopy:0.5.4--py27_0

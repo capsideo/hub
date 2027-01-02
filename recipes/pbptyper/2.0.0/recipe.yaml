@@ -1,0 +1,26 @@
+name: pbptyper
+version: 2.0.0
+description: In silico Penicillin Binding Protein (PBP) typer for Streptococcus pneumoniae
+  assemblies
+homepage: https://github.com/rpetit3/pbptyper
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pbptyper==2.0.0
+test:
+  command: pbptyper --version 2>&1 | sed 's/^.*pbptyper, version //;'
+  expected_output: 2.0.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pbptyper/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pbptyper:2.0.0--hdfd78af_0

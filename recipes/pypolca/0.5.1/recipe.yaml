@@ -1,0 +1,25 @@
+name: pypolca
+version: 0.5.1
+description: Standalone Python re-implementation of the POLCA polisher from MaSuRCA
+homepage: https://github.com/gbouras13/pypolca
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pypolca==0.5.1
+test:
+  command: command -v pypolca >/dev/null && ( pypolca --version | sed 's/^pypolca,
+    version //' )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pypolca/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pypolca:0.5.1--py

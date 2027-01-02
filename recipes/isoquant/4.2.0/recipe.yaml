@@ -1,0 +1,26 @@
+name: isoquant
+version: 4.2.0
+description: IsoQuant is a tool for reference-based analysis of long RNA reads, such
+  as gene/transcript quantification and discovery.
+homepage: https://github.com/ablab/IsoQuant
+license: GPL-2.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - isoquant==4.2.0
+test:
+  command: NUMBA_CACHE_DIR=$PWD/.numba_cache isoquant --version | sed 's/IsoQuant
+    //'
+  expected_output: 4.2.0
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/isoquant/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/isoquant:4.2.0--pyh106432d_0

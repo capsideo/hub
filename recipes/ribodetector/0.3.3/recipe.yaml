@@ -1,0 +1,25 @@
+name: ribodetector
+version: 0.3.3
+description: Accurate and rapid RiboRNA sequences Detector based on deep learning
+homepage: https://github.com/hzi-bifo/RiboDetector
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - ribodetector==0.3.3
+test:
+  command: ribodetector --version | sed "s/ribodetector //"
+  expected_output: 0.3.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/ribodetector/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/ribodetector:0.3.3--pyhdfd78af_0

@@ -1,0 +1,25 @@
+name: liftoff
+version: 1.6.3
+description: An accurate GFF3/GTF lift over pipeline
+homepage: https://github.com/agshumate/Liftoff
+license: GPL-3.0-only
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - liftoff==1.6.3
+test:
+  command: liftoff --version | sed "s/v//"
+  expected_output: 1.6.3
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/liftoff/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/liftoff:1.6.3--pyhdfd78af_2

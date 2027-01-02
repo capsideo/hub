@@ -1,0 +1,25 @@
+name: bamaligncleaner
+version: '0.4'
+description: Removes unaligned references in BAM alignment file.
+homepage: https://github.com/maxibor/bamAlignCleaner
+license: GPL-3.0-or-later
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - bamaligncleaner==0.4
+test:
+  command: bamAlignCleaner --version | sed 's/.*version //'
+  expected_output: '0.4'
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/bamaligncleaner/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/bamaligncleaner:0.4--py

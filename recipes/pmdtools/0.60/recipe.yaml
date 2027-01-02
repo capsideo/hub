@@ -1,0 +1,25 @@
+name: pmdtools
+version: '0.60'
+description: Compute postmortem damage patterns and decontaminate ancient genomes
+homepage: https://github.com/pontussk/PMDtools
+license: GPL-3.0
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - pmdtools==0.60
+test:
+  command: command -v pmdtools >/dev/null && ( pmdtools --version | sed 's/.*v//'
+    )
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/pmdtools/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/pmdtools:0.60--hdfd78af_5

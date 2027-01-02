@@ -1,0 +1,30 @@
+name: telescope
+version: 1.0.4.1
+description: 'Single locus resolution of Transposable ELEment expression. This is
+  an updated release from the original code to
+
+  fix a bug and reinstate --stranded_mode. The code for 1.0.4 is from a fork (https://github.com/hanalysis/telescope)
+
+  of the original repo, with cherry-picked commits from the sc-remove branch of the
+  original.'
+homepage: https://github.com/mlbendall/telescope
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+build:
+  type: pixi-conda
+  conda_packages:
+  - telescope==1.0.4.1
+test:
+  command: telescope --version | sed '1!d;s/.* //'
+  expected_output: 1.0.4.1
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/telescope/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/telescope:1.0.4.1--py36hab16a5f_0

@@ -1,0 +1,24 @@
+name: mcroni
+version: 1.0.4
+description: mcr-1 analysis
+homepage: https://github.com/liampshaw/mcroni
+license: MIT
+categories:
+- automated-capsideo
+- bioconda-migrated
+- biocontainers-migrated
+- bioinformatics
+platforms:
+- linux/amd64
+- linux/arm64
+build:
+  type: pixi-conda
+  conda_packages:
+  - mcroni==1.0.4
+test:
+  command: mcroni --help
+labels:
+  upstream_bioconda: https://bioconda.github.io/recipes/mcroni/README.html
+  nf_core_modules: '1'
+  capsideo_bot: upstream-robot
+  upstream_biocontainer: quay.io/biocontainers/mcroni:1.0.4--pyh5e36f6f_0
